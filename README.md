@@ -1,30 +1,37 @@
-# loesje
+# Loesje website
 
-> My posh Nuxt.js project
+This repository contains the Dutch-language frontend for [Loesje.nl](https://www.loesje.nl). Visitors can browse and search Loesje’s poster archive, view the daily poster, save favorites, read news, and find information about workshops and membership. The site can be installed as a progressive web app and publishes RSS feeds for news and posters.
 
-## Build Setup
+The frontend uses Nuxt 4, Vue 3, and TypeScript. Nuxt server routes fetch content from the WordPress REST API. The project also includes a WooCommerce storefront with product pages, a cart, and checkout.
+
+## Local development
+
+With Node.js and pnpm installed, run:
 
 ```bash
-# install dependencies
-$ pnpm install
-
-# serve with hot reload at localhost:3000
-$ pnpm run dev
-
-# build for production and launch server
-$ pnpm run build
-$ pnpm start
-
-
-# generate static project
-$ pnpm run generate
+pnpm install
+pnpm dev
 ```
 
-For detailed explanation on how things work, checkout [Nuxt.js docs](https://nuxtjs.org).
+Open [localhost:3000](http://localhost:3000). The default WordPress and WooCommerce endpoints are defined in [`app/app.config.ts`](app/app.config.ts).
 
-# generate icons
+## Build and deploy
 
+For a local production build, add the WordPress site URL to a root `.env` file. Include the trailing slash because the prerender hook appends the REST API path.
+
+```dotenv
+NUXT_PUBLIC_API_URL=https://shop.loesje.nl/
 ```
-npx pwa-asset-generator assets/icons/logo.svg public/icons/ --background "#ffffff"
 
-```
+Run `pnpm build` to create the production build and `pnpm preview` to preview it locally. Prerendering needs access to WordPress. [`netlify.toml`](netlify.toml) defines the Netlify build and hosting settings.
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| `app/` | Vue pages, components, styles, and application settings |
+| `server/` | API handlers for content, shop, and forms, plus RSS routes |
+| `i18n/` | Dutch translations and localization settings |
+| `public/` | Static assets, including app icons and screenshots |
+
+Run `pnpm typecheck` to check TypeScript and `pnpm lint` to check and auto-fix JavaScript and stylesheet lint issues. Run `pnpm generate-pwa-assets` to regenerate the app icons and splash screens from `public/icons/logo.svg`.
