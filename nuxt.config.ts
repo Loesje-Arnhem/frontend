@@ -178,6 +178,7 @@ export default defineNuxtConfig({
   },
 
   experimental: {
+    webmcp: true,
     headNext: true,
     componentIslands: true,
     payloadExtraction: true,
