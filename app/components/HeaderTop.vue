@@ -1,17 +1,24 @@
+<script lang="ts" setup>
+const { data } = await useFetch('/api/layout/header')
+</script>
+
 <template>
   <center-wrapper :top="true">
-    <div class="wrapper">
+    <div
+      v-if="data"
+      class="wrapper"
+    >
       <div class="text">
-        <h1>Loesje laat Nederland weer dromen!</h1>
+        <h1>{{ data.title }}</h1>
         <p>
-          In 2027 wil Loesje dromen wakker maken en omzetten in ideeën, woorden en
-          actie. Doneer nu en maak dromen mogelijk.
+          {{ data.text }}
         </p>
         <app-button
-          to="https://shop.loesje.nl/loesje-maakt-dromen-mogelijk/"
+          v-if="data.btn"
+          :to="data.btn.link"
           class="btn"
         >
-          Steun de dromenactie
+          {{ data.btn.label }}
         </app-button>
       </div>
       <div class="poster-daily">
