@@ -27,7 +27,7 @@
     "@types/rss": "^0.0.32",
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vite-pwa/nuxt": "^1.1.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "nuxt": "^4.7.1",
     "nuxt-schema-org": "^6.4.3",
