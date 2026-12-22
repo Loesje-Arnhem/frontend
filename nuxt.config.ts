@@ -301,6 +301,9 @@ export default defineNuxtConfig({
           else if (page > 2 && type === 'posters') {
             hasNextPage = false
           }
+          else if (page > 2 && type === 'posts') {
+            hasNextPage = false
+          }
 
           page = page + 1
           pauseFetching()
