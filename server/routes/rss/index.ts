@@ -1,6 +1,6 @@
 import type { EnclosureObject } from 'rss'
 import RSS from 'rss'
-import type { ResponsePosts } from '@/server/types/ResponsePosts'
+import { RssPostsSchema } from '~~/server/schemas/PostSchema'
 
 export default defineEventHandler(async () => {
   const { rssHead } = useAppConfig()
@@ -23,21 +23,18 @@ export default defineEventHandler(async () => {
     image: true,
   })
 
-  const data = await $fetch<ResponsePosts[]>(url)
+  const data = parseData(await $fetch(url), RssPostsSchema)
 
   data.forEach((item) => {
-    const images = item['wp:featuredmedia']
+    const images = item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia']
 
-    const featuredImage = getFeaturedImage(
-      item['wp:featuredmedia'],
-      item.title.rendered,
-    )
+    const featuredImage = getFeaturedImage(images, item.title)
 
     if (!images?.length || !featuredImage) {
       return
     }
 
-    const image = images[0].media_details.sizes.medium_large
+    const image = images[0]?.media_details?.sizes?.medium_large
 
     let enclosure: EnclosureObject | undefined = undefined
     if (image) {
@@ -50,8 +47,8 @@ export default defineEventHandler(async () => {
 
     const link = `https://www.loesje.nl/over-loesje/nieuws/${item.slug}`
     feed.item({
-      title: item.title.rendered,
-      description: item.content.rendered,
+      title: item.title,
+      description: item.content,
       date: item.date,
       url: link,
       guid: link,

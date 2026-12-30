@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { FeaturedImage } from '~/types/Content'
-
 defineEmits(['update-active-card-index'])
 
 defineProps<{

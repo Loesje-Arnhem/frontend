@@ -1,5 +1,4 @@
 import type { z } from 'zod'
-import type { FeaturedImage } from './Content'
 import type {
   BillingAdressSchema,
   ShippingAdressSchema,

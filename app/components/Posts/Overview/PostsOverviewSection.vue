@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { IPostListItem } from '~/types/Content'
-
 const props = withDefaults(
   defineProps<{
     exclude?: number
@@ -22,10 +20,7 @@ const { status, data } = useFetch('/api/posts/posts', {
       return response
     }
 
-    const items: {
-      items: IPostListItem[]
-      hasNextPage: boolean
-    } = {
+    const items: PostList = {
       items: [...data.value.items, ...response.items],
       hasNextPage: response.hasNextPage,
     }

@@ -1,5 +1,3 @@
-import type { FeaturedImage } from '~/types/Content'
-
 export const useMeta = ({
   title,
   description,

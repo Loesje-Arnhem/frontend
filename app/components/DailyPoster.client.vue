@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { FeaturedImage } from '~/types/Content'
-
 withDefaults(
   defineProps<{
     sizes?: string

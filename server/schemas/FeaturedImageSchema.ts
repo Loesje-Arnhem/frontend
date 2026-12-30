@@ -3,6 +3,7 @@ import { z } from 'zod'
 const FeaturedImageSizeSchema = z.object({
   width: z.number(),
   height: z.number(),
+  mime_type: z.string().optional(),
   filesize: z.number().optional(),
   source_url: z.string(),
 })

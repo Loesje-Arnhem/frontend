@@ -1,15 +1,11 @@
 import type {
   IPage,
-  IPost,
   IPosterListItem,
-  IPostListItem,
 } from '~/types/Content'
 import type {
   ResponseImage,
   ResponsePage,
-  ResponsePost,
   ResponsePosters,
-  ResponsePosts,
 } from '~/types/Response'
 
 export const useServer = () => {
@@ -78,63 +74,6 @@ export const useServer = () => {
     return url.toString()
   }
 
-  const getPost = async (slug: string) => {
-    const url = getUrl({
-      slug,
-      type: 'posts',
-      fields: ['title', 'content', 'yoast_head_json', 'date', 'id'],
-      image: true,
-    })
-    const response = await $fetch<ResponsePost[]>(url)
-
-    if (response.length) {
-      const featuredImage = getFeaturedImage(response[0]._embedded)
-      return {
-        id: response[0].id,
-        title: response[0].title.rendered,
-        content: response[0].content.rendered,
-        seo: response[0].yoast_head_json,
-        date: response[0].date,
-        featuredImage,
-      } as IPost
-    }
-    return null
-  }
-
-  const getPosts = async (page: number, exclude?: number) => {
-    const url = getUrl({
-      type: 'posts',
-      fields: ['title', 'excerpt', 'date', 'slug'],
-      page,
-      image: true,
-      exclude,
-    })
-
-    const response = await $fetch.raw(url).catch(error => error.data)
-    if (response.status !== 200) {
-      return {
-        total: 0,
-        items: [],
-      }
-    }
-    const total = Number(response.headers.get('x-wp-totalpages')) as number
-    const items = response._data.map((item: ResponsePosts) => {
-      const featuredImage = getFeaturedImage(item._embedded)
-
-      return {
-        slug: item.slug,
-        title: item.title.rendered,
-        excerpt: item.excerpt.rendered,
-        date: item.date,
-        featuredImage,
-      }
-    }) as IPostListItem[]
-    return {
-      total,
-      items,
-    }
-  }
-
   const getPage = async ({ id, slug }: { id?: number, slug?: string }) => {
     const url = getUrl({
       slug,
@@ -201,8 +140,6 @@ export const useServer = () => {
 
   return {
     getPage,
-    getPost,
-    getPosts,
     getPosters,
   }
 }

@@ -1,30 +1,10 @@
 import type { ClubCollect } from './ClubCollect'
 import type { ISEO } from './ISEO'
-import type { Taxonomy } from '~~/enums/taxonomy'
-
-export type FeaturedImage = {
-  srcSet: string
-  src: string
-  alt: string
-  width?: number
-  height?: number
-}
+import type { Taxonomy } from '~/enums/taxonomy'
 
 export type IBase = {
   id: number
   title: string
-}
-
-export type IRelatedPosters = {
-  subjects: number[]
-  search: string | null
-  posterIds: number[]
-  title: string | null
-}
-
-export type IRelatedProducts = {
-  productIds: number[]
-  title: string | undefined
 }
 
 export type IRelatedPage = IBase & {
@@ -39,20 +19,9 @@ export type IPage = IBase & {
   description: string
   youtubeId?: string
   featuredImage?: FeaturedImage
-  relatedPosters: IRelatedPosters
-  relatedProducts?: IRelatedProducts
+  relatedPosters: RelatedPosters
+  relatedProducts?: RelatedProducts
   clubCollect?: ClubCollect
-}
-
-export type IPost = IBase & {
-  seo: ISEO
-  date: string
-  content: string
-  description: string
-  youtubeId?: string
-  featuredImage?: FeaturedImage
-  relatedPosters: IRelatedPosters
-  relatedProducts?: IRelatedProducts
 }
 
 export type ITag = IBase & {
@@ -67,13 +36,7 @@ export type IPoster = IBase & {
   pdf: string
   sources: ITag[]
   subjects: ITag[]
-  relatedProducts?: IRelatedProducts
-}
-
-export type IPostListItem = IBase & {
-  slug: string
-  date: string
-  excerpt: string
+  relatedProducts?: RelatedProducts
 }
 
 export type IProductListItem = IBase & {
@@ -118,15 +81,6 @@ export type IDailyPoster = {
 
 export type IPostersSearchResult = IBase & {
   slug: string
-}
-
-type IPostNode = {
-  node: IPost
-}
-
-export type IPosts = {
-  pageInfo: { hasNextPage: boolean, endCursor: string }
-  edges: IPostNode[]
 }
 
 export type IProductCategory = IBase & {

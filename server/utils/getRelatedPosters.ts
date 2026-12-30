@@ -1,8 +1,8 @@
-import type { ResponsePost } from '../types/ResponsePost'
-import type { ResponsePage } from '~~/server/types/ResponsePage'
-import type { IRelatedPosters } from '~/types/Content'
+import type { PostFields } from '../schemas/PostSchema'
 
-export default (page: ResponsePage | ResponsePost) => {
+export default (page: {
+  acf: Pick<PostFields, 'related_posters_search' | 'related_posters_subjects' | 'related_posters_title' | 'related_posters_posters'>
+}) => {
   const {
     related_posters_search,
     related_posters_subjects,
@@ -14,7 +14,7 @@ export default (page: ResponsePage | ResponsePost) => {
     posterIds = related_posters_posters.map(poster => poster.poster.ID)
   }
 
-  const relatedPosters: IRelatedPosters = {
+  const relatedPosters: RelatedPosters = {
     title: related_posters_search || null,
     search: related_posters_title || null,
     subjects: related_posters_subjects || [],

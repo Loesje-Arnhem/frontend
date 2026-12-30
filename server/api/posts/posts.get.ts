@@ -1,36 +1,27 @@
-import type { IPostListItem } from '~/types/Content'
-import type { ResponsePosts } from '~~/server/types/ResponsePosts'
+import { z } from 'zod'
+import { PostsSchema } from '~~/server/schemas/PostsSchema'
 
-export default defineEventHandler(async (event) => {
-  const query = getQuery(event)
-  let pageSize = 0
-  if (query.pageSize) {
-    pageSize = Number(query.pageSize)
-  }
-  const page = query.page ? Number(query.page) : 1
+const querySchema = z.object({
+  page: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().positive()).default(1),
+  pageSize: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().positive().max(100)).optional(),
+  exclude: z.string().regex(/^\d+(,\d+)*$/).optional(),
+})
 
+export default defineEventHandler(async (event): Promise<PostList> => {
+  const { page, pageSize, exclude } = await getValidatedQuery(event, querySchema.parse)
   const url = getUrl({
     type: 'posts',
     fields: ['title', 'excerpt', 'date', 'slug'],
     pageSize,
     page,
-    image: true,
-    exclude: query.exclude || null,
+    exclude,
   })
 
-  const response = await $fetch.raw(url).catch(error => error.data)
-  const totalPages = Number(response.headers.get('X-WP-TotalPages'))
-  const items = response._data.map((item: ResponsePosts) => {
-    return {
-      slug: item.slug,
-      title: item.title.rendered,
+  const response = await $fetch.raw(url)
+  const { items, totalPages } = parseData({
+    items: response._data,
+    totalPages: response.headers.get('X-WP-TotalPages'),
+  }, PostsSchema)
 
-      excerpt: item.excerpt.rendered,
-      date: item.date,
-    }
-  }) as IPostListItem[]
-  return {
-    hasNextPage: page < totalPages,
-    items,
-  }
+  return { items, hasNextPage: page < totalPages }
 })

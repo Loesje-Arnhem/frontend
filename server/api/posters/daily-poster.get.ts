@@ -1,5 +1,4 @@
 import { DailyPostersSchema } from '~~/server/schemas/PostersSchema'
-import type { FeaturedImage } from '~/types/Content'
 import z from 'zod'
 
 export default defineCachedEventHandler(

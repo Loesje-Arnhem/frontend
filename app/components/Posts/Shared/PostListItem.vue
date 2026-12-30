@@ -1,10 +1,8 @@
 <script lang="ts" setup>
-import type { IPostListItem } from '~/types/Content'
-
 const localePath = useLocalePath()
 
 const props = defineProps<{
-  post: IPostListItem
+  post: PostListItem
 }>()
 
 const url = computed(() => {

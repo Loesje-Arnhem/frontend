@@ -1,9 +1,8 @@
-import type { ResponsePost } from '../types/ResponsePost'
-import type { ResponsePoster } from '../types/ResponsePoster'
-import type { ResponsePage } from '~~/server/types/ResponsePage'
-import type { IRelatedProducts } from '~/types/Content'
+import type { PostFields } from '../schemas/PostSchema'
 
-export default (page: ResponsePage | ResponsePost | ResponsePoster) => {
+export default (page: {
+  acf: Pick<PostFields, 'related_products_products' | 'related_products_title'>
+}) => {
   const { related_products_products, related_products_title } = page.acf
 
   if (!related_products_products) {
@@ -14,7 +13,7 @@ export default (page: ResponsePage | ResponsePost | ResponsePoster) => {
     product => product.product.ID,
   )
 
-  const products: IRelatedProducts = {
+  const products: RelatedProducts = {
     title: related_products_title ?? undefined,
     productIds,
   }
