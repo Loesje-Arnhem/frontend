@@ -1,6 +1,4 @@
-import type { EnclosureObject } from 'rss'
 import RSS from 'rss'
-import { RssPostsSchema } from '~~/server/schemas/PostSchema'
 
 export default defineEventHandler(async () => {
   const { rssHead } = useAppConfig()
@@ -16,44 +14,24 @@ export default defineEventHandler(async () => {
       verspreiden, geeft Loesje de wereld een zetje in de goede richting.`,
   })
 
-  const url = getUrl({
-    type: 'posts',
-    fields: ['title', 'slug', 'date', 'content'],
-    pageSize: 20,
-    image: true,
+  const { items } = await $fetch('/api/posts', {
+    query: { view: 'feed', pageSize: 20 },
   })
 
-  const data = parseData(await $fetch(url), RssPostsSchema)
-
-  data.forEach((item) => {
-    const images = item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia']
-
-    const featuredImage = getFeaturedImage(images, item.title)
-
-    if (!images?.length || !featuredImage) {
+  items.forEach((item) => {
+    if (!item.featuredImage) {
       return
-    }
-
-    const image = images[0]?.media_details?.sizes?.medium_large
-
-    let enclosure: EnclosureObject | undefined = undefined
-    if (image) {
-      enclosure = {
-        url: image.source_url,
-        type: image.mime_type,
-        size: image.filesize,
-      }
     }
 
     const link = `https://www.loesje.nl/over-loesje/nieuws/${item.slug}`
     feed.item({
       title: item.title,
-      description: item.content,
+      description: item.content ?? item.excerpt,
       date: item.date,
       url: link,
       guid: link,
       author: 'Loesje',
-      enclosure,
+      enclosure: item.enclosure,
     })
   })
   return feed.xml({ indent: true })

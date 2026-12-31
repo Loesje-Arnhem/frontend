@@ -17,6 +17,13 @@ export type PostListItem = {
   slug: string
   date: string
   excerpt: string
+  content?: string
+  featuredImage?: Image
+  enclosure?: {
+    url: string
+    type?: string
+    size?: number
+  }
 }
 
 export type PostList = {

@@ -8,6 +8,10 @@ For a missing or stale poster, compare the live API response, rendered HTML and 
 - Check both the explicit Nitro routes and the hook. The hook requests up to three pages of 20 posters. Test an older poster outside that set as well as a recent one.
 - Verify `/rss/posters` and [the poster sitemap endpoint](../server/api/sitemap/posters.get.ts) after URL changes. The sitemap combines a WordPress query with [stored poster entries](../server/data/postersSitemap.ts). Check both sources for missing or duplicate URLs.
 
+## News RSS
+
+Check [the news feed](../server/routes/rss/index.ts) against the [internal posts API](api.md). Verify that `/rss` contains full post content, Dutch detail links and available medium-large image enclosures. Posts without a featured image are skipped. Check an empty feed as well.
+
 ## Cache and hosting
 
 - Inspect Nitro storage in the Nuxt config and the [startup plugin](../server/plugins/cache.ts), which clears the cache store. Check behavior before and after a restart.

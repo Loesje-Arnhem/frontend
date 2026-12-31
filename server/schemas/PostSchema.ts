@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { FeaturedImageSchema } from './FeaturedImageSchema'
 
-const rendered = z.object({ rendered: z.string() }).transform(value => value.rendered)
+export const rendered = z.object({ rendered: z.string() }).transform(value => value.rendered)
 const media = z.array(FeaturedImageSchema.omit({ _links: true })).optional()
 
 export const postFields = {
@@ -34,7 +34,7 @@ const acf = z.object({
 
 export type PostFields = z.input<typeof acf>
 
-export const PostSchema: z.ZodType<Post | null> = z.array(z.object({
+export const PostSchema: z.ZodType<Post | undefined> = z.array(z.object({
   ...postFields,
   ...postMedia,
   content: rendered,
@@ -43,7 +43,7 @@ export const PostSchema: z.ZodType<Post | null> = z.array(z.object({
   acf,
 })).transform(([item]) => {
   if (!item) {
-    return null
+    return undefined
   }
 
   return {
@@ -59,10 +59,3 @@ export const PostSchema: z.ZodType<Post | null> = z.array(z.object({
     relatedProducts: getRelatedProducts(item),
   }
 })
-
-export const RssPostsSchema = z.array(z.object({
-  ...postFields,
-  ...postMedia,
-  slug: z.string(),
-  content: rendered,
-}))
