@@ -1,7 +1,9 @@
 <script lang="ts" setup>
-defineI18nRoute({
-  paths: {
-    nl: '/doe-mee/blijf-op-hoogte',
+definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/doe-mee/blijf-op-hoogte',
+    },
   },
 })
 const { pageIds } = useAppConfig()

@@ -4,9 +4,11 @@ const search = useSearch()
 const dateBefore = useDateBefore()
 const dateAfter = useDateAfter()
 
-defineI18nRoute({
-  paths: {
-    nl: '/posters',
+definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/posters',
+    },
   },
 })
 </script>

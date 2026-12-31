@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-defineI18nRoute({
-  paths: {
-    nl: '/posters',
-  },
-})
 definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/posters',
+    },
+  },
   key: route => route.fullPath,
 })
 
