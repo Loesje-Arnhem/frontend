@@ -21,7 +21,7 @@ export default (
     alt = image.alt_text
   }
 
-  const result: FeaturedImage = {
+  const result: Image = {
     alt,
     width: image.media_details.width,
     height: image.media_details.height,

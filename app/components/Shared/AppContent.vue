@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const props = defineProps<{
   title: string
-  image?: FeaturedImage
+  image?: Image
   video?: string
   content?: string
   date?: string

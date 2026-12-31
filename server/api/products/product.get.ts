@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
     return null
   }
 
-  const images: FeaturedImage[] = response[0].images.map((image) => {
+  const images: Image[] = response[0].images.map((image) => {
     return {
       alt: image.alt,
       src: image.src,

@@ -18,7 +18,7 @@ export type IPage = IBase & {
   seo: ISEO
   description: string
   youtubeId?: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
   relatedPosters: RelatedPosters
   relatedProducts?: RelatedProducts
   clubCollect?: ClubCollect
@@ -32,7 +32,7 @@ export type ITag = IBase & {
 export type IPoster = IBase & {
   slug: string
   date?: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
   pdf: string
   sources: ITag[]
   subjects: ITag[]
@@ -45,7 +45,7 @@ export type IProductListItem = IBase & {
   price?: number
   regularPrice?: number
   externalUrl: string | null
-  image?: FeaturedImage
+  image?: Image
 }
 
 export type IProduct = IBase & {
@@ -53,7 +53,7 @@ export type IProduct = IBase & {
   regularPrice?: number
   excerpt: string
   description: string
-  images: FeaturedImage[]
+  images: Image[]
   relatedProductIds: number[]
   attributes: {
     taxonomy: string
@@ -70,13 +70,13 @@ export type IPosterListItem = {
   id: number
   title: string
   slug: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
 }
 
 export type IDailyPoster = {
   id: number
   slug: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
 }
 
 export type IPostersSearchResult = IBase & {

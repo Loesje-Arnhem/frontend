@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 const props = defineProps<{
-  images: FeaturedImage[]
+  images: Image[]
 }>()
 
 const activeItemIndex = ref(0)

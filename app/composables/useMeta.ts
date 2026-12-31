@@ -5,7 +5,7 @@ export const useMeta = ({
 }: {
   title: string
   description?: string
-  image?: FeaturedImage
+  image?: Image
 }) => {
   useSeoMeta({
     title: () => title,

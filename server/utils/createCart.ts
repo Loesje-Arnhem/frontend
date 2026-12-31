@@ -17,7 +17,7 @@ export const createCart = (response: unknown) => {
 
   const cart: Cart = {
     items: data.items.map((item) => {
-      let image: FeaturedImage | undefined = undefined
+      let image: Image | undefined = undefined
 
       if (item.images.length) {
         image = {

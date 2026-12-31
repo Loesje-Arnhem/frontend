@@ -2,7 +2,7 @@
 defineEmits(['update-active-card-index'])
 
 defineProps<{
-  images: FeaturedImage[]
+  images: Image[]
   activeItemIndex: number
 }>()
 </script>

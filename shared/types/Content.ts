@@ -1,4 +1,4 @@
-export type FeaturedImage = {
+export type Image = {
   srcSet: string
   src: string
   alt: string
@@ -15,5 +15,5 @@ export type RelatedPosters = {
 
 export type RelatedProducts = {
   productIds: number[]
-  title: string | undefined
+  title?: string
 }

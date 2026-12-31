@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 defineProps<{
-  image: FeaturedImage
+  image: Image
 }>()
 </script>
 

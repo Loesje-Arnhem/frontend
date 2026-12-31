@@ -5,7 +5,7 @@ export default (page: {
 }) => {
   const { related_products_products, related_products_title } = page.acf
 
-  if (!related_products_products) {
+  if (!related_products_products || !related_products_products.length) {
     return undefined
   }
 

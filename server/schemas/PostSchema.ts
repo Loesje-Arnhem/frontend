@@ -15,21 +15,24 @@ export const postMedia = {
   '_embedded': z.object({ 'wp:featuredmedia': media }).optional(),
 }
 
+const acfArray = <T extends z.ZodType>(item: T) =>
+  z.array(item).or(z.literal(false)).transform(value => value || []).default([])
+
 const acf = z.object({
   youtube_id: z.string(),
   related_posters_title: z.string(),
   related_posters_search: z.string(),
-  related_posters_subjects: z.array(z.number()).or(z.literal(false)),
-  related_posters_posters: z.array(z.object({
+  related_posters_subjects: acfArray(z.number()),
+  related_posters_posters: acfArray(z.object({
     poster: z.object({ ID: z.number() }),
-  })).or(z.literal(false)),
-  related_products_title: z.string().nullable(),
-  related_products_products: z.array(z.object({
+  })),
+  related_products_title: z.string().nullish().transform(value => value ?? undefined),
+  related_products_products: acfArray(z.object({
     product: z.object({ ID: z.number() }),
-  })).or(z.literal(false)),
+  })),
 })
 
-export type PostFields = z.output<typeof acf>
+export type PostFields = z.input<typeof acf>
 
 export const PostSchema: z.ZodType<Post | null> = z.array(z.object({
   ...postFields,

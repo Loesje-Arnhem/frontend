@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
 
   const response = await $fetch<ResponseProducts[]>(url)
   const items: IProductListItem[] = response.map((item) => {
-    let image: FeaturedImage | undefined = undefined
+    let image: Image | undefined = undefined
     if (item.images.length) {
       image = {
         alt: item.images[0].alt,

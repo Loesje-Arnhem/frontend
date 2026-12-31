@@ -12,7 +12,7 @@ export type CartItem = {
     value: string
     attribute: string
   }[]
-  image?: FeaturedImage
+  image?: Image
   key: string
   id: number
   quantity: number

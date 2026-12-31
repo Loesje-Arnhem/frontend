@@ -6,7 +6,7 @@ export type Post = {
   description: string
   seo?: { metaDesc?: string }
   youtubeId?: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
   relatedPosters: RelatedPosters
   relatedProducts?: RelatedProducts
 }
