@@ -9,7 +9,6 @@ const route = useRoute()
 
 const slug = route.params.slug.toString()
 const { data, error } = await useFetch('/api/posts/post', {
-  key: `post-${slug}`,
   query: { slug },
 })
 

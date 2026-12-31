@@ -20,9 +20,9 @@ Check `defineI18nRoute` before changing links. The [poster parent page](../app/p
 ## Data fetching
 
 - Use `useFetch` for API data in page and component setup. Pass parameters through `query` and let Nuxt infer the response type from the internal route. Reserve `useAsyncData` for custom asynchronous work that cannot be expressed with `useFetch`.
-- Await detail requests before reading metadata. Preserve slug-specific keys as in [post details](../app/pages/posts/details.vue) and [poster details](../app/pages/posters/details.vue). For simple ID lookups, follow the [news overview](../app/pages/posts/index.vue) and let Nuxt generate the key.
+- Omit the `key` option on `useFetch`. Let Nuxt generate it from the request and its query parameters. Pass the slug through `query` as in [post details](../app/pages/posts/details.vue) and [poster details](../app/pages/posters/details.vue).
 - Keep `$fetch` for Nitro handlers and imperative actions. Verify direct loads, client navigation between records and missing records after changing a detail request.
 
 ## Page error handling
 
-The detail page uses a slug-specific async data key. Handle fetch errors and missing data before reading fields for `useMeta` or `useSchemaOrg`. The poster detail endpoint returns HTTP 404 for an unknown slug. When changing this flow, test a missing poster on direct load and client navigation, including the HTTP status on direct load. Handle later refresh failures in the component that requests more results.
+Await detail requests and handle fetch errors and missing data before reading fields for `useMeta` or `useSchemaOrg`. The poster detail endpoint returns HTTP 404 for an unknown slug. When changing this flow, test a missing poster on direct load and client navigation, including the HTTP status on direct load. Handle later refresh failures in the component that requests more results.
