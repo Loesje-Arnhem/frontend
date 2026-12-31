@@ -1,5 +1,21 @@
 # Nitro and WordPress
 
+## API routing
+
+[getUrl](../server/utils/getUrl.ts) combines the WordPress site URL with a path from [app.config.ts](../app/app.config.ts). Keep leading and trailing slashes on each configured path. Pass `type` without a leading slash.
+
+| Request | App config key | Example input to `getUrl` |
+| --- | --- | --- |
+| WordPress content | `wordpressApiUrl` | `{ type: 'posts', fields: ['title'] }` |
+| Loesje menu and header | `loesjeApiUrl` | `{ api: 'loesje', type: 'v1/header' }` |
+| WooCommerce products and categories | `woocommerceStoreApiUrl` | `{ type: 'products', fields: ['name'], isCommerce: true }` |
+| WooCommerce cart and checkout | `woocommerceStoreApiUrl` | `{ api: 'woocommerceStore', type: 'cart' }` |
+| WooCommerce settings | `woocommerceRestApiUrl` | `{ api: 'woocommerceRest', type: 'shipping/zones' }` |
+
+- Keep cart tokens and nonces scoped to the current request with [storeHeaders](../server/utils/store.ts). Use [getStoreSettings](../server/utils/getStoreSettings.ts) for authenticated settings requests. Keep consumer credentials in private runtime config.
+- Use [getWordPressUrl](../server/utils/getWordPressUrl.ts) when mapping menu and related page links. It reads `useRuntimeConfig().public.apiUrl`, strips trailing slashes and throws if the site URL is missing. Avoid hardcoded production fallbacks.
+- When changing URL construction, check all four APIs against a different host, with and without a trailing slash. Check missing configuration, menu and related page links, and the [prerender and feed checks](delivery.md#build-and-discovery).
+
 ## New and migrated WordPress endpoints
 
 Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](../server/api/posts/posts.get.ts) handlers. Migrate one resource at a time. Check callers before changing routes, query defaults, response fields or missing-record behavior.
@@ -35,7 +51,7 @@ The [shared types](../shared/types/Poster.ts) describe the public archive, detai
 ### Archive
 
 1. [GET /api/posters/posters](../server/api/posters/posters.get.ts) validates the query locally. Defaults are page 1 and 20 items per page. Preserve comma-separated ID lists for subjects, sources and favorites.
-2. [getUrl](../server/utils/getUrl.ts) uses the REST base from [app.config.ts](../app/app.config.ts). It maps `subjectIds` and `sourceIds` to `subjects` and `sources`. The handler converts date filters with [getDate](../server/utils/getDate.ts) before building `date_before` and `date_after`.
+2. [getUrl](../server/utils/getUrl.ts) maps `subjectIds` and `sourceIds` to `subjects` and `sources`. The handler converts date filters with [getDate](../server/utils/getDate.ts) before building `date_before` and `date_after`.
 3. Keep access to the raw response headers. The handler compares the page with `X-WP-TotalPages` to produce `hasNextPage`. It validates the header and body through [parseData](../server/utils/parseData.ts) and maps each item to `id`, `slug`, `title` and optional `featuredImage`.
 4. Check the [overview](app.md) against the response `{ items, hasNextPage }`. Test a populated page, the final page, no matches and invalid query input.
 
