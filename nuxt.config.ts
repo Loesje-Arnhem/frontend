@@ -231,7 +231,6 @@ export default defineNuxtConfig({
         esModuleInterop: true,
         types: [
           '@types/body-scroll-lock',
-          'vite-plugin-pwa/client',
           '@types/rss',
         ],
       },
@@ -261,6 +260,12 @@ export default defineNuxtConfig({
 
   telemetry: false,
   hooks: {
+    'pwa:beforeBuildServiceWorker'({ generateSW }) {
+      // Nuxt PWA adds this glob for prerendered pages. Cache payloads only at runtime.
+      if (generateSW.globPatterns) {
+        generateSW.globPatterns = generateSW.globPatterns.filter(pattern => pattern !== '**/_payload.json')
+      }
+    },
     async 'prerender:routes'(ctx: { routes: Set<string> }) {
       const PAGESIZE = 20
       // const PAGESIZE = 99
@@ -382,11 +387,10 @@ export default defineNuxtConfig({
     strategies: 'generateSW',
     registerWebManifestInRouteRules: true,
     registerType: 'autoUpdate',
-    workbox: {
+    generateSW: {
       cleanupOutdatedCaches: true,
       navigateFallback: null,
       globPatterns: ['**/*.{js,css,woff2}', 'index.html'],
-      globIgnores: ['**/_payload.json'],
       runtimeCaching: [
         {
           urlPattern: ({ request }) => request.destination === 'image',
@@ -450,19 +454,6 @@ export default defineNuxtConfig({
         },
       ],
     },
-    // workbox: {
-    // },
-    // workbox: {
-    //   importScripts: ["/badge.js"],
-    //   globPatterns: ["**/*.{js,css,png,jpg,svg,ico,avif,webp,woff2}"],
-    //   // Only precache these files - html should be excluded
-    //   // globPatterns: ['**/*.{js,css}'],
-
-    //   // Don't fallback on document based (e.g. `/some-page`) requests
-    //   // Even though this says `null` by default, I had to set this specifically to `null` to make it work
-    //   // navigateFallback: '/',
-    //   // globPatterns: ['**/*.{js,css,html,json,svg,webp,avif,png}'],
-    // },
     manifest: {
       id: 'loesje',
       background_color: backgroundColor,
