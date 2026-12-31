@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import type { ErrorObject } from '@vuelidate/core'
-import type { Option } from '~/types/Option'
 
 defineOptions({
   inheritAttrs: false,

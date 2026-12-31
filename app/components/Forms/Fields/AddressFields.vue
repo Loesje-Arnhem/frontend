@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { useVuelidate } from '@vuelidate/core'
-import type { Option } from '~/types/Option'
 
 const emits = defineEmits([
   'update:country',

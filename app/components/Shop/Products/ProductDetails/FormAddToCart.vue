@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { Option } from '~/types/Option'
-
 const { t } = useI18n()
 
 const props = defineProps<{
