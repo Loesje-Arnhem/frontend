@@ -1,12 +1,8 @@
-import { apiUrl } from './data/siteDetails'
-
 export default defineAppConfig({
-  // apiUrl: 'https://shop.loesje.nl/',
-  shopUrl: `${apiUrl}winkeltje`,
-  // apiUrl: 'http://localhost:8000/',
-  wpUrl: 'https://shop.loesje.nl',
-  apiUrl: 'https://shop.loesje.nl/wp-json/wp/v2/',
-  woocommerceApiUrl: 'https://shop.loesje.nl/wp-json/wc/store/v1/',
+  wordpressApiUrl: '/wp-json/wp/v2/',
+  loesjeApiUrl: '/wp-json/loesje/',
+  woocommerceStoreApiUrl: '/wp-json/wc/store/v1/',
+  woocommerceRestApiUrl: '/wp-json/wc/v3/',
   baseUrl: 'https://www.loesje.nl',
   categories: ['politics'],
   facebook: 'https://www.facebook.com/loesjevdposters/',

@@ -29,7 +29,7 @@ export const updateCart = async (
   action: 'add-item' | 'update-item' | 'remove-item' | 'apply-coupon' | 'remove-coupon',
   params: Record<string, unknown>,
 ): Promise<Cart> => {
-  const url = getUrl({ api: 'store', type: `cart/${action}` as const })
+  const url = getUrl({ api: 'woocommerceStore', type: `cart/${action}` as const })
   const response = await $fetch(url, {
     method: 'POST',
     headers: storeHeaders(event),

@@ -8,7 +8,7 @@ const menuItem = z.object({
 })
 
 export const MenuSchema: z.ZodType<MenuItemWithChildren[]> = z.array(menuItem).transform((items) => {
-  const { wpUrl } = useAppConfig()
+  const wpUrl = getWordPressUrl()
   const mapItem = (item: z.output<typeof menuItem>) => ({
     id: item.ID,
     title: item.title,

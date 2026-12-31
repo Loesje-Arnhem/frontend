@@ -22,21 +22,21 @@ type WordPressQuery = {
 }
 
 type ApiEndpoint
-  = | { api: 'store', type: 'cart' | 'checkout' | `cart/${string}` }
-    | { api: 'woocommerce', type: 'data/countries' | 'shipping/zones' | 'payment_gateways' }
+  = | { api: 'woocommerceStore', type: 'cart' | 'checkout' | `cart/${string}` }
+    | { api: 'woocommerceRest', type: 'data/countries' | 'shipping/zones' | 'payment_gateways' }
     | { api: 'loesje', type: 'menu' | 'v1/header' }
 
 export default (request: WordPressQuery | ApiEndpoint) => {
-  const { apiUrl, woocommerceApiUrl, wpUrl } = useAppConfig()
+  const { wordpressApiUrl, loesjeApiUrl, woocommerceStoreApiUrl, woocommerceRestApiUrl } = useAppConfig()
+  const siteUrl = getWordPressUrl()
   if ('api' in request) {
-    if (request.api === 'store') {
-      return `${woocommerceApiUrl}${request.type}`
+    if (request.api === 'woocommerceStore') {
+      return `${siteUrl}${woocommerceStoreApiUrl}${request.type}`
     }
-    if (request.api === 'woocommerce') {
-      return `${wpUrl}/wp-json/wc/v3/${request.type}`
+    if (request.api === 'woocommerceRest') {
+      return `${siteUrl}${woocommerceRestApiUrl}${request.type}`
     }
-    const base = request.type === 'v1/header' ? useRuntimeConfig().public.apiUrl : wpUrl
-    return `${base.replace(/\/$/, '')}/wp-json/loesje/${request.type}`
+    return `${siteUrl}${loesjeApiUrl}${request.type}`
   }
 
   const {
@@ -61,12 +61,12 @@ export default (request: WordPressQuery | ApiEndpoint) => {
     dateAfter,
   } = request
   const fields = [...request.fields]
-  let baseUrl = `${apiUrl}${type}/`
+  let baseUrl = `${siteUrl}${wordpressApiUrl}${type}/`
   if (id) {
     baseUrl = `${baseUrl}${id}`
   }
   else if (isCommerce) {
-    baseUrl = `${woocommerceApiUrl}${type}/`
+    baseUrl = `${siteUrl}${woocommerceStoreApiUrl}${type}/`
   }
 
   const url = new URL(baseUrl)

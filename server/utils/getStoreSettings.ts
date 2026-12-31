@@ -1,6 +1,6 @@
 export const getStoreSettings = async (type: 'data/countries' | 'shipping/zones' | 'payment_gateways') => {
   const { woocommerce } = useRuntimeConfig()
-  const url = getUrl({ api: 'woocommerce', type })
+  const url = getUrl({ api: 'woocommerceRest', type })
   const credentials = btoa(`${woocommerce.consumerKey}:${woocommerce.consumerSecret}`)
 
   return $fetch(url, {

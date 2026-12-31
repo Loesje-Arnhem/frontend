@@ -1,7 +1,7 @@
 import { MenuSchema } from '~~/server/schemas/MenuSchema'
 
 export default defineEventHandler(async (): Promise<MenuItemWithChildren[]> => {
-  const { wpUrl } = useAppConfig()
+  const wpUrl = getWordPressUrl()
   const { includeShop } = useRuntimeConfig().public
   const shopUrl = includeShop ? '' : wpUrl
   const url = getUrl({ api: 'loesje', type: 'menu' })

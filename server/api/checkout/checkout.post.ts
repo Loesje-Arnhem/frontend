@@ -14,7 +14,7 @@ export default defineEventHandler(async (event): Promise<CheckoutResult> => {
   const { billing_address, shipping_address, payment_method, shipToDifferentAddress }
     = await readValidatedBody(event, bodySchema.parse)
 
-  const url = getUrl({ api: 'store', type: 'checkout' })
+  const url = getUrl({ api: 'woocommerceStore', type: 'checkout' })
   const response = await $fetch(url, {
     method: 'POST',
     headers: storeHeaders(event),

@@ -13,7 +13,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The default WordPress and WooCommerce endpoints are defined in [`app/app.config.ts`](app/app.config.ts).
+Open [localhost:3000](http://localhost:3000). Set `NUXT_PUBLIC_API_URL` in your root `.env` file as shown below. WordPress and both WooCommerce APIs use this site URL with the paths defined in [`app/app.config.ts`](app/app.config.ts).
 
 ## Build and deploy
 

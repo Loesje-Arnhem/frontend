@@ -26,6 +26,6 @@ export const RelatedPagesSchema: z.ZodType<RelatedPage[]> = z.array(z.object({
   excerpt: rendered,
   link: z.string(),
 })).transform((pages) => {
-  const { wpUrl } = useAppConfig()
+  const wpUrl = getWordPressUrl()
   return pages.map(({ link, ...page }) => ({ ...page, uri: link.replace(wpUrl, '') }))
 })
