@@ -2,7 +2,7 @@
 
 ## New and migrated WordPress endpoints
 
-Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](../server/api/posts/index.get.ts) handlers. Migrate one resource at a time. Check callers before changing routes, query defaults, response fields or missing-record behavior.
+Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](../server/api/posts/posts.get.ts) handlers. Migrate one resource at a time. Check callers before changing routes, query defaults, response fields or missing-record behavior.
 
 1. Define a local Zod `querySchema` and call `await getValidatedQuery(event, querySchema.parse)` before fetching. Validate query strings before coercing numbers. Preserve valid caller values such as `exclude=0` and comma-separated IDs.
 2. Pass validated values to [getUrl](../server/utils/getUrl.ts). Request the fields the schema needs and enable embedding when the endpoint uses media.
@@ -14,7 +14,7 @@ Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](.
 
 - For new detail endpoints, return `undefined` from the schema when WordPress returns an empty array. Check the result in the handler and throw a 404 before returning the shared type. Let malformed responses fail validation. Preserve older endpoint contracts until their callers are migrated.
 - Reuse the internal Nitro API in server consumers such as [the news feed](../server/routes/rss/index.ts). Keep WordPress fetching, schema validation and media mapping in the API. Use a validated query option for extra fields when only one consumer needs them.
-- The news feed requests `/api/posts?view=feed&pageSize=20`. Keep full content and enclosure metadata out of the default summary response. The legacy `/api/posts/posts` route delegates to the same handler.
+- The news feed requests `/api/posts?view=feed&pageSize=20`. Keep full content and enclosure metadata out of the default summary response. Keep the handler in `posts.get.ts` for `/api/posts/posts`. The `index.get.ts` alias exposes it at `/api/posts` for RSS.
 
 ## WordPress field mapping
 
