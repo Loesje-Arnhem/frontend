@@ -21,6 +21,7 @@ Read the relevant guides before editing. Follow more than one when a change cros
 - Keep frontend changes in this repository. Coordinate changes to the WordPress REST API, ACF fields or WooCommerce with the backend maintainers.
 - Put routes in `app/pages/`, UI in `app/components/` and reusable client logic in `app/composables/`. Keep WordPress field mapping in Nitro under `server/`.
 - Follow nearby Vue `<script setup lang="ts">` and kebab-case template conventions. Reuse existing wrappers, CSS custom properties and media queries.
+- Use `useFetch` for API requests in Vue pages and components. Avoid wrapping a single `$fetch` call in `useAsyncData`. Follow the [data fetching guide](agents/app.md#data-fetching).
 - Use Nuxt auto-imports where available. For explicit project imports, prefer `~/` for the app and `~~/` for the repository root.
 - Export API return types shared by Vue and Nitro from top-level files in [shared/types](shared/types/). Use the auto-imported names in handlers and components. Keep WordPress schemas in `server/schemas/` and types used by only one side in `app/types/` or `server/types/`.
 - Prefer arrow functions, inferred types and narrowing. Keep single-use helpers local. Move reusable server helpers to `server/utils/`.

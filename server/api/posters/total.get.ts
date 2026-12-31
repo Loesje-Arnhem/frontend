@@ -1,19 +1,17 @@
-export default defineCachedEventHandler(
-  async () => {
-    const url = getUrl({
-      type: 'posters',
-      fields: ['id'],
-      pageSize: 1,
-    })
+import { PosterTotalSchema } from '~~/server/schemas/PostersSchema'
 
-    const response = await $fetch.raw(url).catch(error => error.data)
-    const totalPages = Number(response.headers.get('X-WP-TotalPages'))
+export default defineCachedEventHandler(async (): Promise<PosterTotal> => {
+  const url = getUrl({
+    type: 'posters',
+    fields: [],
+    pageSize: 1,
+  })
 
-    const data = { total: totalPages }
+  const response = await $fetch.raw(url)
+  const { total } = parseData({
+    items: response._data,
+    total: response.headers.get('X-WP-TotalPages'),
+  }, PosterTotalSchema)
 
-    return data
-  },
-  {
-    maxAge: 60 * 60 * 24 * 30,
-  },
-)
+  return { total }
+}, { maxAge: 60 * 60 * 24 * 30 })

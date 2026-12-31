@@ -1,56 +1,49 @@
 import { z } from 'zod'
-import { FeaturedImageSchema } from './FeaturedImageSchema'
+import { media, productFields, titleFields } from './ContentFields'
 import { TermsSchema } from './TermsSchema'
 
-export const PosterSchema = z.array(
-  z.object({
-    'id': z.number(),
-    'slug': z.string(),
-    'title': z.object({ rendered: z.string() }),
-    'acf': z.object({
-      related_products_title: z.string(),
-      // related_products_products: z.boolean().or(
-      //   z.array(
-      //     z.object({
-      //       product: z.boolean(),
-      //     }),
-      //   ),
-      // ),
-      pdf: z.union([z.boolean(), z.string(), z.number()]).transform((val) => {
-        if (typeof val === 'string') {
-          return val
-        }
-        return undefined
-      }),
-      date: z.string(),
-    }),
-    '_links': z.object({
-      'self': z.array(z.object({ href: z.string() })),
-      'collection': z.array(z.object({ href: z.string() })),
-      'about': z.array(z.object({ href: z.string() })),
-      'wp:attachment': z.array(z.object({ href: z.string() })),
-      'wp:term': z.array(
-        z.object({
-          taxonomy: z.string(),
-          embeddable: z.boolean(),
-          href: z.string(),
-        }),
-      ),
-      'curies': z.array(
-        z.object({
-          name: z.string(),
-          href: z.string(),
-          templated: z.boolean(),
-        }),
-      ),
-    }),
-    'wp:featuredmedia': z.array(FeaturedImageSchema).optional(),
-    '_embedded': z.object({
-      'wp:term': TermsSchema,
-    }),
-  }),
-)
-
-export const PosterQuerySchema = z.object({
+export const posterFields = {
+  ...titleFields,
   slug: z.string(),
+}
+
+export const posterMedia = {
+  'wp:featuredmedia': media,
+  '_embedded': z.object({
+    'wp:featuredmedia': media,
+    'wp:term': TermsSchema.optional(),
+  }).optional(),
+}
+
+export const posterDate = z.string().nullish().transform((date) => {
+  if (!date) {
+    return undefined
+  }
+  return date.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+}).pipe(z.iso.date().optional())
+
+const poster = z.object({
+  ...posterFields,
+  ...posterMedia,
+  acf: productFields.extend({
+    pdf: z.union([z.boolean(), z.string(), z.number()]).nullish()
+      .transform(value => typeof value === 'string' ? value : undefined),
+    date: posterDate,
+  }),
+}).transform((item): Poster => {
+  const tags = item._embedded?.['wp:term']?.flat() ?? []
+  const images = item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia']
+  return {
+    id: item.id,
+    slug: item.slug,
+    title: item.title,
+    featuredImage: getFeaturedImage(images, item.title),
+    date: item.acf.date ? new Date(item.acf.date).toString() : undefined,
+    pdf: item.acf.pdf,
+    subjects: getTagsByType(tags, 'subject'),
+    sources: getTagsByType(tags, 'source'),
+    relatedProducts: getRelatedProducts(item),
+  }
 })
+
+export const PosterSchema = z.array(poster).transform(([item]) => item)

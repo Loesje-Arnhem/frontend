@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { IPosterListItem } from '~/types/Content'
-
 defineProps<{
-  poster: IPosterListItem
+  poster: PosterListItem
 }>()
 </script>
 

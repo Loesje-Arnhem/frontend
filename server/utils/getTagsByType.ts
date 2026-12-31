@@ -1,18 +1,9 @@
-import type { ResponseTerm } from '../types/ResponseTerm'
-import type { Taxonomy } from '~/enums/taxonomy'
+import type { z } from 'zod'
+import type { TermSchema } from '~~/server/schemas/TermsSchema'
 
 export const getTagsByType = (
-  terms: ResponseTerm[],
-  type: Taxonomy.Source | Taxonomy.Subject,
-) => {
-  const tags = terms.filter(tag => tag.taxonomy === type)
-
-  return tags.map((tag) => {
-    return {
-      id: tag.id,
-      slug: tag.slug,
-      title: tag.name,
-      type: tag.taxonomy,
-    }
-  })
-}
+  terms: z.output<typeof TermSchema>[],
+  type: PosterTag['type'],
+): PosterTag[] => terms
+  .filter(term => term.taxonomy === type)
+  .map(({ id, slug, name }) => ({ id, slug, title: name, type }))

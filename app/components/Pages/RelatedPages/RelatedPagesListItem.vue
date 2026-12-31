@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { IRelatedPage } from '~/types/Content'
-
 defineProps<{
-  page: IRelatedPage
+  page: RelatedPage
 }>()
 </script>
 

@@ -1,24 +1,9 @@
-import type { PostFields } from '../schemas/PostSchema'
+import type { z } from 'zod'
+import type { contentFields } from '~~/server/schemas/ContentFields'
 
-export default (page: {
-  acf: Pick<PostFields, 'related_posters_search' | 'related_posters_subjects' | 'related_posters_title' | 'related_posters_posters'>
-}) => {
-  const {
-    related_posters_search,
-    related_posters_subjects,
-    related_posters_title,
-    related_posters_posters,
-  } = page.acf
-  let posterIds: number[] = []
-  if (related_posters_posters) {
-    posterIds = related_posters_posters.map(poster => poster.poster.ID)
-  }
-
-  const relatedPosters: RelatedPosters = {
-    title: related_posters_search || null,
-    search: related_posters_title || null,
-    subjects: related_posters_subjects || [],
-    posterIds,
-  }
-  return relatedPosters
-}
+export default ({ acf }: { acf: z.output<typeof contentFields> }): RelatedPosters => ({
+  title: acf.related_posters_search || null,
+  search: acf.related_posters_title || null,
+  subjects: acf.related_posters_subjects,
+  posterIds: acf.related_posters_posters.map(({ poster }) => poster.ID),
+})

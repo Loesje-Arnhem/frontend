@@ -18,25 +18,30 @@ Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](.
 
 ## WordPress field mapping
 
-- Follow [PostSchema](../server/schemas/PostSchema.ts) for ACF collections. Convert `false` and omitted collections to `[]` during parsing. Validate each item and reject `true` or malformed entries. An empty product list should leave `relatedProducts` undefined so the view hides the section.
+- Follow [ContentFields](../server/schemas/ContentFields.ts) for ACF collections. Skip empty relationship rows such as `{ product: false }` while retaining valid IDs. Convert `false` and omitted collections to `[]` during parsing. Validate each item and reject `true` or malformed entries. An empty product list should leave `relatedProducts` undefined so the view hides the section.
 - Normalize nullable optional fields to `undefined` and model them as optional properties, such as `title?: string`. Preserve empty strings and existing public `null` values where callers rely on them.
 - Posts can omit SEO and featured media. Check both top-level `wp:featuredmedia` and `_embedded['wp:featuredmedia']` before calling [getFeaturedImage](../server/utils/getFeaturedImage.ts).
 - Test valid and invalid queries, empty results, malformed upstream data and pagination boundaries. Check representative WordPress records alongside fixtures for missing fields and ACF edge cases. Keep an empty detail result distinct from a validation failure.
 
-## Existing poster endpoints
+## Pages
 
-The [app types](../app/types/Content.ts) still describe mapped poster data. Preserve the following behavior when migrating posters.
+- [Page detail](../server/api/pages/page.get.ts) accepts exactly one of `id` or `slug`. WordPress returns an object for an ID and an array for a slug. Use [PageSchema](../server/schemas/PageSchema.ts) for both and return 404 on an empty slug result.
+- Keep the page ID as the parent fallback for [related pages](../server/api/pages/related-pages.get.ts). Return local links and preserve optional ClubCollect data.
+
+## Posters
+
+The [shared types](../shared/types/Poster.ts) describe the public archive, detail, taxonomy and search results.
 
 ### Archive
 
-1. [GET /api/posters/posters](../server/api/posters/posters.get.ts) validates the query with [PostersQuerySchema](../server/schemas/PostersSchema.ts). Defaults are page 1 and 20 items per page. Preserve comma-separated ID lists for subjects, sources and favorites.
+1. [GET /api/posters/posters](../server/api/posters/posters.get.ts) validates the query locally. Defaults are page 1 and 20 items per page. Preserve comma-separated ID lists for subjects, sources and favorites.
 2. [getUrl](../server/utils/getUrl.ts) uses the REST base from [app.config.ts](../app/app.config.ts). It maps `subjectIds` and `sourceIds` to `subjects` and `sources`. The handler converts date filters with [getDate](../server/utils/getDate.ts) before building `date_before` and `date_after`.
-3. Keep access to the raw response headers. The handler compares the page with `X-WP-TotalPages` to produce `hasNextPage`. It validates the body through [parseData](../server/utils/parseData.ts) and maps each item to `id`, `slug` and `featuredImage`.
+3. Keep access to the raw response headers. The handler compares the page with `X-WP-TotalPages` to produce `hasNextPage`. It validates the header and body through [parseData](../server/utils/parseData.ts) and maps each item to `id`, `slug`, `title` and optional `featuredImage`.
 4. Check the [overview](app.md) against the response `{ items, hasNextPage }`. Test a populated page, the final page, no matches and invalid query input.
 
 ### Detail and other consumers
 
-- [GET /api/posters/poster](../server/api/posters/poster.get.ts) accepts `slug`. [PosterSchema](../server/schemas/PosterSchema.ts) validates a WordPress array. The handler maps the first record to `IPoster` or returns `null` for an empty array. Keep malformed payloads distinguishable from missing records.
+- [GET /api/posters/poster](../server/api/posters/poster.get.ts) accepts `slug`. [PosterSchema](../server/schemas/PosterSchema.ts) validates a WordPress array. The schema maps the first record to `Poster` or returns `undefined` for an empty array. The handler returns 404 for a missing poster. Keep malformed payloads distinguishable from missing records.
 - Update the requested fields, Zod schema and mapped type together. Preserve optional featured media, split embedded terms into subjects and sources, and expose a PDF only when the ACF value is a string.
-- The poster date comes from `acf.date` in `YYYYMMDD` format. Check the [poster RSS feed](../server/routes/rss/posters.ts) separately when changing dates or taxonomy mapping. It fetches WordPress data independently.
+- The poster date comes from `acf.date` in `YYYYMMDD` format. Check the [poster RSS feed](../server/routes/rss/posters.ts) separately when changing dates or taxonomy mapping. It requests `/api/posters/posters?view=feed&pageSize=20` for dates, subjects and enclosures.
 - Check [autocomplete](../server/api/posters/search.get.ts) and the [daily poster](../server/api/posters/daily-poster.get.ts) before changing shared schemas. Keep their smaller payloads intact.

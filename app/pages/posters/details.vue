@@ -9,18 +9,17 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data, error } = await useAsyncData(
-  `poster-${route.params.slug.toString()}`,
-  () =>
-    $fetch('/api/posters/poster', {
-      params: {
-        slug: route.params.slug.toString(),
-      },
-    }),
-)
+const slug = route.params.slug.toString()
+const { data, error } = await useFetch('/api/posters/poster', {
+  query: { slug },
+})
 
-if (error.value) {
-  throw createError(error.value)
+if (error.value || !data.value) {
+  throw createError({
+    statusCode: error.value?.statusCode ?? 404,
+    statusMessage: error.value?.statusMessage ?? 'Poster not found',
+    fatal: true,
+  })
 }
 
 useMeta({
@@ -33,7 +32,6 @@ useSchemaOrg(
   defineArticle({
     datePublished: data.value.date,
     headline: data.value.title,
-    // description: data.value.seo?.metaDesc,
   }),
 )
 </script>

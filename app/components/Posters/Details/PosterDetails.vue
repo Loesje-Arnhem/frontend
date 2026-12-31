@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { IPoster } from '~/types/Content'
-
 const props = defineProps<{
-  poster: IPoster
+  poster: Poster
 }>()
 
 const transitionName = computed(() => `image-${props.poster.id}`)

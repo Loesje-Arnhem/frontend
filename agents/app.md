@@ -17,6 +17,12 @@ Check the `i18n.paths` in `definePageMeta` before changing links. The [poster pa
 - Related posters use subject IDs and exclude the current poster. Check that the current poster stays out of the results when changing the [API](api.md).
 - Keep feature components under [Posters](../app/components/Posters/) and local styles scoped. Check [base.css](../app/assets/css/base.css) before introducing global styles. Verify keyboard access, image alternatives and small-screen layouts.
 
+## Data fetching
+
+- Use `useFetch` for API data in page and component setup. Pass parameters through `query` and let Nuxt infer the response type from the internal route. Reserve `useAsyncData` for custom asynchronous work that cannot be expressed with `useFetch`.
+- Omit the `key` option on `useFetch`. Let Nuxt generate it from the request and its query parameters. Pass the slug through `query` as in [post details](../app/pages/posts/details.vue) and [poster details](../app/pages/posters/details.vue).
+- Keep `$fetch` for Nitro handlers and imperative actions. Verify direct loads, client navigation between records and missing records after changing a detail request.
+
 ## Page error handling
 
-The detail page uses a slug-specific async data key. Handle fetch errors and missing data before reading fields for `useMeta` or `useSchemaOrg`. The detail endpoint currently returns `null` for an unknown slug. When changing this flow, test a missing poster on direct load and client navigation, including the HTTP status on direct load. Handle later refresh failures in the component that requests more results.
+Await detail requests and handle fetch errors and missing data before reading fields for `useMeta` or `useSchemaOrg`. The poster detail endpoint returns HTTP 404 for an unknown slug. When changing this flow, test a missing poster on direct load and client navigation, including the HTTP status on direct load. Handle later refresh failures in the component that requests more results.

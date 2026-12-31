@@ -9,13 +9,9 @@ definePageMeta({
 
 const { pageIds } = useAppConfig()
 
-const { data } = await useAsyncData(`posts`, () =>
-  $fetch('/api/pages/page', {
-    params: {
-      id: pageIds.posts,
-    },
-  }),
-)
+const { data } = await useFetch('/api/pages/page', {
+  query: { id: pageIds.posts },
+})
 
 if (!data.value) {
   throw createError({

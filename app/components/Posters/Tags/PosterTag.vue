@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { ITag } from '~/types/Content'
-
 const props = defineProps<{
-  tag: ITag
+  tag: PosterTag
 }>()
 
 const selectedTags = useSelectedTags()

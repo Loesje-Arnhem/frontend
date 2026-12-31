@@ -13,7 +13,7 @@ const { data } = useFetch('/api/posters/posters', {
   query: {
     include: props.posterIds.join(','),
     search: props.search,
-    subjects: props.subjects,
+    subjectIds: props.subjects.join(','),
     pageSize: 7,
   },
 })

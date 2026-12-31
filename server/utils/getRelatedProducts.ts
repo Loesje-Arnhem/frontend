@@ -1,21 +1,11 @@
-import type { ParsedPostFields, PostFields } from '../schemas/PostSchema'
+import type { z } from 'zod'
+import type { productFields } from '~~/server/schemas/ContentFields'
 
-export default (page: {
-  acf: Pick<PostFields | ParsedPostFields, 'related_products_products' | 'related_products_title'>
-}) => {
-  const { related_products_products, related_products_title } = page.acf
-
-  const productIds = (related_products_products || []).flatMap(
-    ({ product }) => product ? [product.ID] : [],
-  )
-
+export default ({ acf }: { acf: z.output<typeof productFields> }): RelatedProducts | undefined => {
+  const productIds = acf.related_products_products.flatMap(({ product }) => product ? [product.ID] : [])
   if (!productIds.length) {
     return undefined
   }
 
-  const products: RelatedProducts = {
-    title: related_products_title ?? undefined,
-    productIds,
-  }
-  return products
+  return { productIds, title: acf.related_products_title }
 }
