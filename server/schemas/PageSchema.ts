@@ -21,8 +21,11 @@ export const PageSchema: z.ZodType<Page> = detailSchema.extend({
 
 export const PageBySlugSchema = z.array(PageSchema).transform(([page]) => page)
 
-export const RelatedPagesSchema = z.array(z.object({
+export const RelatedPagesSchema: z.ZodType<RelatedPage[]> = z.array(z.object({
   ...titleFields,
   excerpt: rendered,
   link: z.string(),
-}))
+})).transform((pages) => {
+  const { wpUrl } = useAppConfig()
+  return pages.map(({ link, ...page }) => ({ ...page, uri: link.replace(wpUrl, '') }))
+})

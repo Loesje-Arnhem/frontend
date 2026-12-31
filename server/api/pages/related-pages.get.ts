@@ -8,7 +8,6 @@ const querySchema = z.object({
 
 export default defineEventHandler(async (event): Promise<RelatedPage[]> => {
   const { parentId, exclude } = await getValidatedQuery(event, querySchema.parse)
-  const { wpUrl } = useAppConfig()
   const url = getUrl({
     parent: parentId,
     exclude,
@@ -16,6 +15,5 @@ export default defineEventHandler(async (event): Promise<RelatedPage[]> => {
     fields: ['title', 'excerpt', 'link'],
   })
 
-  const pages = parseData(await $fetch(url), RelatedPagesSchema)
-  return pages.map(({ link, ...page }) => ({ ...page, uri: link.replace(wpUrl, '') }))
+  return parseData(await $fetch(url), RelatedPagesSchema)
 })

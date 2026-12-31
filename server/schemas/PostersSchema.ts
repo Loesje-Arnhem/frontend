@@ -2,13 +2,16 @@ import { z } from 'zod'
 import { feedEnclosure, mediaFields, titleFields, totalPages } from './ContentFields'
 import { posterDate, posterFields, posterMedia } from './PosterSchema'
 
-export const DailyPostersSchema = z.array(z.object({
+export const DailyPostersSchema: z.ZodType<Image | undefined> = z.array(z.object({
   ...titleFields,
   ...mediaFields,
-})).transform(([item]) => item && getFeaturedImage(
-  item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia'],
-  item.title,
-))
+})).transform(([item]) => {
+  if (!item) {
+    return undefined
+  }
+
+  return getFeaturedImage(item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia'], item.title)
+})
 
 export const PosterSearchSchema = z.array(z.object(posterFields))
 
