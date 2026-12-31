@@ -1,0 +1,15 @@
+# Prerendering, caching and deployment
+
+For a missing or stale poster, compare the live API response, rendered HTML and browser result for the same slug.
+
+## Build and discovery
+
+- Set `NUXT_PUBLIC_API_URL` to the WordPress site base URL with a trailing slash. The `prerender:routes` hook in [nuxt.config.ts](../nuxt.config.ts) appends `wp-json/wp/v2/`. Runtime requests use a separate REST base in [app.config.ts](../app/app.config.ts).
+- Check both the explicit Nitro routes and the hook. The hook requests up to three pages of 20 posters. Test an older poster outside that set as well as a recent one.
+- Verify `/rss/posters` and [the poster sitemap endpoint](../server/api/sitemap/posters.get.ts) after URL changes. The sitemap combines a WordPress query with [stored poster entries](../server/data/postersSitemap.ts). Check both sources for missing or duplicate URLs.
+
+## Cache and hosting
+
+- Inspect Nitro storage in the Nuxt config and the [startup plugin](../server/plugins/cache.ts), which clears the cache store. Check behavior before and after a restart.
+- Review Workbox runtime rules for documents, images, API calls and JSON. The API rule matches `loesje.nl/api/` and uses `NetworkFirst`. Check the deployed hostname with and without a controlling service worker. Keep private cart and checkout data out of shared caches.
+- [Netlify](../netlify.toml) runs `pnpm run build` and publishes `dist`. Check headers alongside Nuxt route rules. For blocked assets, reproduce the request and verify the relevant Content Security Policy directive before allowing a new origin. On a deploy preview, open a poster directly, reload it and navigate from the archive.
