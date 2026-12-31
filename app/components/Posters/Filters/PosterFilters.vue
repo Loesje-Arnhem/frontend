@@ -102,7 +102,7 @@ const today = () => {
       </div>
 
       <div
-        v-if="activeOverlays.subjects"
+        v-else-if="activeOverlays.subjects"
         key="subjects"
         class="tags"
         tabindex="-1"

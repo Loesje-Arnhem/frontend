@@ -1,29 +1,20 @@
-import type { ITag } from '~~/interfaces/IContent'
-import type { IResponseTerm } from '~~/server/types/IResponseTerm'
+import { z } from 'zod'
+import { TermSchema } from '~~/server/schemas/TermsSchema'
 
-export default defineEventHandler(async (event) => {
-  const type = event.context.params?.type
-  if (!type) {
-    return []
-  }
+const paramsSchema = z.object({
+  type: z.enum(['sources', 'subjects']),
+})
 
+const tagsSchema = z.array(TermSchema)
+
+export default defineEventHandler(async (event): Promise<PosterTag[]> => {
+  const { type } = await getValidatedRouterParams(event, paramsSchema.parse)
   const url = getUrl({
     type,
-    fields: ['name', 'slug', 'id', 'taxonomy'],
+    fields: ['name', 'slug', 'taxonomy'],
     pageSize: 99,
   })
 
-  const response = await $fetch<IResponseTerm[]>(url, {})
-  if (!response) {
-    return []
-  }
-  const items: ITag[] = response.map((item) => {
-    return {
-      id: item.id,
-      slug: item.slug,
-      title: item.name,
-      type: item.taxonomy,
-    }
-  })
-  return items
+  const terms = parseData(await $fetch(url), tagsSchema)
+  return getTagsByType(terms, type === 'sources' ? 'source' : 'subject')
 })

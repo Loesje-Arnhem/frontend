@@ -19,11 +19,7 @@ export type PostListItem = {
   excerpt: string
   content?: string
   featuredImage?: Image
-  enclosure?: {
-    url: string
-    type?: string
-    size?: number
-  }
+  enclosure?: FeedEnclosure
 }
 
 export type PostList = {

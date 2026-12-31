@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { IPosterListItem } from '~/types/Content'
-
 defineProps<{
-  posters: IPosterListItem[]
+  posters: PosterListItem[]
 }>()
 
 const img = useImage()

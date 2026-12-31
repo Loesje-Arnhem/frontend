@@ -17,16 +17,17 @@ const uri = computed(() => {
   }
 })
 
-const { data } = await useFetch('/api/pages/page', {
+const { data, error } = await useFetch('/api/pages/page', {
   params: {
     slug: uri.value,
   },
 })
 
-if (!data.value) {
+if (error.value || !data.value) {
   throw createError({
-    statusCode: 404,
-    statusMessage: 'Page Not Found',
+    statusCode: error.value?.statusCode ?? 404,
+    statusMessage: error.value?.statusMessage ?? 'Page not found',
+    fatal: true,
   })
 }
 

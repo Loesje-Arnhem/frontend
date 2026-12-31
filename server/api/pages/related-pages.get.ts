@@ -1,27 +1,21 @@
-import type { IRelatedPage } from '~/types/Content'
-import type { ResponseRelatedPage } from '~~/server/types/ResponseRelatedPage'
+import { z } from 'zod'
+import { RelatedPagesSchema } from '~~/server/schemas/PageSchema'
 
-export default defineEventHandler(async (event) => {
-  const query = getQuery(event)
+const querySchema = z.object({
+  parentId: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().nonnegative()),
+  exclude: z.string().regex(/^\d+(,\d+)*$/).optional(),
+})
+
+export default defineEventHandler(async (event): Promise<RelatedPage[]> => {
+  const { parentId, exclude } = await getValidatedQuery(event, querySchema.parse)
   const { wpUrl } = useAppConfig()
-
   const url = getUrl({
-    parent: Number(query.parentId),
-    exclude: query.exclude?.toString(),
+    parent: parentId,
+    exclude,
     type: 'pages',
     fields: ['title', 'excerpt', 'link'],
   })
-  const response = await $fetch<ResponseRelatedPage[]>(url)
-  if (!response) {
-    return []
-  }
-  const pages: IRelatedPage[] = response.map((page) => {
-    return {
-      uri: page.link.replace(wpUrl, ''),
-      id: page.id,
-      title: page.title.rendered,
-      excerpt: page.excerpt.rendered,
-    }
-  })
-  return pages
+
+  const pages = parseData(await $fetch(url), RelatedPagesSchema)
+  return pages.map(({ link, ...page }) => ({ ...page, uri: link.replace(wpUrl, '') }))
 })

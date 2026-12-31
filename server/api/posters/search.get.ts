@@ -1,41 +1,22 @@
 import { z } from 'zod'
 import { PosterSearchSchema } from '~~/server/schemas/PostersSchema'
-import type { IPostersSearchResult } from '~/types/Content'
 
 const querySchema = z.object({
   search: z.string(),
 })
 
-export default defineEventHandler(
-  async (event): Promise<IPostersSearchResult[]> => {
-    const query = await getValidatedQuery(event, body =>
-      querySchema.safeParse(body),
-    )
+export default defineEventHandler(async (event): Promise<PosterSearchResult[]> => {
+  const { search } = await getValidatedQuery(event, querySchema.parse)
+  if (search.length < 3) {
+    return []
+  }
 
-    if (!query.success) {
-      throw query.error.issues
-    }
+  const url = getUrl({
+    type: 'posters',
+    fields: ['title', 'slug'],
+    pageSize: 10,
+    search,
+  })
 
-    if (query.data.search.length < 3) {
-      return []
-    }
-
-    const url = getUrl({
-      type: 'posters',
-      fields: ['title', 'slug', 'id'],
-      pageSize: 10,
-      search: query.data.search,
-    })
-
-    const response = await $fetch(url)
-    const parsed = parseData(response, PosterSearchSchema)
-
-    return parsed.map((item) => {
-      return {
-        id: item.id,
-        slug: item.slug,
-        title: item.title.rendered,
-      }
-    })
-  },
-)
+  return parseData(await $fetch(url), PosterSearchSchema)
+})

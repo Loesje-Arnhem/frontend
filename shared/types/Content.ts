@@ -17,3 +17,9 @@ export type RelatedProducts = {
   productIds: number[]
   title?: string
 }
+
+export type FeedEnclosure = {
+  url: string
+  type?: string
+  size?: number
+}

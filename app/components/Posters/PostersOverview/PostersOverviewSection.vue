@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { IPosterListItem } from '~/types/Content'
-
 const props = withDefaults(
   defineProps<{
     title?: string
@@ -19,7 +17,6 @@ const props = withDefaults(
     dateAfter: undefined,
     subjectIds: () => [],
     sourceIds: () => [],
-    posterIds: () => [],
     include: () => [],
     exclude: undefined,
   },
@@ -54,10 +51,7 @@ const { status, data, refresh, clear } = useFetch('/api/posters/posters', {
       return response
     }
 
-    const items: {
-      items: IPosterListItem[]
-      hasNextPage: boolean
-    } = {
+    const items: PosterList = {
       items: [...data.value.items, ...response.items],
       hasNextPage: response.hasNextPage,
     }

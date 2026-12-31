@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { ITag } from '~/types/Content'
-
 defineProps<{
-  list: ITag[]
+  list: PosterTag[]
 }>()
 </script>
 

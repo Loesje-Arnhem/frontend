@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { ClubCollect } from '~/types/ClubCollect'
-
 defineProps<ClubCollect>()
 
 const showModal = ref(false)

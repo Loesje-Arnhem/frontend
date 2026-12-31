@@ -1,10 +1,8 @@
 <script lang="ts" setup>
-import type { IPosterListItem } from '~/types/Content'
-
 const localePath = useLocalePath()
 
 const props = defineProps<{
-  poster: IPosterListItem
+  poster: PosterListItem
 }>()
 
 const transitionName = computed(() => `image-${props.poster.id}`)

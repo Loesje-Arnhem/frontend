@@ -1,31 +1,27 @@
 import { z } from 'zod'
-import { postFields, postMedia, rendered } from './PostSchema'
+import { feedEnclosure, mediaFields, rendered, titleFields, totalPages } from './ContentFields'
 
 const listItem = z.object({
-  ...postFields,
+  ...titleFields,
+  date: z.string(),
   slug: z.string(),
   excerpt: rendered,
 })
 
 export const PostsSchema = z.object({
-  totalPages: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().nonnegative()),
+  totalPages,
   items: z.array(listItem),
 })
 
 const feedItem = listItem.extend({
-  ...postMedia,
+  ...mediaFields,
   content: rendered,
 }).transform(({ 'wp:featuredmedia': media, _embedded, ...item }) => {
   const images = media ?? _embedded?.['wp:featuredmedia']
-  const image = images?.[0]?.media_details?.sizes?.medium_large
   return {
     ...item,
     featuredImage: getFeaturedImage(images, item.title),
-    enclosure: image && {
-      url: image.source_url,
-      type: image.mime_type,
-      size: image.filesize,
-    },
+    enclosure: feedEnclosure(images),
   }
 })
 

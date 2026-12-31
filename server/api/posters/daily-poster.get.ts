@@ -1,50 +1,26 @@
+import { z } from 'zod'
 import { DailyPostersSchema } from '~~/server/schemas/PostersSchema'
-import z from 'zod'
 
-export default defineCachedEventHandler(
-  async (event): Promise<Image> => {
-    const query = await getValidatedQuery(event, (body) => {
-      const querySchema = z.object({
-        date: z.string().length(8),
-      })
-      return querySchema.safeParse(body)
-    })
+const querySchema = z.object({
+  date: z.string().regex(/^\d{8}$/)
+    .transform(value => value.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'))
+    .pipe(z.iso.date())
+    .transform(getDate),
+})
 
-    if (!query.success) {
-      throw query.error.issues
-    }
+export default defineCachedEventHandler(async (event): Promise<Image> => {
+  const { date } = await getValidatedQuery(event, querySchema.parse)
+  const url = getUrl({
+    type: 'daily-posters',
+    fields: ['title'],
+    image: true,
+    date,
+  })
 
-    const url = getUrl({
-      type: 'daily-posters',
-      fields: ['title'],
-      image: true,
-      date: query.data.date,
-    })
+  const image = parseData(await $fetch(url), DailyPostersSchema)
+  if (!image) {
+    throw createError({ statusCode: 204 })
+  }
 
-    const response = await $fetch(url)
-
-    const data = parseData(response, DailyPostersSchema)
-
-    if (!data.length) {
-      throw createError({
-        statusCode: 204,
-      })
-    }
-
-    const featuredImage = getFeaturedImage(
-      data[0]['wp:featuredmedia'],
-      data[0].title.rendered,
-    )
-
-    if (!featuredImage) {
-      throw createError({
-        statusCode: 204,
-      })
-    }
-
-    return featuredImage
-  },
-  {
-    maxAge: 60 * 60 * 24,
-  },
-)
+  return image
+}, { maxAge: 60 * 60 * 24 })

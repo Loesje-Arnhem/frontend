@@ -1,46 +1,53 @@
 import { z } from 'zod'
-import { FeaturedImageSchema } from './FeaturedImageSchema'
+import { feedEnclosure, mediaFields, titleFields, totalPages } from './ContentFields'
+import { posterDate, posterFields, posterMedia } from './PosterSchema'
 
-export const DailyPostersSchema = z.array(
-  z.object({
-    'id': z.number(),
-    'title': z.object({
-      rendered: z.string(),
-    }),
+export const DailyPostersSchema = z.array(z.object({
+  ...titleFields,
+  ...mediaFields,
+})).transform(([item]) => item && getFeaturedImage(
+  item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia'],
+  item.title,
+))
 
-    'wp:featuredmedia': z.array(FeaturedImageSchema).optional(),
-  }),
-)
+export const PosterSearchSchema = z.array(z.object(posterFields))
 
-export const PosterSearchSchema = z.array(
-  z.object({
-    id: z.number(),
-    slug: z.string(),
-    title: z.object({
-      rendered: z.string(),
-    }),
-  }),
-)
+const listItem = z.object({
+  ...posterFields,
+  ...mediaFields,
+}).transform((item): PosterListItem => ({
+  id: item.id,
+  slug: item.slug,
+  title: item.title,
+  featuredImage: getFeaturedImage(item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia'], item.title),
+}))
 
-export const PostersSchema = z.array(
-  z.object({
-    'id': z.number(),
-    'slug': z.string(),
-    'title': z.object({
-      rendered: z.string(),
-    }),
-    'wp:featuredmedia': z.array(FeaturedImageSchema).optional(),
-  }),
-)
+export const PostersSchema = z.object({
+  totalPages,
+  items: z.array(listItem),
+})
 
-export const PostersQuerySchema = z.object({
-  pageSize: z.string().default('20'),
-  page: z.string().default('1'),
-  include: z.string().optional(),
-  exclude: z.string().optional(),
-  search: z.string().optional(),
-  subjectIds: z.string().optional(),
-  sourceIds: z.string().optional(),
-  dateBefore: z.string().optional(),
-  dateAfter: z.string().optional(),
+const feedItem = z.object({
+  ...posterFields,
+  ...posterMedia,
+  date: z.string(),
+  acf: z.object({ date: posterDate }),
+}).transform((item): PosterListItem => {
+  const images = item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia']
+  return {
+    id: item.id,
+    slug: item.slug,
+    title: item.title,
+    date: item.acf.date ?? item.date,
+    subjects: getTagsByType(item._embedded?.['wp:term']?.flat() ?? [], 'subject'),
+    featuredImage: getFeaturedImage(images, item.title),
+    enclosure: feedEnclosure(images),
+  }
+})
+
+export const FeedPostersSchema = PostersSchema.extend({ items: z.array(feedItem) })
+
+export const PosterTotalSchema = z.object({
+  items: z.array(z.object({ id: z.number().int().positive() })),
+  total: totalPages,
 })
