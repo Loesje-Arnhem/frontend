@@ -1,21 +1,33 @@
-export default defineEventHandler(async (event) => {
-  const body = await readBody(event)
-  const times = body.time.split(':')
-  let startTime = ''
-  let endTime = ''
-  if (times.length === 2) {
-    startTime = times[0]
-    endTime = times[1]
-  }
-  let formattedDate = ''
-  const date = new Date(body.date)
-  if (date instanceof Date && !isNaN(date.valueOf())) {
-    console.log('----')
-    formattedDate = new Intl.DateTimeFormat('nl-NL', {
-      dateStyle: 'full',
-    }).format(date)
-  }
-  await $fetch('https://derobotvan.loesje.nl/workshopaanvragen.php', {
+import { z } from 'zod'
+import { WorkshopStatusSchema } from '~~/server/schemas/FormSchema'
+
+const required = z.string().trim().min(1)
+const count = z.union([z.int(), z.string().regex(/^\d+$/).transform(Number)])
+const bodySchema = z.object({
+  name: required,
+  companyName: required,
+  address: required,
+  zipcode: required,
+  city: required,
+  phoneNumber: required,
+  email: z.email(),
+  motivation: z.string().optional(),
+  date: z.iso.date(),
+  time: z.iso.time({ precision: -1 }),
+  totalAttendees: count.pipe(z.int().min(4).max(16)),
+  location: required,
+  totalWorkshops: count.pipe(z.int().positive()),
+  theme: z.string().optional(),
+})
+
+export default defineEventHandler(async (event): Promise<FormSuccess> => {
+  const body = await readValidatedBody(event, bodySchema.parse)
+  const [hours, minutes] = body.time.split(':')
+  const formattedDate = new Intl.DateTimeFormat('nl-NL', {
+    dateStyle: 'full',
+    timeZone: 'Europe/Amsterdam',
+  }).format(new Date(body.date))
+  const response = await $fetch.raw('https://derobotvan.loesje.nl/workshopaanvragen.php', {
     method: 'POST',
     body: {
       naam: body.name,
@@ -27,21 +39,17 @@ export default defineEventHandler(async (event) => {
       email: body.email,
       motivatie: body.motivation,
       wsdate: formattedDate,
-      wsstarttimeh: startTime,
-      wsstarttimem: endTime,
+      wsstarttimeh: hours,
+      wsstarttimem: minutes,
       countparticipants: body.totalAttendees,
       wslocation: body.location,
       countworkshops: body.totalWorkshops,
       schrijfthema: body.theme,
       akkoord: 'jsononly',
     },
-  }).catch((err) => {
-    throw createError({
-      statusCode: 400,
-      data: {
-        message: err.data,
-      },
-    })
+  }).catch(() => {
+    throw createError({ statusCode: 502, data: { message: 'formError' } })
   })
-  return 1
+
+  return parseData(response.status, WorkshopStatusSchema)
 })

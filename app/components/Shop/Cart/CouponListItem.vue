@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Coupon } from '~/types/Cart'
+const { t } = useI18n()
 
 const props = defineProps<{
   coupon: Coupon
@@ -22,8 +22,8 @@ const removeCoupon = async () => {
     })
     cartState.value = response
   }
-  catch (error: any) {
-    errorMessage.value = error.data.data.message
+  catch (error) {
+    errorMessage.value = getApiErrorMessage(error) ?? t('formError')
   }
   finally {
     pending.value = false

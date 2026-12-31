@@ -1,30 +1,10 @@
-import { createCart } from '~~/server/utils/createCart'
+import { z } from 'zod'
 
-export default defineEventHandler(async (event) => {
-  const { woocommerceApiUrl } = useAppConfig()
+const bodySchema = z.object({
+  code: z.string().trim().min(1),
+})
 
-  const body = await readBody(event)
-  const cookies = parseCookies(event)
-
-  try {
-    const response = await $fetch(`${woocommerceApiUrl}cart/apply-coupon`, {
-      params: {
-        code: body.code,
-      },
-      method: 'POST',
-      headers: {
-        'nonce': cookies.nonce,
-        'cart-token': cookies.token,
-      },
-    })
-    return createCart(response)
-  }
-  catch (error) {
-    throw createError({
-      statusCode: 400,
-      data: {
-        message: error.data.message,
-      },
-    })
-  }
+export default defineEventHandler(async (event): Promise<Cart> => {
+  const body = await readValidatedBody(event, bodySchema.parse)
+  return updateCart(event, 'apply-coupon', body)
 })

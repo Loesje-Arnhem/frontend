@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { useVuelidate } from '@vuelidate/core'
 
+const { t } = useI18n()
+
 const formData = reactive({
   code: '',
 })
@@ -33,8 +35,8 @@ const submit = async () => {
     })
     cartState.value = response
   }
-  catch (error: any) {
-    errorMessage.value = error.data.data.message
+  catch (error) {
+    errorMessage.value = getApiErrorMessage(error) ?? t('formError')
   }
   finally {
     pending.value = false

@@ -1,18 +1,8 @@
 <script lang="ts" setup>
-import type { IProductListItem } from '~/types/Content'
-
 const props = defineProps<{
-  product: IProductListItem
+  product: ProductListItem
 }>()
 
-const localePath = useLocalePath()
-
-// const url = localePath({
-//   name: 'shop-product',
-//   params: {
-//     slug: props.product.slug,
-//   },
-// })
 const url = props.product.url
 </script>
 

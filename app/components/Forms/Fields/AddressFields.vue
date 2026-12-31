@@ -54,8 +54,8 @@ const fetchAdress = async () => {
     emits('update:city', response.city)
     emits('update:street', response.street)
   }
-  catch (error: any) {
-    errorMessage.value = t(error.data.data.message)
+  catch (error) {
+    errorMessage.value = t(getApiErrorMessage(error) ?? 'formError')
   }
   finally {
     pending.value = false
@@ -72,15 +72,11 @@ const rules = {
 }
 const v$ = useVuelidate(rules, props)
 
-const { data } = await useAsyncData('countries', async () => {
-  const response = await $fetch('/api/store/countries')
-  const options: Option[] = response.map((item) => {
-    return {
-      value: item.code,
-      title: item.name,
-    }
-  })
-  return options
+const { data } = await useFetch('/api/store/countries', {
+  transform: countries => countries.map((item): Option => ({
+    value: item.code,
+    title: item.name,
+  })),
 })
 
 const streetFieldsAreReadonly = computed(() => {

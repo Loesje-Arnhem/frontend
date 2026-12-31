@@ -1,22 +1,11 @@
-import { createCart } from '~~/server/utils/createCart'
+import { CartSchema } from '~~/server/schemas/CartSchema'
 
-export default defineEventHandler(async (event) => {
-  const { woocommerceApiUrl } = useAppConfig()
+export default defineEventHandler(async (event): Promise<Cart> => {
+  const url = getUrl({ api: 'store', type: 'cart' })
+  const response = await $fetch.raw(url, { headers: storeHeaders(event) })
+  const cart = parseData(response._data, CartSchema)
 
-  const cookies = parseCookies(event)
-  const response = await $fetch.raw(`${woocommerceApiUrl}cart`, {
-    headers: {
-      'nonce': cookies.nonce,
-      'cart-token': cookies.token,
-    },
-  })
-  const nonce = response.headers.get('nonce')
-  const cartToken = response.headers.get('cart-token')
-
-  const cart = createCart(response._data)
-
-  event.node.res.setHeader('nonce', nonce ?? '')
-  event.node.res.setHeader('token', cartToken ?? '')
-
+  setResponseHeader(event, 'nonce', response.headers.get('nonce') ?? '')
+  setResponseHeader(event, 'token', response.headers.get('cart-token') ?? '')
   return cart
 })

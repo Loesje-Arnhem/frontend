@@ -1,32 +1,13 @@
-import { createCart } from '~~/server/utils/createCart'
+import { z } from 'zod'
+import { variation } from '~~/server/schemas/CartSchema'
 
-export default defineEventHandler(async (event) => {
-  const { woocommerceApiUrl } = useAppConfig()
+const bodySchema = z.object({
+  id: z.number().int().positive(),
+  quantity: z.number().int().positive(),
+  variation: variation.default([]),
+})
 
-  const body = await readBody(event)
-  const cookies = parseCookies(event)
-
-  try {
-    const response = await $fetch(`${woocommerceApiUrl}cart/add-item`, {
-      body: {
-        id: body.id,
-        quantity: body.quantity,
-        variation: body.variation,
-      },
-      method: 'POST',
-      headers: {
-        'nonce': cookies.nonce,
-        'cart-token': cookies.token,
-      },
-    })
-    return createCart(response)
-  }
-  catch (error) {
-    throw createError({
-      statusCode: 400,
-      data: {
-        message: error.data.message,
-      },
-    })
-  }
+export default defineEventHandler(async (event): Promise<Cart> => {
+  const body = await readValidatedBody(event, bodySchema.parse)
+  return updateCart(event, 'add-item', body)
 })

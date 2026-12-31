@@ -1,7 +1,8 @@
-import type { FeaturedImageResponseType } from '../types/FeaturedImageResponseType'
+import type { z } from 'zod'
+import type { FeaturedImageSchema } from '~~/server/schemas/FeaturedImageSchema'
 
 export default (
-  featuredImage: FeaturedImageResponseType[] | undefined,
+  featuredImage: z.output<typeof FeaturedImageSchema>[] | undefined,
   title?: string,
 ) => {
   const image = featuredImage?.[0]

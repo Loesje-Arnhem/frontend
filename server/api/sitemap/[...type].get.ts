@@ -1,15 +1,10 @@
-import { defineSitemapEventHandler } from '#imports'
-import { SitemapQuerySchema } from '~~/server/schemas/SitemapSchema'
-import { createSitemap } from '~~/server/utils/createSitemap'
+import { z } from 'zod'
 
-export default defineSitemapEventHandler(async (event) => {
-  const query = await getValidatedRouterParams(event, (body) => {
-    return SitemapQuerySchema.safeParse(body)
-  })
+const paramsSchema = z.object({
+  type: z.enum(['pages', 'posts', 'product', 'product_cat']),
+})
 
-  if (!query.success) {
-    throw query.error.issues
-  }
-
-  return await createSitemap(query.data.type)
+export default defineSitemapEventHandler(async (event): Promise<SitemapEntry[]> => {
+  const { type } = await getValidatedRouterParams(event, paramsSchema.parse)
+  return createSitemap(type)
 })

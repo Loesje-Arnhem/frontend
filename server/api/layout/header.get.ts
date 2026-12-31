@@ -1,11 +1,6 @@
-import { headerSchema } from '~~/server/schemas/HeaderSchema'
+import { HeaderSchema } from '~~/server/schemas/HeaderSchema'
 
-export default defineEventHandler(async () => {
-  const config = useRuntimeConfig()
-  const response = await $fetch(
-    '/wp-json/loesje/v1/header',
-    {
-      baseURL: config.public.apiUrl,
-    })
-  return parseData(response, headerSchema)
+export default defineEventHandler(async (): Promise<SiteHeader> => {
+  const url = getUrl({ api: 'loesje', type: 'v1/header' })
+  return parseData(await $fetch(url), HeaderSchema)
 })

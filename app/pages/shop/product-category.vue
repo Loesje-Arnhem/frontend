@@ -10,22 +10,16 @@ definePageMeta({
 
 const route = useRoute()
 
-const { data } = await useAsyncData(
-  `product-category-${route.params.category.toString()}-${route.params.subcategory.toString()}`,
-  () =>
-    $fetch('/api/product-categories/product-category', {
-      params: {
-        slug:
-          route.params.subcategory.toString()
-          || route.params.category.toString(),
-      },
-    }),
-)
+const slug = route.params.subcategory?.toString() || route.params.category.toString()
+const { data, error } = await useFetch('/api/product-categories/product-category', {
+  query: { slug },
+})
 
-if (!data.value) {
+if (error.value || !data.value) {
   throw createError({
-    statusCode: 404,
-    statusMessage: 'Page Not Found',
+    statusCode: error.value?.statusCode ?? 404,
+    statusMessage: error.value?.statusMessage ?? 'Page not found',
+    fatal: true,
   })
 }
 
