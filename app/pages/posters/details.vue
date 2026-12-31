@@ -7,15 +7,11 @@ defineI18nRoute({
 
 const route = useRoute()
 
-const { data, error } = await useAsyncData(
-  `poster-${route.params.slug.toString()}`,
-  () =>
-    $fetch('/api/posters/poster', {
-      params: {
-        slug: route.params.slug.toString(),
-      },
-    }),
-)
+const slug = route.params.slug.toString()
+const { data, error } = await useFetch('/api/posters/poster', {
+  key: `poster-${slug}`,
+  query: { slug },
+})
 
 if (error.value || !data.value) {
   throw createError({

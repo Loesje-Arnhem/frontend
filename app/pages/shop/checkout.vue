@@ -11,13 +11,9 @@ definePageMeta({
 
 const { pageIds } = useAppConfig()
 
-const { data } = await useAsyncData(`page-home`, () =>
-  $fetch('/api/pages/page', {
-    params: {
-      id: pageIds.checkout,
-    },
-  }),
-)
+const { data } = await useFetch('/api/pages/page', {
+  query: { id: pageIds.checkout },
+})
 
 if (!data.value) {
   throw createError({

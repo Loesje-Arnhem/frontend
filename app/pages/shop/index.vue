@@ -7,13 +7,9 @@ defineI18nRoute({
 
 const { pageIds } = useAppConfig()
 
-const { data } = await useAsyncData(`page-shop`, () =>
-  $fetch('/api/pages/page', {
-    params: {
-      id: pageIds.shop,
-    },
-  }),
-)
+const { data } = await useFetch('/api/pages/page', {
+  query: { id: pageIds.shop },
+})
 
 if (!data.value) {
   throw createError({
