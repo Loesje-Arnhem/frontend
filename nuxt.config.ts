@@ -463,10 +463,6 @@ export default defineNuxtConfig({
     //   // navigateFallback: '/',
     //   // globPatterns: ['**/*.{js,css,html,json,svg,webp,avif,png}'],
     // },
-    pwaAssets: {
-      config: './pwa-assets.config.ts',
-      includeHtmlHeadLinks: false,
-    },
     manifest: {
       id: 'loesje',
       background_color: backgroundColor,

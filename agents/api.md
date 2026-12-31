@@ -18,7 +18,8 @@ Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](.
 
 ## WordPress field mapping
 
-- Follow [PostSchema](../server/schemas/PostSchema.ts) for ACF collections. Convert `false` and omitted collections to `[]` during parsing. Validate each item and reject `true` or malformed entries. An empty product list should leave `relatedProducts` undefined so the view hides the section.
+- Always normalize literal ACF `false` values to `undefined` in the Zod schema, including whole collections and nested poster or product references. Reuse the field and relationship schemas in [AcfSchema](../server/schemas/AcfSchema.ts) for posts, pages and posters. Keep omitted collections undefined and preserve empty arrays. Reject `true` and malformed entries.
+- Skip undefined references when collecting IDs and preserve the order of valid entries. Return empty arrays for missing poster IDs and subjects. Leave `relatedProducts` undefined when no valid products remain so the view hides the section.
 - Normalize nullable optional fields to `undefined` and model them as optional properties, such as `title?: string`. Preserve empty strings and existing public `null` values where callers rely on them.
 - Posts can omit SEO and featured media. Check both top-level `wp:featuredmedia` and `_embedded['wp:featuredmedia']` before calling [getFeaturedImage](../server/utils/getFeaturedImage.ts).
 - Test valid and invalid queries, empty results, malformed upstream data and pagination boundaries. Check representative WordPress records alongside fixtures for missing fields and ACF edge cases. Keep an empty detail result distinct from a validation failure.
