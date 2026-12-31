@@ -344,6 +344,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    customRoutes: 'meta',
     defaultLocale: 'nl',
     baseUrl: 'https://www.loesje.nl/',
     locales: [
