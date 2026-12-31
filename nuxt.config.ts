@@ -266,6 +266,10 @@ export default defineNuxtConfig({
       // const PAGESIZE = 99
       const FETCH_TIMEOUT = 0
 
+      if (process.env.NUXT_SSR !== 'true') {
+        return
+      }
+
       const pauseFetching = () => {
         return new Promise((resolve) => {
           setTimeout(resolve, FETCH_TIMEOUT)
