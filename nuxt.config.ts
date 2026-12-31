@@ -110,13 +110,13 @@ export default defineNuxtConfig({
         {
           type: 'application/atom+xml',
           rel: 'alternate',
-          href: `/rss/posts`,
+          href: '/rss/posts',
           title: 'Loesje - Nieuws',
         },
         {
           type: 'application/atom+xml',
           rel: 'alternate',
-          href: `/rss/posters`,
+          href: '/rss/posters',
           title: 'Loesje - Posters',
         },
         {

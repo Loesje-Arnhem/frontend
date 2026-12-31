@@ -6,7 +6,7 @@ export default defineEventHandler(async () => {
   const feed = new RSS({
     ...rssHead,
     title: 'Loesje - Nieuws',
-    feed_url: `https://www.loesje.nl/rss/posts`,
+    feed_url: 'https://www.loesje.nl/rss/posts',
     description: `
       Loesje's posters vind je overal. Met haar positief-kritische teksten
       wil ze de wereld beter en mooier maken. Dat moet je niet overlaten aan

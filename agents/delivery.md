@@ -20,6 +20,11 @@ Check [the news feed](../server/routes/rss/posts.ts) against the [internal posts
 
 ## RSS regression check
 
-Run `python3 scripts/check-rss.py` from the repository root after `pnpm build`. It checks both XML files, including channel metadata, self URLs and item links. Zero items is valid.
+After `pnpm build`, run `xmllint --noout dist/rss/posts dist/rss/posters`. A missing file or malformed XML must fail the check even if the build succeeded. Inspect both channels and verify the following values. Zero items is valid.
+
+| File | Channel title | Self URL | Item URL prefix |
+| --- | --- | --- | --- |
+| `dist/rss/posts` | Loesje - Nieuws | `https://www.loesje.nl/rss/posts` | `https://www.loesje.nl/over-loesje/nieuws/` |
+| `dist/rss/posters` | Loesje - Posters | `https://www.loesje.nl/rss/posters` | `https://www.loesje.nl/posters/` |
 
 With WordPress reachable and the site root ending in a slash, the old build wrote news XML to `dist/rss`. Creating that directory for `/rss/posters` then failed with `EEXIST` even though the build succeeded. News and posters now use separate files under `dist/rss/`. Subscribers to `/rss` must switch to `/rss/posts`. There is no redirect.
