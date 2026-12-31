@@ -1,7 +1,9 @@
 <script lang="ts" setup>
-defineI18nRoute({
-  paths: {
-    nl: '/over-loesje/nieuws/[slug]',
+definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/over-loesje/nieuws/[slug]',
+    },
   },
 })
 

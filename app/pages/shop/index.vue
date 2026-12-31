@@ -1,7 +1,9 @@
 <script setup lang="ts">
-defineI18nRoute({
-  paths: {
-    nl: '/winkeltje',
+definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/winkeltje',
+    },
   },
 })
 

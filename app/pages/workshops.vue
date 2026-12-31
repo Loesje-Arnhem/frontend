@@ -1,7 +1,9 @@
 <script lang="ts" setup>
-defineI18nRoute({
-  paths: {
-    nl: '/workshop-creatief-schrijven',
+definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/workshop-creatief-schrijven',
+    },
   },
 })
 const { pageIds } = useAppConfig()

@@ -1,7 +1,9 @@
 <script lang="ts" setup>
-defineI18nRoute({
-  paths: {
-    nl: '/burgerschapsonderwijs',
+definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/burgerschapsonderwijs',
+    },
   },
 })
 const { pageIds } = useAppConfig()

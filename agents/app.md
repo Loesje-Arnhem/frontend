@@ -1,6 +1,6 @@
 # Pages and components
 
-Check `defineI18nRoute` before changing links. The [poster parent page](../app/pages/posters.vue) renders the navigation and child page, keyed by the full route.
+Check the `i18n.paths` in `definePageMeta` before changing links. The [poster parent page](../app/pages/posters.vue) renders the navigation and child page, keyed by the full route.
 
 | Dutch URL | Page | What to check |
 | --- | --- | --- |

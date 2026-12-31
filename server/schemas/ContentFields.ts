@@ -23,10 +23,12 @@ export const feedEnclosure = (images: z.output<typeof media>): FeedEnclosure | u
 const acfArray = <T extends z.ZodType>(item: T) =>
   z.array(item).or(z.literal(false)).transform(value => value || []).default([])
 
-const reference = z.object({ ID: z.number().int().positive() }).or(z.literal(false))
+const acfReference = z.object({ ID: z.number().int().positive() })
+  .or(z.literal(false).transform(() => undefined))
+
 export const productFields = z.object({
   related_products_title: z.string().nullish().transform(value => value ?? undefined),
-  related_products_products: acfArray(z.object({ product: reference })),
+  related_products_products: acfArray(z.object({ product: acfReference })),
 })
 
 export const contentFields = productFields.extend({
@@ -34,7 +36,8 @@ export const contentFields = productFields.extend({
   related_posters_title: z.string().nullish(),
   related_posters_search: z.string().nullish(),
   related_posters_subjects: acfArray(z.number()),
-  related_posters_posters: acfArray(z.object({ poster: reference })),
+  related_posters_posters: acfArray(z.object({ poster: acfReference }))
+    .transform(rows => rows.flatMap(({ poster }) => poster ? [{ poster }] : [])),
 })
 
 export const detailSchema = z.object({

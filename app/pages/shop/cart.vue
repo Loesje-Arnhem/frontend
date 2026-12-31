@@ -1,11 +1,10 @@
 <script setup lang="ts">
-defineI18nRoute({
-  paths: {
-    nl: '/winkeltje/winkelwagen',
-  },
-})
-
 definePageMeta({
+  i18n: {
+    paths: {
+      nl: '/winkeltje/winkelwagen',
+    },
+  },
   middleware: ['cart'],
 })
 
