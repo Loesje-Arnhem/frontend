@@ -1,30 +1,10 @@
 import type { ClubCollect } from './ClubCollect'
 import type { ISEO } from './ISEO'
-import type { Taxonomy } from '~~/enums/taxonomy'
-
-export type FeaturedImage = {
-  srcSet: string
-  src: string
-  alt: string
-  width?: number
-  height?: number
-}
+import type { Taxonomy } from '~/enums/taxonomy'
 
 export type IBase = {
   id: number
   title: string
-}
-
-export type IRelatedPosters = {
-  subjects: number[]
-  search: string | null
-  posterIds: number[]
-  title: string | null
-}
-
-export type IRelatedProducts = {
-  productIds: number[]
-  title: string | undefined
 }
 
 export type IRelatedPage = IBase & {
@@ -38,21 +18,10 @@ export type IPage = IBase & {
   seo: ISEO
   description: string
   youtubeId?: string
-  featuredImage?: FeaturedImage
-  relatedPosters: IRelatedPosters
-  relatedProducts?: IRelatedProducts
+  featuredImage?: Image
+  relatedPosters: RelatedPosters
+  relatedProducts?: RelatedProducts
   clubCollect?: ClubCollect
-}
-
-export type IPost = IBase & {
-  seo: ISEO
-  date: string
-  content: string
-  description: string
-  youtubeId?: string
-  featuredImage?: FeaturedImage
-  relatedPosters: IRelatedPosters
-  relatedProducts?: IRelatedProducts
 }
 
 export type ITag = IBase & {
@@ -63,17 +32,11 @@ export type ITag = IBase & {
 export type IPoster = IBase & {
   slug: string
   date?: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
   pdf: string
   sources: ITag[]
   subjects: ITag[]
-  relatedProducts?: IRelatedProducts
-}
-
-export type IPostListItem = IBase & {
-  slug: string
-  date: string
-  excerpt: string
+  relatedProducts?: RelatedProducts
 }
 
 export type IProductListItem = IBase & {
@@ -82,7 +45,7 @@ export type IProductListItem = IBase & {
   price?: number
   regularPrice?: number
   externalUrl: string | null
-  image?: FeaturedImage
+  image?: Image
 }
 
 export type IProduct = IBase & {
@@ -90,7 +53,7 @@ export type IProduct = IBase & {
   regularPrice?: number
   excerpt: string
   description: string
-  images: FeaturedImage[]
+  images: Image[]
   relatedProductIds: number[]
   attributes: {
     taxonomy: string
@@ -107,26 +70,17 @@ export type IPosterListItem = {
   id: number
   title: string
   slug: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
 }
 
 export type IDailyPoster = {
   id: number
   slug: string
-  featuredImage?: FeaturedImage
+  featuredImage?: Image
 }
 
 export type IPostersSearchResult = IBase & {
   slug: string
-}
-
-type IPostNode = {
-  node: IPost
-}
-
-export type IPosts = {
-  pageInfo: { hasNextPage: boolean, endCursor: string }
-  edges: IPostNode[]
 }
 
 export type IProductCategory = IBase & {

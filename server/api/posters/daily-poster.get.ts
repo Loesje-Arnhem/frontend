@@ -1,9 +1,8 @@
 import { DailyPostersSchema } from '~~/server/schemas/PostersSchema'
-import type { FeaturedImage } from '~/types/Content'
 import z from 'zod'
 
 export default defineCachedEventHandler(
-  async (event): Promise<FeaturedImage> => {
+  async (event): Promise<Image> => {
     const query = await getValidatedQuery(event, (body) => {
       const querySchema = z.object({
         date: z.string().length(8),

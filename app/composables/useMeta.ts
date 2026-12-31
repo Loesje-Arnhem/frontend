@@ -1,5 +1,3 @@
-import type { FeaturedImage } from '~/types/Content'
-
 export const useMeta = ({
   title,
   description,
@@ -7,7 +5,7 @@ export const useMeta = ({
 }: {
   title: string
   description?: string
-  image?: FeaturedImage
+  image?: Image
 }) => {
   useSeoMeta({
     title: () => title,

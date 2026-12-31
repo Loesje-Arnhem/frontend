@@ -1,39 +1,23 @@
-import type { ResponsePost } from '~~/server/types/ResponsePost'
-import type { IPost } from '~/types/Content'
+import { z } from 'zod'
+import { PostSchema } from '~~/server/schemas/PostSchema'
 
-export default defineEventHandler(async (event) => {
-  const query = getQuery(event)
+const querySchema = z.object({
+  slug: z.string().trim().min(1),
+})
+
+export default defineEventHandler(async (event): Promise<Post> => {
+  const { slug } = await getValidatedQuery(event, querySchema.parse)
   const url = getUrl({
-    slug: query.slug?.toString(),
+    slug,
     image: true,
     type: 'posts',
     fields: ['title', 'content', 'yoast_head_json', 'date', 'acf', 'excerpt'],
   })
-  const response = await $fetch<ResponsePost[]>(url)
 
-  if (response.length) {
-    const item = response[0]
-
-    const featuredImage = getFeaturedImage(item['wp:featuredmedia'])
-
-    let youtubeId: string | undefined = undefined
-    if (item.acf.youtube_id) {
-      youtubeId = item.acf.youtube_id
-    }
-
-    const post: IPost = {
-      id: item.id,
-      date: item.date,
-      title: item.title.rendered,
-      content: item.content.rendered,
-      seo: item.yoast_head_json,
-      description: stripHtmlTags(item.excerpt.rendered),
-      featuredImage,
-      youtubeId,
-      relatedPosters: getRelatedPosters(item),
-      relatedProducts: getRelatedProducts(item),
-    }
-    return post
+  const post = parseData(await $fetch(url), PostSchema)
+  if (!post) {
+    throw createError({ statusCode: 404, statusMessage: 'Post not found' })
   }
-  return null
+
+  return post
 })

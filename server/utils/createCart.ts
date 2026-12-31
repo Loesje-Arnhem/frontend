@@ -1,6 +1,5 @@
 import { CartSchema } from '../types/CartSchema'
 import type { Cart } from '~/types/Cart'
-import type { FeaturedImage } from '~/types/Content'
 
 export const createCart = (response: unknown) => {
   const parsed = CartSchema.safeParse(response)
@@ -18,7 +17,7 @@ export const createCart = (response: unknown) => {
 
   const cart: Cart = {
     items: data.items.map((item) => {
-      let image: FeaturedImage | undefined = undefined
+      let image: Image | undefined = undefined
 
       if (item.images.length) {
         image = {

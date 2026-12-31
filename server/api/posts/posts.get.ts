@@ -1,36 +1,35 @@
-import type { IPostListItem } from '~/types/Content'
-import type { ResponsePosts } from '~~/server/types/ResponsePosts'
+import { z } from 'zod'
+import { FeedPostsSchema, PostsSchema } from '~~/server/schemas/PostsSchema'
 
-export default defineEventHandler(async (event) => {
-  const query = getQuery(event)
-  let pageSize = 0
-  if (query.pageSize) {
-    pageSize = Number(query.pageSize)
+const querySchema = z.object({
+  view: z.enum(['summary', 'feed']).default('summary'),
+  page: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().positive()).default(1),
+  pageSize: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().positive().max(100)).optional(),
+  exclude: z.string().regex(/^\d+(,\d+)*$/).optional(),
+})
+
+export default defineEventHandler(async (event): Promise<PostList> => {
+  const { page, pageSize, exclude, view } = await getValidatedQuery(event, querySchema.parse)
+  const feed = view === 'feed'
+  const fields = ['title', 'excerpt', 'date', 'slug']
+  if (feed) {
+    fields.push('content')
   }
-  const page = query.page ? Number(query.page) : 1
 
   const url = getUrl({
     type: 'posts',
-    fields: ['title', 'excerpt', 'date', 'slug'],
+    fields,
+    image: feed,
     pageSize,
     page,
-    image: true,
-    exclude: query.exclude || null,
+    exclude,
   })
 
-  const response = await $fetch.raw(url).catch(error => error.data)
-  const totalPages = Number(response.headers.get('X-WP-TotalPages'))
-  const items = response._data.map((item: ResponsePosts) => {
-    return {
-      slug: item.slug,
-      title: item.title.rendered,
+  const response = await $fetch.raw(url)
+  const { items, totalPages } = parseData({
+    items: response._data,
+    totalPages: response.headers.get('X-WP-TotalPages'),
+  }, feed ? FeedPostsSchema : PostsSchema)
 
-      excerpt: item.excerpt.rendered,
-      date: item.date,
-    }
-  }) as IPostListItem[]
-  return {
-    hasNextPage: page < totalPages,
-    items,
-  }
+  return { items, hasNextPage: page < totalPages }
 })

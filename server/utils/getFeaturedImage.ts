@@ -1,24 +1,11 @@
 import type { FeaturedImageResponseType } from '../types/FeaturedImageResponseType'
-import type { FeaturedImage } from '~/types/Content'
 
 export default (
   featuredImage: FeaturedImageResponseType[] | undefined,
   title?: string,
 ) => {
-  if (!featuredImage) {
-    return undefined
-  }
-  const image = featuredImage[0]
-
-  if (image.code) {
-    return undefined
-  }
-
-  if (!image?.media_details?.sizes) {
-    return undefined
-  }
-
-  if (!image.source_url) {
+  const image = featuredImage?.[0]
+  if (!image || image.code || !image.media_details?.sizes || !image.source_url) {
     return undefined
   }
 
@@ -34,7 +21,7 @@ export default (
     alt = image.alt_text
   }
 
-  const result: FeaturedImage = {
+  const result: Image = {
     alt,
     width: image.media_details.width,
     height: image.media_details.height,

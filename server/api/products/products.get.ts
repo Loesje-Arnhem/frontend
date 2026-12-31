@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { FeaturedImage, IProductListItem } from '~/types/Content'
+import type { IProductListItem } from '~/types/Content'
 import type { ResponseProducts } from '~~/server/types/ResponseProducts'
 
 const querySchema = z.object({
@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
 
   const response = await $fetch<ResponseProducts[]>(url)
   const items: IProductListItem[] = response.map((item) => {
-    let image: FeaturedImage | undefined = undefined
+    let image: Image | undefined = undefined
     if (item.images.length) {
       image = {
         alt: item.images[0].alt,

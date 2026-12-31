@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import type { FeaturedImage } from '~/types/Content'
-
 const props = defineProps<{
   title: string
-  image?: FeaturedImage
+  image?: Image
   video?: string
   content?: string
   date?: string

@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { FeaturedImage } from '~/types/Content'
-
 withDefaults(
   defineProps<{
     sizes?: string
@@ -26,7 +24,7 @@ const getDate = () => {
   return `${date.getFullYear()}${month}${day}`
 }
 
-const poster = ref<FeaturedImage | undefined>(undefined)
+const poster = ref<Image | undefined>(undefined)
 
 const { execute } = useFetch('/api/posters/daily-poster', {
   params: {

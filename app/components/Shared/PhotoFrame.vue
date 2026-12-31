@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { FeaturedImage } from '~/types/Content'
-
 defineProps<{
-  image: FeaturedImage
+  image: Image
 }>()
 </script>
 

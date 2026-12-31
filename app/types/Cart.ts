@@ -1,5 +1,4 @@
 import type { z } from 'zod'
-import type { FeaturedImage } from './Content'
 import type {
   BillingAdressSchema,
   ShippingAdressSchema,
@@ -13,7 +12,7 @@ export type CartItem = {
     value: string
     attribute: string
   }[]
-  image?: FeaturedImage
+  image?: Image
   key: string
   id: number
   quantity: number

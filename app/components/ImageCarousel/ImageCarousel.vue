@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { FeaturedImage } from '~/types/Content'
-
 const props = defineProps<{
-  images: FeaturedImage[]
+  images: Image[]
 }>()
 
 const activeItemIndex = ref(0)
