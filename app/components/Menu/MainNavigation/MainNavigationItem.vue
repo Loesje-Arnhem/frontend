@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { MenuItemWithChildren } from '~/types/MenuItem'
-
 const props = defineProps<{
   item: MenuItemWithChildren
 }>()

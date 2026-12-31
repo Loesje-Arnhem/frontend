@@ -1,25 +1,4 @@
-export default ({
-  fields,
-  type,
-  id,
-  slug,
-  page,
-  image,
-  subjectIds,
-  sourceIds,
-  include,
-  exclude,
-  pageSize,
-  search,
-  parent,
-  productCategory,
-  featured = false,
-  categoryId,
-  isCommerce = false,
-  date,
-  dateBefore,
-  dateAfter,
-}: {
+type WordPressQuery = {
   fields: string[]
   type: string
   id?: string
@@ -40,15 +19,54 @@ export default ({
   date?: string
   dateBefore?: string
   dateAfter?: string
-}) => {
-  const { apiUrl, woocommerceApiUrl } = useAppConfig()
+}
 
-  let baseUrl = `${apiUrl}${type}/`
+type ApiEndpoint
+  = | { api: 'woocommerceStore', type: 'cart' | 'checkout' | `cart/${string}` }
+    | { api: 'woocommerceRest', type: 'data/countries' | 'shipping/zones' | 'payment_gateways' }
+    | { api: 'loesje', type: 'menu' | 'v1/header' }
+
+export default (request: WordPressQuery | ApiEndpoint) => {
+  const { wordpressApiUrl, loesjeApiUrl, woocommerceStoreApiUrl, woocommerceRestApiUrl } = useAppConfig()
+  const siteUrl = getWordPressUrl()
+  if ('api' in request) {
+    if (request.api === 'woocommerceStore') {
+      return `${siteUrl}${woocommerceStoreApiUrl}${request.type}`
+    }
+    if (request.api === 'woocommerceRest') {
+      return `${siteUrl}${woocommerceRestApiUrl}${request.type}`
+    }
+    return `${siteUrl}${loesjeApiUrl}${request.type}`
+  }
+
+  const {
+    type,
+    id,
+    slug,
+    page,
+    image,
+    subjectIds,
+    sourceIds,
+    include,
+    exclude,
+    pageSize,
+    search,
+    parent,
+    productCategory,
+    featured = false,
+    categoryId,
+    isCommerce = false,
+    date,
+    dateBefore,
+    dateAfter,
+  } = request
+  const fields = [...request.fields]
+  let baseUrl = `${siteUrl}${wordpressApiUrl}${type}/`
   if (id) {
     baseUrl = `${baseUrl}${id}`
   }
   else if (isCommerce) {
-    baseUrl = `${woocommerceApiUrl}${type}/`
+    baseUrl = `${siteUrl}${woocommerceStoreApiUrl}${type}/`
   }
 
   const url = new URL(baseUrl)
@@ -118,6 +136,5 @@ export default ({
   if (categoryId) {
     url.searchParams.set('category', categoryId)
   }
-  // console.log(url.href)
   return url.toString()
 }

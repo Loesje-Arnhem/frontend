@@ -1,43 +1,22 @@
 import { z } from 'zod'
 
-export const MenuSchema = z.array(
-  z.object({
-    ID: z.number(),
-    post_author: z.string(),
-    post_date: z.string(),
-    post_date_gmt: z.string(),
-    post_content: z.string(),
-    post_title: z.string(),
-    post_excerpt: z.string(),
-    post_status: z.string(),
-    comment_status: z.string(),
-    ping_status: z.string(),
-    post_password: z.string(),
-    post_name: z.string(),
-    to_ping: z.string(),
-    pinged: z.string(),
-    post_modified: z.string(),
-    post_modified_gmt: z.string(),
-    post_content_filtered: z.string(),
-    post_parent: z.number(),
-    guid: z.string(),
-    menu_order: z.number(),
-    post_type: z.string(),
-    post_mime_type: z.string(),
-    comment_count: z.string(),
-    filter: z.string(),
-    db_id: z.number(),
-    menu_item_parent: z.string(),
-    object_id: z.string(),
-    object: z.string(),
-    type: z.string(),
-    type_label: z.string(),
-    url: z.string(),
-    title: z.string(),
-    target: z.string(),
-    attr_title: z.string(),
-    description: z.string(),
-    classes: z.array(z.string()),
-    xfn: z.string(),
-  }),
-)
+const menuItem = z.object({
+  ID: z.number(),
+  menu_item_parent: z.string(),
+  url: z.string(),
+  title: z.string(),
+})
+
+export const MenuSchema: z.ZodType<MenuItemWithChildren[]> = z.array(menuItem).transform((items) => {
+  const wpUrl = getWordPressUrl()
+  const mapItem = (item: z.output<typeof menuItem>) => ({
+    id: item.ID,
+    title: item.title,
+    url: item.url.replace(wpUrl, ''),
+  })
+
+  return items.filter(item => item.menu_item_parent === '0').map(parent => ({
+    ...mapItem(parent),
+    children: items.filter(item => item.menu_item_parent === String(parent.ID)).map(mapItem),
+  }))
+})

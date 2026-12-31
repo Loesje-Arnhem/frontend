@@ -1,6 +1,5 @@
 <script lang="ts" setup>
-import type { Option } from '~/types/Option'
-import type { CartItem } from '~/types/Cart'
+const { t } = useI18n()
 
 const emit = defineEmits(['is-loading'])
 
@@ -29,8 +28,8 @@ const updateQuantity = async () => {
     })
     cartState.value = response
   }
-  catch (error: any) {
-    errorMessage.value = error.data.data.message
+  catch (error) {
+    errorMessage.value = getApiErrorMessage(error) ?? t('formError')
   }
   finally {
     emit('is-loading', false)
@@ -61,8 +60,8 @@ const removeItemFromCard = async () => {
     })
     cartState.value = response
   }
-  catch (error: any) {
-    errorMessage.value = error.data.data.message
+  catch (error) {
+    errorMessage.value = getApiErrorMessage(error) ?? t('formError')
   }
   finally {
     emit('is-loading', false)

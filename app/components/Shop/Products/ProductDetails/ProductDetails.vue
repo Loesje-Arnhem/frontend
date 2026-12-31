@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { IProduct } from '~/types/Content'
-
 defineProps<{
-  product: IProduct
+  product: Product
 }>()
 </script>
 

@@ -6,22 +6,37 @@ The frontend uses Nuxt 4, Vue 3, and TypeScript. Nuxt server routes fetch conten
 
 ## Local development
 
-With Node.js and pnpm installed, run:
+Install Node.js and pnpm. If you don't already have a `.env` file, copy [env.example](env.example) from the repository root.
+
+```bash
+cp -n env.example .env
+```
+
+Set `NUXT_PUBLIC_API_URL` in `.env` to your WordPress site root. Replace the example host with a reachable site, omit `wp-json` and include the trailing slash for prerendering. Fill in the credentials for the services you use.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The default WordPress and WooCommerce endpoints are defined in [`app/app.config.ts`](app/app.config.ts).
+Open [localhost:3000](http://localhost:3000).
+
+## API configuration
+
+[Nitro](server/utils/getUrl.ts) combines `NUXT_PUBLIC_API_URL` with these relative paths from [app.config.ts](app/app.config.ts).
+
+| App config key | Path | Used for |
+| --- | --- | --- |
+| `wordpressApiUrl` | `/wp-json/wp/v2/` | Posters, pages and posts |
+| `loesjeApiUrl` | `/wp-json/loesje/` | Menu and header |
+| `woocommerceStoreApiUrl` | `/wp-json/wc/store/v1/` | Products, categories, cart and checkout |
+| `woocommerceRestApiUrl` | `/wp-json/wc/v3/` | Countries, shipping zones and payment gateways |
+
+For WooCommerce settings, set `NUXT_WOOCOMMERCE_CONSUMER_KEY` and `NUXT_WOOCOMMERCE_CONSUMER_SECRET` on the server for the selected site. Keep credentials out of public configuration and Git.
 
 ## Build and deploy
 
-For a local production build, add the WordPress site URL to a root `.env` file. Include the trailing slash because the prerender hook appends the REST API path.
-
-```dotenv
-NUXT_PUBLIC_API_URL=https://shop.loesje.nl/
-```
+Set `NUXT_PUBLIC_API_URL` in both the build and runtime environments. The [prerender hook](nuxt.config.ts) appends `wp-json/wp/v2/` directly to the configured site URL.
 
 Run `pnpm build` to create the production build and `pnpm preview` to preview it locally. Prerendering needs access to WordPress. [`netlify.toml`](netlify.toml) defines the Netlify build and hosting settings.
 

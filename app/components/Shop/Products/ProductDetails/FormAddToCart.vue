@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import type { IProduct } from '~/types/Content'
-import type { Option } from '~/types/Option'
+const { t } = useI18n()
 
 const props = defineProps<{
-  product: IProduct
+  product: Product
 }>()
 
 type Attribute = {
@@ -39,8 +38,8 @@ const addToCart = async () => {
       }),
     )
   }
-  catch (error: any) {
-    errorMessage.value = error.data.data.message
+  catch (error) {
+    errorMessage.value = getApiErrorMessage(error) ?? t('formError')
   }
   finally {
     pending.value = false
@@ -48,14 +47,17 @@ const addToCart = async () => {
 }
 
 const updateSelectedAttribute = (index: number, value: string) => {
-  selectedAttributes.value[index].value = value
+  const selected = selectedAttributes.value[index]
+  if (selected) {
+    selected.value = value
+  }
 }
 
 onMounted(() => {
   selectedAttributes.value = props.product.attributes.map((a) => {
     return {
       attribute: a.taxonomy,
-      value: a.terms[0].slug,
+      value: a.terms[0]?.slug ?? '',
     }
   })
 })
@@ -105,7 +107,7 @@ const options: Option[] = [...Array(10).keys()].map((index) => {
           >
             <select-field
               :id="attribute.taxonomy"
-              :model-value="selectedAttributes[index].value"
+              :model-value="selectedAttributes[index]?.value ?? ''"
               :name="attribute.taxonomy"
               :title="attribute.name"
               :options="

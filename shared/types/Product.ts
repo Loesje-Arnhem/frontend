@@ -1,19 +1,19 @@
-export type IBase = {
+type ProductBase = {
   id: number
   title: string
 }
 
-export type IProductListItem = IBase & {
+export type ProductListItem = ProductBase & {
   url: string
   slug: string
-  price?: number
+  price: number
   regularPrice?: number
   externalUrl: string | null
   image?: Image
 }
 
-export type IProduct = IBase & {
-  price?: number
+export type Product = ProductBase & {
+  price: number
   regularPrice?: number
   excerpt: string
   description: string
@@ -30,6 +30,6 @@ export type IProduct = IBase & {
   }[]
 }
 
-export type IProductCategory = IBase & {
+export type ProductCategory = ProductBase & {
   content: string
 }

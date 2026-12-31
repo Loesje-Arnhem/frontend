@@ -1,27 +1,21 @@
 import { z } from 'zod'
-import { FeaturedImageSchema } from './FeaturedImageSchema'
-import { TermsSchema } from './TermsSchema'
+import { totalPages } from './ContentFields'
+import { posterFields, posterMedia } from './PosterSchema'
 
-export const AppPostersSchema = z.array(
-  z.object({
-    'id': z.number(),
-    'slug': z.string(),
-    'title': z.object({
-      rendered: z.string(),
-    }),
-
-    'wp:featuredmedia': z.array(FeaturedImageSchema),
-    '_embedded': z.object({
-      'wp:term': TermsSchema,
-    }),
-  }),
-)
-
-export const AppPostersQuerySchema = z.object({
-  pageSize: z.string().default('20'),
-  page: z.string().default('1'),
-  include: z.string().optional(),
-  exclude: z.string().optional(),
-  search: z.string().optional(),
-  subjectIds: z.string().optional(),
+export const AppPostersSchema = z.object({
+  totalPages,
+  items: z.array(z.object({
+    ...posterFields,
+    ...posterMedia,
+  }).transform((item) => {
+    const terms = item._embedded?.['wp:term']?.flat() ?? []
+    const images = item['wp:featuredmedia'] ?? item._embedded?.['wp:featuredmedia']
+    return {
+      id: item.id,
+      slug: item.slug,
+      title: item.title,
+      featuredImage: getFeaturedImage(images, item.title),
+      subjectIds: terms.filter(term => term.taxonomy === 'subject').map(term => term.id),
+    }
+  })),
 })

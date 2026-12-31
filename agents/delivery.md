@@ -4,7 +4,7 @@ For a missing or stale poster, compare the live API response, rendered HTML and 
 
 ## Build and discovery
 
-- Set `NUXT_PUBLIC_API_URL` to the WordPress site base URL with a trailing slash. The `prerender:routes` hook in [nuxt.config.ts](../nuxt.config.ts) appends `wp-json/wp/v2/`. Runtime requests use a separate REST base in [app.config.ts](../app/app.config.ts).
+- Set `NUXT_PUBLIC_API_URL` to the WordPress site base URL with a trailing slash. The `prerender:routes` hook in [nuxt.config.ts](../nuxt.config.ts) appends `wp-json/wp/v2/`. Runtime requests combine the same site URL with the API paths in [app.config.ts](../app/app.config.ts).
 - Check both the explicit Nitro routes and the hook. The hook requests up to three pages of 20 posters. Test an older poster outside that set as well as a recent one.
 - Verify `/rss/posters` and [the poster sitemap endpoint](../server/api/sitemap/posters.get.ts) after URL changes. The sitemap combines a WordPress query with [stored poster entries](../server/data/postersSitemap.ts). Check both sources for missing or duplicate URLs.
 

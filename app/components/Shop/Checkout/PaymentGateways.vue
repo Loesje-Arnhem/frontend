@@ -12,13 +12,12 @@ withDefaults(
 )
 const emit = defineEmits(['update:modelValue'])
 
-const { data } = await useAsyncData(`payment-gateways`, () =>
-  $fetch('/api/store/payment-gateways'),
-)
+const { data } = await useFetch('/api/store/payment-gateways')
 
 onMounted(() => {
-  if (data.value?.length) {
-    emit('update:modelValue', data.value[0].id)
+  const first = data.value?.[0]
+  if (first) {
+    emit('update:modelValue', first.id)
   }
 })
 </script>

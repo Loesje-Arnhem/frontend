@@ -7,7 +7,7 @@ Posters are the core of this Dutch-language Nuxt application. People browse and 
 Read the relevant guides before editing. Follow more than one when a change crosses layers.
 
 - [Pages and components](agents/app.md) covers Dutch routes, filters, favorites and page errors.
-- [Nitro and WordPress](agents/api.md) covers the posts pattern for new and migrated endpoints, ACF normalization and existing poster behavior.
+- [Nitro and WordPress](agents/api.md) covers WordPress, Loesje and WooCommerce URL construction, endpoint patterns, ACF normalization and poster behavior.
 - [Prerendering, caching and deployment](agents/delivery.md) covers route discovery, RSS, sitemaps, browser caching and Netlify.
 
 ## Working efficiently
@@ -22,6 +22,7 @@ Read the relevant guides before editing. Follow more than one when a change cros
 - Put routes in `app/pages/`, UI in `app/components/` and reusable client logic in `app/composables/`. Keep WordPress field mapping in Nitro under `server/`.
 - Follow nearby Vue `<script setup lang="ts">` and kebab-case template conventions. Reuse existing wrappers, CSS custom properties and media queries.
 - Use `useFetch` for API requests in Vue pages and components. Avoid wrapping a single `$fetch` call in `useAsyncData`. Follow the [data fetching guide](agents/app.md#data-fetching).
+- Build WordPress, Loesje and WooCommerce requests in Nitro with [getUrl](server/utils/getUrl.ts). Keep the site URL in `NUXT_PUBLIC_API_URL` and the relative API paths in [app.config.ts](app/app.config.ts). See [API routing](agents/api.md#api-routing).
 - Use Nuxt auto-imports where available. For explicit project imports, prefer `~/` for the app and `~~/` for the repository root.
 - Export API return types shared by Vue and Nitro from top-level files in [shared/types](shared/types/). Use the auto-imported names in handlers and components. Keep WordPress schemas in `server/schemas/` and types used by only one side in `app/types/` or `server/types/`.
 - Prefer arrow functions, inferred types and narrowing. Keep single-use helpers local. Move reusable server helpers to `server/utils/`.

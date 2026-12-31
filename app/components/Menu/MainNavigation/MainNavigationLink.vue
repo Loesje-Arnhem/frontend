@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { MenuItem } from '~/types/MenuItem'
-
 defineProps<{
   item: MenuItem
 }>()

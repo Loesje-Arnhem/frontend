@@ -15,5 +15,5 @@ export default defineNuxtRouteMiddleware(async () => {
   nonce.value = response.headers.get('nonce')
   token.value = response.headers.get('token')
 
-  cart.value = response._data
+  cart.value = response._data ?? null
 })

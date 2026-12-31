@@ -1,68 +1,30 @@
-import {
-  AppPostersQuerySchema,
-  AppPostersSchema,
-} from '~~/server/schemas/AppSchema'
-import { Taxonomy } from '~/enums/taxonomy'
+import { z } from 'zod'
+import { AppPostersSchema } from '~~/server/schemas/AppSchema'
 
-export default defineEventHandler(async (event) => {
-  const query = await getValidatedQuery(event, body =>
-    AppPostersQuerySchema.safeParse(body),
-  )
+const ids = z.string().regex(/^(?:\d+(?:,\d+)*)?$/).optional()
+const querySchema = z.object({
+  pageSize: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().positive().max(100)).default(20),
+  page: z.string().regex(/^\d+$/).pipe(z.coerce.number<string>().int().positive()).default(1),
+  include: ids,
+  exclude: ids,
+  subjectIds: ids,
+  search: z.string().optional(),
+})
 
-  if (!query.success) {
-    throw query.error.issues
-  }
-
-  const pageSize = Number(query.data.pageSize)
-  const page = Number(query.data.page)
-
+export default defineEventHandler(async (event): Promise<AppPosterList> => {
+  const query = await getValidatedQuery(event, querySchema.parse)
   const url = getUrl({
+    ...query,
     type: 'posters',
-    fields: ['title', 'slug', 'id'],
+    fields: ['title', 'slug'],
     image: true,
-    pageSize,
-    include: query.data.include,
-    exclude: query.data.exclude,
-    subjectIds: query.data.subjectIds,
-    search: query.data.search,
-    page,
   })
 
-  const response = await $fetch.raw(url).catch(error => error.data)
-  const totalPages = Number(response.headers.get('X-WP-TotalPages'))
+  const response = await $fetch.raw(url)
+  const { items, totalPages } = parseData({
+    items: response._data,
+    totalPages: response.headers.get('X-WP-TotalPages'),
+  }, AppPostersSchema)
 
-  const parsed = AppPostersSchema.safeParse(response._data)
-
-  if (!parsed.success) {
-    throw parsed.error.issues
-  }
-
-  const items = parsed.data.map((item) => {
-    const featuredImage = getFeaturedImage(
-      item['wp:featuredmedia'],
-      item.title.rendered,
-    )
-
-    let subjectIds: number[] = []
-    if (item._embedded['wp:term']) {
-      const tags = item._embedded['wp:term'].flat()
-      const subjects = getTagsByType(tags, Taxonomy.Subject)
-      subjectIds = subjects.map(subject => subject.id)
-    }
-
-    return {
-      id: item.id,
-      slug: item.slug,
-      featuredImage,
-      title: item.title.rendered,
-      subjectIds,
-    }
-  })
-
-  const data = {
-    hasNextPage: page < totalPages,
-    items,
-  }
-
-  return data
+  return { items, hasNextPage: query.page < totalPages }
 })

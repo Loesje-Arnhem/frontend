@@ -1,46 +1,31 @@
-const geti18nErrorKey = (key: string) => {
-  switch (key) {
-    case 'PostcodeNl_Service_PostcodeAddress_AddressNotFoundException':
-      return 'addressNotFound'
-    default:
-      return 'formError'
-  }
-}
+import { z } from 'zod'
+import { AddressSchema } from '~~/server/schemas/AddressSchema'
 
-export default defineEventHandler(async (event) => {
-  const { postcode, houseNumber, houseNumberSuffix } = getQuery(event)
-  const config = useRuntimeConfig()
+const querySchema = z.object({
+  postcode: z.string().trim().regex(/^\d{4} ?[a-z]{2}$/i).transform(value => value.replace(' ', '').toUpperCase()),
+  houseNumber: z.string().regex(/^\d+$/),
+  houseNumberSuffix: z.string().trim().regex(/^[\p{L}\d -]*$/u).default(''),
+})
 
-  const { key, secret } = config.postcode.api
-  const credentials = btoa(`${key}:${secret}`)
+const errorSchema = z.object({
+  statusCode: z.number().int().min(400).max(599),
+  data: z.object({ exceptionId: z.string() }),
+})
 
-  const response = await $fetch<{
-    street: string
-    city: string
-  }>(
-    `https://api.postcode.eu/nl/v1/addresses/postcode/${postcode}/${houseNumber}/${houseNumberSuffix}`,
-    {
-      headers: {
-        Authorization: `Basic ${credentials}`,
-      },
-    },
-  ).catch((err) => {
+export default defineEventHandler(async (event): Promise<AddressLookup> => {
+  const { postcode, houseNumber, houseNumberSuffix } = await getValidatedQuery(event, querySchema.parse)
+  const { key, secret } = useRuntimeConfig().postcode.api
+  const url = `https://api.postcode.eu/nl/v1/addresses/postcode/${postcode}/${houseNumber}/${encodeURIComponent(houseNumberSuffix)}`
+  const response = await $fetch(url, {
+    headers: { Authorization: `Basic ${btoa(`${key}:${secret}`)}` },
+  }).catch((error) => {
+    const { data } = errorSchema.safeParse(error)
+    const missing = data?.data.exceptionId === 'PostcodeNl_Service_PostcodeAddress_AddressNotFoundException'
     throw createError({
-      statusCode: err.statusCode,
-      data: {
-        message: geti18nErrorKey(err.data.exceptionId),
-      },
+      statusCode: data?.statusCode ?? 502,
+      data: { message: missing ? 'addressNotFound' : 'formError' },
     })
   })
 
-  if (typeof response === 'number') {
-    throw createError({
-      statusCode: 400,
-      data: {
-        message: 'errorCode',
-      },
-    })
-  }
-
-  return response
+  return parseData(response, AddressSchema)
 })

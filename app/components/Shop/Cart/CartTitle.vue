@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type { CartItem } from '~/types/Cart'
-
 defineProps<{
   item: CartItem
 }>()

@@ -1,40 +1,20 @@
 import { z } from 'zod'
-import type { ResponseProductCategory } from '~~/server/types/ResponseProductCategory'
-import type { IProductCategory } from '~/types/Content'
+import { productCategorySchema } from '~~/server/schemas/ProductCategorySchema'
 
-const querySchema = z.object({
-  slug: z.string(),
-})
+const querySchema = z.object({ slug: z.string().trim().min(1) })
 
-export default defineEventHandler(async (event) => {
-  const query = await getValidatedQuery(event, body =>
-    querySchema.safeParse(body),
-  )
-
-  if (!query.success) {
-    throw query.error.issues
-  }
-
+export default defineEventHandler(async (event): Promise<ProductCategory> => {
+  const { slug } = await getValidatedQuery(event, querySchema.parse)
   const url = getUrl({
     type: 'products/categories',
-    fields: ['name', 'id', 'description', 'slug'],
-    slug: query.data.slug,
+    fields: ['name', 'description', 'slug'],
+    slug,
     isCommerce: true,
   })
 
-  const response = await $fetch<ResponseProductCategory>(url)
-  if (!response.length) {
-    return null
-  }
-  const category = response.find(item => item.slug === query.data.slug)
+  const category = parseData(await $fetch(url), productCategorySchema(slug))
   if (!category) {
-    return null
+    throw createError({ statusCode: 404, statusMessage: 'Category not found' })
   }
-  const item: IProductCategory = {
-    id: category.id,
-    title: category.name,
-    content: category.description,
-  }
-
-  return item
+  return category
 })

@@ -37,7 +37,7 @@ export default (
         method: 'POST',
         body: formData,
       }).catch((err) => {
-        error.value = t(err.data.message)
+        error.value = t(getApiErrorMessage(err) ?? 'formError')
       })
       if (response === 1) {
         submitted.value = true
