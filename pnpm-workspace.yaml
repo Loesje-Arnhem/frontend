@@ -2,3 +2,12 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
   vue-demi: true
+
+# Remove these overrides when upstream dependencies accept patched releases.
+overrides:
+  # @vercel/nft only looks up binaries. Omit tar from its unused install and
+  # packaging commands until node-pre-gyp supports the tar 8 stream API.
+  '@mapbox/node-pre-gyp@2.0.3>tar': '-'
+  '@vercel/nft@1.11.23>glob': ^15.0.14
+  'htmlparser2@9>domutils': ^4.1.0
+  'readdir-glob@3.0.1>minimatch': ^11.0.8
