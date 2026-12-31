@@ -85,8 +85,6 @@ const loading = ref(false)
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .cart {
   margin-block-end: var(--spacing-l);
 }

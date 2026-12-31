@@ -62,8 +62,6 @@ const lockBodyScoll = (isOpen: boolean) => {
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .fade-enter-active,
 .fade-leave-active {
   transition: all var(--animation) 0.2s;

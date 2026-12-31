@@ -41,8 +41,6 @@ const { data } = await useFetch('/api/layout/header')
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .wrapper {
   max-inline-size: var(--container-width-md);
   padding-block-start: var(--spacing-s);

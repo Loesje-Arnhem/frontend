@@ -239,6 +239,20 @@ export default defineNuxtConfig({
   },
   postcss: {
     plugins: {
+      'postcss-custom-media-generator': {
+        '--dark-mode': '(prefers-color-scheme: dark)',
+        '--viewport-xxs': '(width >= 375px)',
+        '--viewport-xs': '(width >= 480px)',
+        '--viewport-sm': '(width >= 640px)',
+        '--viewport-md': '(width >= 768px)',
+        '--viewport-lg': '(width >= 1024px)',
+        '--viewport-xlg': '(width >= 1240px)',
+        '--portrait': '(orientation: portrait)',
+        '--landscape': '(orientation: landscape)',
+        '--show-full-navigation': '(width >= 768px)',
+        '--stand-alone': '(display-mode: standalone), (display-mode: window-controls-overlay)',
+      },
+
       'postcss-mixins': {
         mixinsDir: './app/assets/css/mixins/',
       },

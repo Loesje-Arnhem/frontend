@@ -44,8 +44,6 @@ const hasMedia = computed(() => {
 </template>
 
 <style scoped lang="css">
-@import "~/assets/css/media-queries/media-queries.css";
-
 .content-wrapper {
   @media print {
     padding: 0;

@@ -61,8 +61,6 @@ export default {
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .animate {
   animation: 20s infinite cubic-bezier(0.02, 0.01, 0.21, 1);
 }

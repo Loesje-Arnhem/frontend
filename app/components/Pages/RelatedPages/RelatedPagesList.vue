@@ -18,8 +18,6 @@ defineProps<{
 </template>
 
 <style module>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .list {
   @mixin block;
   @mixin list-reset;

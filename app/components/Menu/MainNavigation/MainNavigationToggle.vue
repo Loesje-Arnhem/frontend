@@ -38,8 +38,6 @@ defineEmits(['toggle-menu'])
 </template>
 
 <style module>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .title {
   transition: box-shadow var(--animation);
 }

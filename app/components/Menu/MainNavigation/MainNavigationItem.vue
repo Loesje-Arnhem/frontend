@@ -116,8 +116,6 @@ const id = useId()
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .menu-item {
   position: relative;
   flex: 0 0 auto;

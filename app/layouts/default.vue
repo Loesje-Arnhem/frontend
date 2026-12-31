@@ -70,8 +70,6 @@ useHead({
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .page {
   position: relative;
   display: flex;

@@ -93,6 +93,9 @@ importers:
       nuxt-schema-org:
         specifier: ^6.4.3
         version: 6.4.3(@nuxt/schema@4.7.1)(@unhead/vue@3.5.5(@oxc-project/types@0.160.0)(esbuild@0.28.2)(lightningcss@1.33.0)(oxc-parser@0.141.0)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(vue@3.5.48(typescript@6.0.3))(webpack@5.114.5(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.4)(mlly@1.8.2)(nuxt@4.7.1(584dd468ead03c9c0c8c395666c155ef))(oxc-parser@0.141.0)(rolldown@1.6.0)(unhead@3.5.5(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(webpack@5.114.5(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6)(webpack@5.114.5(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))))(vite@8.4.6)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      postcss-custom-media-generator:
+        specifier: ^1.1.0
+        version: 1.1.0(postcss@8.5.35)
       postcss-html:
         specifier: ^2.0.1
         version: 2.0.1(postcss@8.5.35)
@@ -5533,6 +5536,12 @@ packages:
     engines: {node: '>=20.19.0'}
     peerDependencies:
       postcss: ^8.4
+
+  postcss-custom-media-generator@1.1.0:
+    resolution: {integrity: sha512-9II9UTFpDTOFDC+ErkLLtUv94Ax/CdXPNpMC02jznO5fUxlUomxZDrmG2rkxBuN5AEHCgMYtXhFT0sATzr7MyA==}
+    engines: {node: '>=12.0.0'}
+    peerDependencies:
+      postcss: ^8.3.0
 
   postcss-custom-media@12.0.4:
     resolution: {integrity: sha512-ycmk10nx6vzRmzpcZXKU471Fbhsq583yRHGg1cA5HTZBEJob0Su83jTpw3KkPzfJrSXSP/TiL6bgWUuE4797Cw==}
@@ -12928,6 +12937,10 @@ snapshots:
       '@csstools/utilities': 3.0.0(postcss@8.5.35)
       postcss: 8.5.35
       postcss-value-parser: 4.2.0
+
+  postcss-custom-media-generator@1.1.0(postcss@8.5.35):
+    dependencies:
+      postcss: 8.5.35
 
   postcss-custom-media@12.0.4(postcss@8.5.35):
     dependencies:

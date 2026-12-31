@@ -64,8 +64,6 @@ const updateTheme = () => {
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .app-stores {
   @mixin block;
   @mixin clearfix;
