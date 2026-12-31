@@ -7,20 +7,17 @@ defineI18nRoute({
 
 const route = useRoute()
 
-const { data } = await useAsyncData(
-  `post-${route.params.slug.toString()}`,
-  () =>
-    $fetch('/api/posts/post', {
-      params: {
-        slug: route.params.slug.toString(),
-      },
-    }),
-)
+const slug = route.params.slug.toString()
+const { data, error } = await useFetch('/api/posts/post', {
+  key: `post-${slug}`,
+  query: { slug },
+})
 
-if (!data.value) {
+if (error.value || !data.value) {
   throw createError({
-    statusCode: 404,
-    statusMessage: 'Page Not Found',
+    statusCode: error.value?.statusCode ?? 404,
+    statusMessage: error.value?.statusMessage ?? 'Post not found',
+    fatal: true,
   })
 }
 
