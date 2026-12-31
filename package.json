@@ -15,9 +15,9 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/fonts": "0.14.0",
-    "@nuxt/icon": "2.6.5",
-    "@nuxt/scripts": "1.4.1",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/scripts": "^1.4.1",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/sitemap": "^8.6.2",
     "@nuxtjs/stylelint-module": "^5.2.1",
