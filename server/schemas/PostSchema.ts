@@ -18,21 +18,23 @@ export const postMedia = {
 const acfArray = <T extends z.ZodType>(item: T) =>
   z.array(item).or(z.literal(false)).transform(value => value || []).default([])
 
+const acfReference = z.object({ ID: z.number() }).or(z.literal(false).transform(() => undefined))
+
 const acf = z.object({
   youtube_id: z.string(),
   related_posters_title: z.string(),
   related_posters_search: z.string(),
   related_posters_subjects: acfArray(z.number()),
-  related_posters_posters: acfArray(z.object({
-    poster: z.object({ ID: z.number() }),
-  })),
+  related_posters_posters: acfArray(z.object({ poster: acfReference }))
+    .transform(rows => rows.flatMap(({ poster }) => poster ? [{ poster }] : [])),
   related_products_title: z.string().nullish().transform(value => value ?? undefined),
-  related_products_products: acfArray(z.object({
-    product: z.object({ ID: z.number() }),
-  })),
+  related_products_products: acfArray(z.object({ product: acfReference })),
 })
 
-export type PostFields = z.input<typeof acf>
+export type ParsedPostFields = z.output<typeof acf>
+export type PostFields = Omit<z.input<typeof acf>, 'related_posters_posters'> & {
+  related_posters_posters?: ParsedPostFields['related_posters_posters'] | false
+}
 
 export const PostSchema: z.ZodType<Post | undefined> = z.array(z.object({
   ...postFields,

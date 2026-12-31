@@ -1,17 +1,17 @@
-import type { PostFields } from '../schemas/PostSchema'
+import type { ParsedPostFields, PostFields } from '../schemas/PostSchema'
 
 export default (page: {
-  acf: Pick<PostFields, 'related_products_products' | 'related_products_title'>
+  acf: Pick<PostFields | ParsedPostFields, 'related_products_products' | 'related_products_title'>
 }) => {
   const { related_products_products, related_products_title } = page.acf
 
-  if (!related_products_products || !related_products_products.length) {
+  const productIds = (related_products_products || []).flatMap(
+    ({ product }) => product ? [product.ID] : [],
+  )
+
+  if (!productIds.length) {
     return undefined
   }
-
-  const productIds: number[] = related_products_products.map(
-    product => product.product.ID,
-  )
 
   const products: RelatedProducts = {
     title: related_products_title ?? undefined,
