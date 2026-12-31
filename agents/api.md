@@ -24,12 +24,12 @@ Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](.
 2. Pass validated values to [getUrl](../server/utils/getUrl.ts). Request the fields the schema needs and enable embedding when the endpoint uses media.
 3. Treat WordPress data as unknown. Validate it with [parseData](../server/utils/parseData.ts) and a Zod schema in `server/schemas/`. Avoid response casts and `$fetch<ResponseType>`. For pagination, use `$fetch.raw` and validate both `_data` and `X-WP-TotalPages` as in [PostsSchema](../server/schemas/PostsSchema.ts) before computing `hasNextPage`.
 4. Map validated fields to the public result on the server. Annotate the handler with the shared return type, such as `Promise<Post>` or `Promise<PostList>`. Reuse [Post, PostListItem and PostList](../shared/types/Post.ts) and [Image and related content types](../shared/types/Content.ts) where applicable. Use `z.input` for helpers that accept raw fields and `z.output` for helpers that require parsed values.
-5. Check other consumers, including [RSS](../server/routes/rss/index.ts), shared helpers and composables, before removing superseded response types. Search for direct calls as well as imports. A generated Nuxt declaration alone does not establish usage.
+5. Check other consumers, including [RSS](../server/routes/rss/posts.ts), shared helpers and composables, before removing superseded response types. Search for direct calls as well as imports. A generated Nuxt declaration alone does not establish usage.
 
 ## Detail results and internal consumers
 
 - For new detail endpoints, return `undefined` from the schema when WordPress returns an empty array. Check the result in the handler and throw a 404 before returning the shared type. Let malformed responses fail validation. Preserve older endpoint contracts until their callers are migrated.
-- Reuse the internal Nitro API in server consumers such as [the news feed](../server/routes/rss/index.ts). Keep WordPress fetching, schema validation and media mapping in the API. Use a validated query option for extra fields when only one consumer needs them.
+- Reuse the internal Nitro API in server consumers such as [the news feed](../server/routes/rss/posts.ts). Keep WordPress fetching, schema validation and media mapping in the API. Use a validated query option for extra fields when only one consumer needs them.
 - The news feed requests `/api/posts/posts?view=feed&pageSize=20` through the same handler as the overview. Keep full content and enclosure metadata out of the default summary response.
 
 ## WordPress field mapping

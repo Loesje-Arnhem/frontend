@@ -110,13 +110,13 @@ export default defineNuxtConfig({
         {
           type: 'application/atom+xml',
           rel: 'alternate',
-          href: `/rss`,
+          href: '/rss/posts',
           title: 'Loesje - Nieuws',
         },
         {
           type: 'application/atom+xml',
           rel: 'alternate',
-          href: `/rss/posters`,
+          href: '/rss/posters',
           title: 'Loesje - Posters',
         },
         {
@@ -162,7 +162,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/rss': {
+    '/rss/posts': {
       headers: {
         'content-type': 'text/xml',
       },
@@ -195,7 +195,7 @@ export default defineNuxtConfig({
     prerender: {
       interval: 3000,
       concurrency: 5,
-      routes: ['/rss', '/rss/posters', '/posters', '/'],
+      routes: ['/rss/posts', '/rss/posters', '/posters', '/'],
     },
     devStorage: {
       cache: {
