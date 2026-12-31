@@ -7,7 +7,7 @@ Posters are the core of this Dutch-language Nuxt application. People browse and 
 Read the relevant guides before editing. Follow more than one when a change crosses layers.
 
 - [Pages and components](agents/app.md) covers Dutch routes, filters, favorites and page errors.
-- [Nitro and WordPress](agents/api.md) traces poster queries, validation, field mapping and API consumers.
+- [Nitro and WordPress](agents/api.md) covers the posts pattern for new and migrated endpoints, ACF normalization and existing poster behavior.
 - [Prerendering, caching and deployment](agents/delivery.md) covers route discovery, RSS, sitemaps, browser caching and Netlify.
 
 ## Working efficiently
@@ -22,6 +22,7 @@ Read the relevant guides before editing. Follow more than one when a change cros
 - Put routes in `app/pages/`, UI in `app/components/` and reusable client logic in `app/composables/`. Keep WordPress field mapping in Nitro under `server/`.
 - Follow nearby Vue `<script setup lang="ts">` and kebab-case template conventions. Reuse existing wrappers, CSS custom properties and media queries.
 - Use Nuxt auto-imports where available. For explicit project imports, prefer `~/` for the app and `~~/` for the repository root.
+- Export API return types shared by Vue and Nitro from top-level files in [shared/types](shared/types/). Use the auto-imported names in handlers and components. Keep WordPress schemas in `server/schemas/` and types used by only one side in `app/types/` or `server/types/`.
 - Prefer arrow functions, inferred types and narrowing. Keep single-use helpers local. Move reusable server helpers to `server/utils/`.
 - Write visitor-facing text in Dutch. Reuse flat camelCase keys in [the Dutch locale](i18n/locales/nl.json) with `$t()` or `useI18n()`. Include accessible labels and empty states. Keep editorial content in WordPress.
 - Keep credentials server-side. Exclude local environment files and generated output from commits.
@@ -30,4 +31,5 @@ Read the relevant guides before editing. Follow more than one when a change cros
 
 - Use pnpm and the checked-in lockfile. Start development with `pnpm dev`. Run `pnpm exec nuxt prepare` if generated types are stale.
 - Run `pnpm typecheck`, `pnpm exec eslint <changed files>` and `pnpm exec stylelint <changed CSS or Vue files>` as applicable. The combined `pnpm lint` command applies fixes across the project.
+- For changes to shared types or auto-imports, regenerate Nuxt types and run `pnpm exec vue-tsc -b --noEmit` to check all referenced projects. Compare diagnostics with the starting branch and report any new errors.
 - Exercise the affected page or endpoint. For production integration checks, run `pnpm build` with WordPress reachable and the [build environment](agents/delivery.md) configured.
