@@ -10,10 +10,16 @@ For a missing or stale poster, compare the live API response, rendered HTML and 
 
 ## News RSS
 
-Check [the news feed](../server/routes/rss/index.ts) against the [internal posts API](api.md). Verify that `/rss` contains full post content, Dutch detail links and available medium-large image enclosures. Posts without a featured image are skipped. Check an empty feed as well.
+Check [the news feed](../server/routes/rss/posts.ts) against the [internal posts API](api.md). Verify that `/rss/posts` contains full post content, Dutch detail links and available medium-large image enclosures. Posts without a featured image are skipped. Check an empty feed as well.
 
 ## Cache and hosting
 
 - Inspect Nitro storage in the Nuxt config and the [startup plugin](../server/plugins/cache.ts), which clears the cache store. Check behavior before and after a restart.
 - Review Workbox runtime rules for documents, images, API calls and JSON. The API rule matches `loesje.nl/api/` and uses `NetworkFirst`. Check the deployed hostname with and without a controlling service worker. Keep private cart and checkout data out of shared caches.
 - [Netlify](../netlify.toml) runs `pnpm run build` and publishes `dist`. Check headers alongside Nuxt route rules. For blocked assets, reproduce the request and verify the relevant Content Security Policy directive before allowing a new origin. On a deploy preview, open a poster directly, reload it and navigate from the archive.
+
+## RSS regression check
+
+Run `python3 scripts/check-rss.py` from the repository root after `pnpm build`. It checks both XML files, including channel metadata, self URLs and item links. Zero items is valid.
+
+With WordPress reachable and the site root ending in a slash, the old build wrote news XML to `dist/rss`. Creating that directory for `/rss/posters` then failed with `EEXIST` even though the build succeeded. News and posters now use separate files under `dist/rss/`. Subscribers to `/rss` must switch to `/rss/posts`. There is no redirect.

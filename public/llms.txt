@@ -17,6 +17,6 @@
 ## Optional
 
 - [Bekijk Loesjes winkeltje](https://www.loesje.nl/winkeltje)
-- [RSS-feed voor nieuws](https://www.loesje.nl/rss)
+- [RSS-feed voor nieuws](https://www.loesje.nl/rss/posts)
 - [RSS-feed voor posters](https://www.loesje.nl/rss/posters)
 - [Sitemap van Loesje.nl](https://www.loesje.nl/sitemap_index.xml)

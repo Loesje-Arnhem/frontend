@@ -5,7 +5,7 @@
       <li>
         <nuxt-link
           class="link"
-          to="/rss"
+          to="/rss/posts"
           :external="true"
         >
           <app-icon
