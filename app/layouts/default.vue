@@ -1,7 +1,4 @@
-<script setup lang="ts">
-import type { AppleSplashScreen } from '@vite-pwa/assets-generator/config'
-import { object } from 'zod'
-
+<script lang="ts" setup>
 const { title, socialMedia } = useAppConfig()
 const {
   twitterUrl,
@@ -17,25 +14,6 @@ const { getFromStorage } = useFavorites()
 
 onMounted(() => {
   getFromStorage()
-})
-
-const { $pwaIcons } = useNuxtApp()
-
-const splashIcons = computed(() => {
-  if (!$pwaIcons) {
-    return []
-  }
-  const images = Object.values($pwaIcons.appleSplashScreen)
-    .filter((item) => {
-      return item !== undefined
-    })
-    .map((item) => {
-      return {
-        ...item.linkObject,
-        href: `/icons${item.linkObject?.href.replace('-light', '')}`,
-      }
-    })
-  return images
 })
 
 useSchemaOrg([
@@ -70,7 +48,6 @@ useHead({
   titleTemplate: (titleChunk) => {
     return titleChunk ? `${titleChunk} | Loesje` : 'Loesje'
   },
-  link: splashIcons.value,
 })
 </script>
 

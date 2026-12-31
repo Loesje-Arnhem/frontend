@@ -20,7 +20,7 @@ withDefaults(
   },
 )
 
-const model = defineModel<string>({ required: true })
+const model = defineModel<string | number>({ required: true })
 </script>
 
 <template>

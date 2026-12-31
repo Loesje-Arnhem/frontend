@@ -53,6 +53,7 @@ const submit = async () => {
       <input-text-field
         id="coupon"
         v-model="formData.code"
+        name="coupon"
         autocomplete="false"
         title="code"
         :errors="v$.code.$errors"
