@@ -14,7 +14,7 @@ export default defineEventHandler(async () => {
       verspreiden, geeft Loesje de wereld een zetje in de goede richting.`,
   })
 
-  const { items } = await $fetch('/api/posts', {
+  const { items } = await $fetch('/api/posts/posts', {
     query: { view: 'feed', pageSize: 20 },
   })
 

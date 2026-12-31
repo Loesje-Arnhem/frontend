@@ -14,7 +14,7 @@ Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](.
 
 - For new detail endpoints, return `undefined` from the schema when WordPress returns an empty array. Check the result in the handler and throw a 404 before returning the shared type. Let malformed responses fail validation. Preserve older endpoint contracts until their callers are migrated.
 - Reuse the internal Nitro API in server consumers such as [the news feed](../server/routes/rss/index.ts). Keep WordPress fetching, schema validation and media mapping in the API. Use a validated query option for extra fields when only one consumer needs them.
-- The news feed requests `/api/posts?view=feed&pageSize=20`. Keep full content and enclosure metadata out of the default summary response. Keep the handler in `posts.get.ts` for `/api/posts/posts`. The `index.get.ts` alias exposes it at `/api/posts` for RSS.
+- The news feed requests `/api/posts/posts?view=feed&pageSize=20` through the same handler as the overview. Keep full content and enclosure metadata out of the default summary response.
 
 ## WordPress field mapping
 
