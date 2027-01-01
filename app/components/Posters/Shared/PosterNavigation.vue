@@ -59,10 +59,6 @@ const showOverview = computed(() => {
 nav {
   @mixin hide-for-print;
 
-  @media (--stand-alone) {
-    padding-block-start: env(safe-area-inset-top);
-  }
-
   display: flex;
   margin-block-end: 1em;
 }

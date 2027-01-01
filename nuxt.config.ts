@@ -264,7 +264,6 @@ export default defineNuxtConfig({
         '--portrait': '(orientation: portrait)',
         '--landscape': '(orientation: landscape)',
         '--show-full-navigation': '(width >= 768px)',
-        '--stand-alone': '(display-mode: standalone), (display-mode: window-controls-overlay)',
       },
 
       'postcss-mixins': {

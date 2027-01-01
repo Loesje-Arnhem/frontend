@@ -56,15 +56,15 @@ useHead({
     <nuxt-pwa-manifest />
     <nuxt-route-announcer />
     <div class="page">
-      <header-top class="page-header-top sa-hidden" />
-      <the-header class="page-header sa-hidden" />
+      <header-top class="page-header-top" />
+      <the-header class="page-header" />
       <main
         id="content"
         class="main"
       >
         <slot />
       </main>
-      <the-footer class="page-footer sa-hidden" />
+      <the-footer class="page-footer" />
     </div>
   </div>
 </template>

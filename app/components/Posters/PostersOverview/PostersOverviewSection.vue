@@ -87,10 +87,7 @@ const loadMore = async () => {
     aria-labelledby="posters-overview-title"
   >
     <center-wrapper>
-      <h1
-        id="posters-overview-title"
-        class="sa-hidden"
-      >
+      <h1 id="posters-overview-title">
         <template v-if="title">
           {{ title }}
         </template>
