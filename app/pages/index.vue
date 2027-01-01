@@ -22,8 +22,10 @@ if (!data.value) {
   })
 }
 
+const { t } = useI18n()
+
 useMeta({
-  title: 'Blijf plakken',
+  title: t('stayStuck'),
   description: data.value.description,
 })
 </script>

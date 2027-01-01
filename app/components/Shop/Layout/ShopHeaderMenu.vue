@@ -8,7 +8,7 @@ const { totalProducts } = useCart()
     <ul class="list">
       <li>
         <nuxt-link :to="localePath({ name: 'shop-cart' })">
-          Winkelwagen
+          {{ $t("cart") }}
           <client-only>
             <span v-if="totalProducts">({{ totalProducts }})</span>
           </client-only>

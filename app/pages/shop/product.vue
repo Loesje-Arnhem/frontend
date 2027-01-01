@@ -43,7 +43,7 @@ defineProduct({
       aria-labelledby="featured-products"
     >
       <h1 id="featured-products">
-        Gerelateerde producten
+        {{ $t("relatedProducts") }}
       </h1>
       <product-list :product-ids="data.relatedProductIds" />
     </section>

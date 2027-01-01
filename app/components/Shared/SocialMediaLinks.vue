@@ -28,7 +28,7 @@ defineProps<{
           />
           <span class="sr-only">
             {{ title }}
-            <span lang="en">Facebook</span>
+            <span lang="en">{{ $t("facebook") }}</span>
           </span>
         </nuxt-link>
       </li>
@@ -46,7 +46,7 @@ defineProps<{
           />
           <span class="sr-only">
             {{ title }}
-            <span lang="en">BlueSky</span>
+            <span lang="en">{{ $t("blueSky") }}</span>
           </span>
         </nuxt-link>
       </li>
@@ -64,7 +64,7 @@ defineProps<{
           />
           <span class="sr-only">
             {{ title }}
-            <span lang="en">Twitter</span>
+            <span lang="en">{{ $t("twitter") }}</span>
           </span>
         </nuxt-link>
       </li>
@@ -82,7 +82,7 @@ defineProps<{
           />
           <span class="sr-only">
             {{ title }}
-            <span lang="en">LinkedIn</span>
+            <span lang="en">{{ $t("linkedIn") }}</span>
           </span>
         </nuxt-link>
       </li>
@@ -100,7 +100,7 @@ defineProps<{
           />
           <span class="sr-only">
             {{ title }}
-            <span lang="en">Instagram</span>
+            <span lang="en">{{ $t("instagram") }}</span>
           </span>
         </nuxt-link>
       </li>
@@ -118,7 +118,7 @@ defineProps<{
           />
           <span class="sr-only">
             {{ title }}
-            <span lang="en">Pinterest</span>
+            <span lang="en">{{ $t("pinterest") }}</span>
           </span>
         </nuxt-link>
       </li>

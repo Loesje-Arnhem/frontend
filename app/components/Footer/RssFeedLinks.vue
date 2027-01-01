@@ -1,6 +1,6 @@
 <template>
   <div class="app">
-    <h2>Rss feeds</h2>
+    <h2>{{ $t("rssFeeds") }}</h2>
     <ul class="list">
       <li>
         <nuxt-link
@@ -14,7 +14,7 @@
             :height="16"
             class="icon"
           />
-          Nieuws
+          {{ $t("posts") }}
         </nuxt-link>
       </li>
       <li>
@@ -29,7 +29,7 @@
             :height="16"
             class="icon"
           />
-          Posters
+          {{ $t("posters") }}
         </nuxt-link>
       </li>
     </ul>

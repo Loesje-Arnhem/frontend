@@ -47,7 +47,7 @@ const transitionName = computed(() => `image-${props.poster.id}`)
       <dl class="definition-list">
         <template v-if="poster.date">
           <dt class="definition-title">
-            Publicatiedatum
+            {{ $t("publicationDate") }}
           </dt>
           <dd class="definition-item">
             <app-date :date="poster.date" />
@@ -55,7 +55,7 @@ const transitionName = computed(() => `image-${props.poster.id}`)
         </template>
         <template v-if="poster.subjects.length">
           <dt class="definition-title">
-            Onderwerpen:
+            {{ $t("subjectsLabel") }}
           </dt>
           <dd class="definition-item">
             <poster-tags-list
@@ -67,7 +67,7 @@ const transitionName = computed(() => `image-${props.poster.id}`)
 
         <template v-if="poster.sources.length">
           <dt class="definition-title">
-            Bronnen:
+            {{ $t("sourcesLabel") }}
           </dt>
           <dd class="definition-item">
             <poster-tags-list
@@ -92,7 +92,7 @@ const transitionName = computed(() => `image-${props.poster.id}`)
             :height="32"
             class="icon"
           />
-          Download
+          {{ $t("download") }}
         </app-button>
         <app-button
           :is-primary="false"
@@ -105,7 +105,7 @@ const transitionName = computed(() => `image-${props.poster.id}`)
             :height="32"
             class="icon"
           />
-          Doneer nu
+          {{ $t("donateNow") }}
         </app-button>
       </div>
       <p />

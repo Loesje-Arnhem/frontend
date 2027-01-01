@@ -62,7 +62,7 @@ const share = async () => {
     v-if="supportsShareAPI"
     @click="share"
   >
-    Deze poster delen
+    {{ $t("sharePoster") }}
   </app-button>
   <social-media-links
     v-else

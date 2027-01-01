@@ -15,7 +15,7 @@ defineProps<{
           <form-add-to-cart :product="product" />
         </div>
       </div>
-      <h2>Beschrijving</h2>
+      <h2>{{ $t("description") }}</h2>
       <div
         class="description"
         v-html="product.description"

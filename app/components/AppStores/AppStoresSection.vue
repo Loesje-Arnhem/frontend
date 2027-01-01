@@ -30,31 +30,27 @@ const updateTheme = () => {
               src="/images/arcarde-button.png"
               :width="36"
               :height="34"
-              alt="Play"
+              :alt="$t('play')"
               sizes="36px"
             />
           </button>
         </div>
         <div class="text">
           <h1 id="app-stores-title">
-            Loesje als App
+            {{ $t("loesjeApp") }}
           </h1>
           <p>
-            De posters van Loesje ken je vooral van op prullenbakken in de stad
-            of een elektriciteitskastje bij je om de hoek, maar Loesje wil de
-            wereld ook graag digitaal mooier maken. Dagelijks komt er al een
-            Tweet en Facebook-post voorbij vliegen, maar vanaf nu is er meer!
+            {{ $t("appIntro") }}
           </p>
           <p>
-            Nu is er de officiele Loesje-app. In deze app kan je uren
-            rondstruinen op zoek naar de poster die jij het tofst vindt.
+            {{ $t("appDescription") }}
           </p>
           <div class="buttons">
             <app-button
               to="https://itunes.apple.com/nl/app/loesje-posters/id910472463?l=nl&amp;ls=1&amp;mt=8"
               :external="true"
             >
-              Bekijk de app in de Appstore
+              {{ $t("viewApp") }}
             </app-button>
           </div>
         </div>

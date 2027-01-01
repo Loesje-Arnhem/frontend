@@ -18,7 +18,7 @@ const favorites = useFavoriteIds()
       :title="$t('favorites')"
     />
     <center-wrapper v-else>
-      <p>Geen favorieten</p>
+      <p>{{ $t("noFavorites") }}</p>
     </center-wrapper>
   </client-only>
 </template>

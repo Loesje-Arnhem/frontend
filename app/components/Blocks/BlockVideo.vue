@@ -1,7 +1,7 @@
 <template>
   <div>
     <button @click="openVideo">
-      Open video
+      {{ $t("openVideo") }}
     </button>
     <video
       ref="video"

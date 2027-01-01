@@ -4,13 +4,13 @@ const cart = useCartState()
 
 <template>
   <div v-if="cart">
-    <h2>Jouw bestelling</h2>
+    <h2>{{ $t("yourOrder") }}</h2>
     <table class="list">
       <thead>
         <tr>
-          <th>Product</th>
+          <th>{{ $t("product") }}</th>
           <th class="price">
-            Subtotaal
+            {{ $t("subtotal") }}
           </th>
         </tr>
       </thead>
@@ -31,7 +31,7 @@ const cart = useCartState()
       <tfoot>
         <tr>
           <td class="label">
-            Subtotaal
+            {{ $t("subtotal") }}
           </td>
           <td class="price">
             {{ $n(cart.prices.totalItems, "currency") }}
@@ -43,7 +43,7 @@ const cart = useCartState()
             :key="coupon.code"
           >
             <td class="label">
-              Kortingsbon: {{ coupon.code }}
+              {{ $t("couponLabel") }} {{ coupon.code }}
             </td>
             <td class="price">
               - {{ $n(coupon.price, "currency") }}
@@ -52,7 +52,7 @@ const cart = useCartState()
         </template>
         <tr>
           <td class="label">
-            Verzending
+            {{ $t("shipping") }}
           </td>
           <td class="price">
             {{ $n(cart.prices.totalShipping, "currency") }}
@@ -60,7 +60,7 @@ const cart = useCartState()
         </tr>
         <tr>
           <td class="total">
-            Totaal
+            {{ $t("total") }}
           </td>
           <td class="price total">
             {{ $n(cart.prices.totalPrice, "currency") }}

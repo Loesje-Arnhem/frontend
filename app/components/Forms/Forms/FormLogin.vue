@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useVuelidate } from '@vuelidate/core'
 
+const { t } = useI18n()
 const { required } = useValidators()
 const loading = ref(false)
 const apiError = ref(null as string | null)
@@ -21,7 +22,7 @@ const error = computed(() => {
     return apiError.value
   }
   else if (v$.value.$dirty && v$.value.$invalid) {
-    return 'validations.form'
+    return t('invalidForm')
   }
   return null
 })
@@ -47,16 +48,16 @@ const submit = async () => {
 <template>
   <app-form
     class="form"
-    button-title="inloggen"
+    :button-title="$t('loginButton')"
     :loading="loading"
     :error="error"
     @submit="submit"
   >
-    <form-fieldset title="Inloggen">
+    <form-fieldset :title="$t('login')">
       <input-text-field
         id="username"
         v-model="formData.username"
-        title="Gebruikersnaam of e-mailadres"
+        :title="$t('usernameOrEmail')"
         name="username"
         :errors="v$.username.$errors"
         autocomplete="username"
@@ -64,7 +65,7 @@ const submit = async () => {
       <input-text-field
         id="password"
         v-model="formData.password"
-        title="Wachtwoord"
+        :title="$t('password')"
         type="password"
         name="password"
         :errors="v$.password.$errors"

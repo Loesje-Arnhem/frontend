@@ -6,7 +6,7 @@
       }"
       class="btn"
     >
-      Naar hoofdinhoud
+      {{ $t("skipToContent") }}
     </app-button>
     <app-button
       :to="{
@@ -14,7 +14,7 @@
       }"
       class="btn"
     >
-      Naar hoofdnavigatiemenu
+      {{ $t("skipToNavigation") }}
     </app-button>
   </div>
 </template>

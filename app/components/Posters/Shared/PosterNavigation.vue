@@ -34,7 +34,7 @@ const showOverview = computed(() => {
             :width="12"
             :height="12"
           />
-          Overzicht
+          {{ $t("overview") }}
         </nuxt-link>
       </transition>
       <transition name="slide">
@@ -43,7 +43,7 @@ const showOverview = computed(() => {
           :to="localePath({ name: 'posters-favorites' })"
           class="btn-favorites"
         >
-          Jouw favorieten
+          {{ $t("yourFavorites") }}
           <app-icon
             icon="chevron-right"
             :width="12"

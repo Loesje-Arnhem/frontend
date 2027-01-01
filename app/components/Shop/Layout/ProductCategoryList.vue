@@ -13,7 +13,7 @@ const localePath = useLocalePath()
       id="categories-title"
       class="sr-only"
     >
-      Categorien
+      {{ $t("categories") }}
     </h2>
     <ul class="category-list">
       <li

@@ -9,7 +9,7 @@ const { email, emailShop, kvk, vat, iban } = appConfig.address
     itemtype="http://schema.org/Organization"
   >
     <h2 itemprop="name">
-      Contact
+      {{ $t("contact") }}
     </h2>
 
     <ul class="list">
@@ -47,9 +47,9 @@ const { email, emailShop, kvk, vat, iban } = appConfig.address
       </li>
     </ul>
     <div class="company-details">
-      IBAN-nummer: {{ iban }}<br>
-      KvK: {{ kvk }}<br>
-      BTW-nummer: {{ vat }}<br>
+      {{ $t("ibanLabel") }} {{ iban }}<br>
+      {{ $t("chamberOfCommerceLabel") }} {{ kvk }}<br>
+      {{ $t("vatLabel") }} {{ vat }}<br>
     </div>
   </address>
 </template>

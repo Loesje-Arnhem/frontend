@@ -13,15 +13,12 @@
             />
           </div>
           <div class="text">
-            <h1>Hier ben ik actief</h1>
+            <h1>{{ $t("groupsHeading") }}</h1>
             <p>
-              Op verschillende plaatsen in Nederland zijn Loesje-groepen actief.
-              Een Loesje groep bestaat uit een bonte verzameling mensen die
-              regelmatig bijeen komen om te schrijven of te plakken. Ook jij kan
-              je aanmelden voor zo’n groep.
+              {{ $t("groupsDescription") }}
             </p>
             <app-button to="/doe-mee/lokale-groepen">
-              Schrijf mee
+              {{ $t("joinWriting") }}
             </app-button>
           </div>
         </div>
