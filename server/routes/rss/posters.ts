@@ -1,17 +1,15 @@
 import RSS from 'rss'
 
 export default defineEventHandler(async () => {
-  const { rssHead } = useAppConfig()
+  const { baseUrl, description, rssHead, title } = useAppConfig()
 
   const feed = new RSS({
     ...rssHead,
-    title: 'Loesje - Posters',
-    feed_url: 'https://www.loesje.nl/rss/posters',
-    description: `
-      Loesje's posters vind je overal. Met haar positief-kritische teksten
-      wil ze de wereld beter en mooier maken. Dat moet je niet overlaten aan
-      bazen, politici of ouders. Door haar posters op straat en online te
-      verspreiden, geeft Loesje de wereld een zetje in de goede richting.`,
+    site_url: baseUrl,
+    image_url: `${baseUrl}/icons/logo.svg`,
+    title: `${title} - Posters`,
+    feed_url: `${baseUrl}/rss/posters`,
+    description,
   })
 
   const { items } = await $fetch('/api/posters/posters', {
@@ -23,7 +21,7 @@ export default defineEventHandler(async () => {
       return
     }
 
-    const link = `https://www.loesje.nl/posters/${item.slug}`
+    const link = `${baseUrl}/posters/${item.slug}`
     feed.item({
       title: item.title,
       date: item.date,

@@ -3,13 +3,6 @@ export default defineAppConfig({
   loesjeApiUrl: '/wp-json/loesje/',
   woocommerceStoreApiUrl: '/wp-json/wc/store/v1/',
   woocommerceRestApiUrl: '/wp-json/wc/v3/',
-  baseUrl: 'https://www.loesje.nl',
-  categories: ['politics'],
-  facebook: 'https://www.facebook.com/loesjevdposters/',
-  themeColor: '#000000',
-  backgroundColor: '#ffffff',
-  title: 'Loesje',
-  twitter: '@LoesjeNL',
   address: {
     title: 'Loesjes winkeltje',
     companyName: 'Loesje',
@@ -21,15 +14,6 @@ export default defineAppConfig({
     iban: 'NL36INGB0001024080',
     kvk: '41048886',
     vat: 'NL007986257B02',
-  },
-  socialMedia: {
-    twitterUrl: 'https://twitter.com/LoesjeNL',
-    facebookUrl: 'https://www.facebook.com/loesjevdposters/',
-    instagramUrl: 'https://instagram.com/loesjevdposters',
-    pinterestUrl: 'https://www.pinterest.com/loesjenl/',
-    linkedinUrl: 'https://www.linkedin.com/company/loesje/',
-    youtubeUrl: 'https://www.youtube.com/user/LoesjeNederland',
-    blueskyUrl: 'https://bsky.app/profile/loesjevdposters.bsky.social',
   },
   pageIds: {
     home: 6434,
@@ -46,10 +30,8 @@ export default defineAppConfig({
   mediaQueryStandAlone:
     '(display-mode: standalone), (display-mode: window-controls-overlay)',
   rssHead: {
-    site_url: 'https://www.loesje.nl',
     language: 'nl-NL',
     generator: 'Loesje rss generator 3000',
-    image_url: 'https://www.loesje.nl/icons/logo.svg',
   },
   newsletterLists: {
     website: 'website',
