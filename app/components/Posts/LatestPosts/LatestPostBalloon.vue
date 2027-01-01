@@ -1,54 +1,7 @@
-<script lang="ts">
-export default {
-  data() {
-    return {
-      animate: false,
-      imageObserver: null,
-      balloon: null,
-    }
-  },
-  mounted() {
-    this.balloon = this.$refs.balloon
-    if (
-      'IntersectionObserver' in window
-      && 'IntersectionObserverEntry' in window
-    ) {
-      this.imageObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            this.toggleAnimation(entry.isIntersecting)
-          })
-        },
-        {
-          rootMargin: '200px 0px',
-        },
-      )
-      this.imageObserver.observe(this.balloon)
-    }
-    else {
-      this.toggleAnimation(true)
-    }
-  },
-  unmounted() {
-    this.imageObserver.unobserve(this.balloon)
-  },
-  methods: {
-    toggleAnimation(animate) {
-      this.animate = animate
-    },
-  },
-}
-</script>
-
 <template>
-  <div
-    ref="balloon"
-    class="balloon-x"
-    :class="{ animate }"
-  >
+  <div class="balloon-x">
     <div
       class="balloon-y"
-      :class="{ animate }"
     >
       <app-image
         :width="159"
@@ -61,10 +14,6 @@ export default {
 </template>
 
 <style lang="css" scoped>
-.animate {
-  animation: 20s infinite cubic-bezier(0.02, 0.01, 0.21, 1);
-}
-
 .balloon-x {
   margin-block-end: 2em;
 
@@ -72,23 +21,18 @@ export default {
     margin-block: 6em 0;
   }
 
-  &.animate {
-    animation-name: balloon-x;
-    animation-timing-function: cubic-bezier(0.02, 0.01, 0.21, 1);
+  animation: 15s balloon-x infinite cubic-bezier(0.02, 0.01, 0.21, 1);
 
-    @media (--viewport-md) {
-      animation-name: balloon-x-large;
-    }
+  @media (--viewport-md) {
+    animation-name: balloon-x-large;
   }
 }
 
 .balloon-y {
-  &.animate {
-    animation-name: balloon-y;
+  animation: 20s balloon-y infinite cubic-bezier(0.02, 0.01, 0.21, 1);
 
-    @media (--viewport-md) {
-      animation-name: balloon-y-large;
-    }
+  @media (--viewport-md) {
+    animation-name: balloon-y-large;
   }
 }
 
