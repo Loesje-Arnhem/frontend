@@ -28,13 +28,13 @@ const v$ = useVuelidate(rules, props)
 
 <template>
   <form-fieldset
-    title="Factuurgegevens"
+    :title="$t('billingDetails')"
     class="fields"
   >
     <input-text-field
       :id="`${id}-firstName`"
       :model-value="firstName"
-      title="Voornaam"
+      :title="$t('firstName')"
       class="first-name"
       name="firstName"
       :errors="v$.firstName.$errors"
@@ -45,7 +45,7 @@ const v$ = useVuelidate(rules, props)
     <input-text-field
       :id="`${id}-lastName`"
       :model-value="lastName"
-      title="Achternaam"
+      :title="$t('lastName')"
       class="last-name"
       name="lastName"
       :errors="v$.lastName.$errors"
@@ -58,7 +58,7 @@ const v$ = useVuelidate(rules, props)
       type="email"
       :model-value="email"
       class="email"
-      title="E-mailadres"
+      :title="$t('emailAddress')"
       name="email"
       :errors="v$.email.$errors"
       autocomplete="email"
@@ -68,7 +68,7 @@ const v$ = useVuelidate(rules, props)
       :id="`${id}-companyName`"
       :model-value="company"
       class="company-name"
-      title="Bedrijfsnaam"
+      :title="$t('companyName')"
       name="companyName"
       @input="$emit('update:company', $event.target.value)"
     />

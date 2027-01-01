@@ -82,18 +82,18 @@ const options: Option[] = [...Array(10).keys()].map((index) => {
     <app-form
       class="form"
       :error="errorMessage"
-      button-title="In winkelmandje"
+      :button-title="$t('addToCart')"
       :loading="pending"
       @submit="addToCart"
     >
-      <form-fieldset title="In winkelmandje">
+      <form-fieldset :title="$t('addToCart')">
         <select-field
           id="quantity"
           v-model="quantity"
           class="select"
           :name="quantity"
           :options="options"
-          title="Aantal"
+          :title="$t('quantity')"
         />
         <div
           v-if="

@@ -33,7 +33,7 @@
           href="https://instagram.com/loesjevdposters"
           target="_blank"
         >
-          Volg Loesje op Instagram
+          {{ $t("followOnInstagram") }}
         </app-button>
       </div>
     </center-wrapper>

@@ -16,10 +16,10 @@ const loading = ref(false)
           <tr>
             <th />
             <th />
-            <th>Product</th>
-            <th>Prijs</th>
-            <th>Aantal</th>
-            <th>Subtotaal</th>
+            <th>{{ $t("product") }}</th>
+            <th>{{ $t("price") }}</th>
+            <th>{{ $t("quantity") }}</th>
+            <th>{{ $t("subtotal") }}</th>
           </tr>
         </thead>
         <tbody>
@@ -32,15 +32,15 @@ const loading = ref(false)
         </tbody>
       </table>
       <p v-else>
-        Je winkelmand is momenteel leeg.
+        {{ $t("emptyCart") }}
       </p>
     </div>
 
     <div class="cart-footer">
-      <h2>Totalen winkelwagen</h2>
+      <h2>{{ $t("cartTotals") }}</h2>
       <div class="prices">
         <div class="label">
-          Subtotaal
+          {{ $t("subtotal") }}
         </div>
 
         <div class="value">
@@ -48,17 +48,16 @@ const loading = ref(false)
         </div>
 
         <div class="label">
-          Verzenden
+          {{ $t("send") }}
         </div>
         <div class="value">
           {{ $n(cart.prices.totalShipping, "currency") }}
         </div>
         <div class="label">
-          Totaal
+          {{ $t("total") }}
         </div>
         <div class="value">
-          {{ $n(cart.prices.totalPrice, "currency") }} (inclusief
-          {{ $n(cart.prices.totalTax, "currency") }} BTW)
+          {{ $n(cart.prices.totalPrice, "currency") }} {{ $t("includingTax", { tax: $n(cart.prices.totalTax, "currency") }) }}
         </div>
       </div>
 
@@ -76,7 +75,7 @@ const loading = ref(false)
           :to="localePath({ name: 'shop-checkout' })"
           :loading="loading"
         >
-          Doorgaan met afrekenen
+          {{ $t("checkout") }}
         </app-button>
       </div>
     </div>

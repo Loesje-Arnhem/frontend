@@ -47,17 +47,17 @@ const submit = async () => {
 <template>
   <app-form
     :loading="pending"
-    button-title="Waardebon toepassen"
+    :button-title="$t('applyCoupon')"
     :error="errorMessage"
     @submit="submit"
   >
-    <form-fieldset title="Coupon">
+    <form-fieldset :title="$t('coupon')">
       <input-text-field
         id="coupon"
         v-model="formData.code"
         name="coupon"
         autocomplete="false"
-        title="code"
+        :title="$t('code')"
         :errors="v$.code.$errors"
       />
     </form-fieldset>

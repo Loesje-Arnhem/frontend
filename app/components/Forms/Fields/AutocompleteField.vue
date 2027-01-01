@@ -129,7 +129,7 @@ export default defineComponent({
               icon="close"
               :width="24"
               :height="24"
-              title="Sluiten"
+              :title="$t('close')"
             />
           </button>
           <button
@@ -140,7 +140,7 @@ export default defineComponent({
               icon="search"
               :width="24"
               :height="24"
-              title="Zoeken"
+              :title="$t('search')"
             />
           </button>
         </div>

@@ -28,7 +28,7 @@ const { data } = useFetch('/api/pages/related-pages', {
       id="related-pages-title"
       class="sr-only"
     >
-      Overige pagina's
+      {{ $t("otherPages") }}
     </h2>
     <related-pages-list :pages="data" />
   </section>

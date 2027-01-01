@@ -1,13 +1,13 @@
 <template>
   <div class="app">
-    <h2>Posters App</h2>
+    <h2>{{ $t("postersApp") }}</h2>
     <a
       href="https://itunes.apple.com/nl/app/loesje-posters/id910472463?l=nl&amp;ls=1&amp;mt=8"
       target="_blank"
       class="btn-store"
       rel="noopener"
     >
-      <span class="sr-only">Bekijk de Posters App in de App Store</span>
+      <span class="sr-only">{{ $t("viewPostersApp") }}</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 119.664 40"

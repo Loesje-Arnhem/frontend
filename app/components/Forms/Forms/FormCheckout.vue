@@ -91,7 +91,7 @@ if (cartState.value) {
 
 <template>
   <app-form
-    button-title="Bestelling plaatsen"
+    :button-title="$t('placeOrder')"
     :loading="pending"
     :error="errorMessage"
     @submit="submit"
@@ -117,12 +117,12 @@ if (cartState.value) {
     <checkbox-field
       id="add-to-newsletter"
       v-model="addToNewsletter"
-      title="Ik meld me aan voor de nieuwbrief"
+      :title="$t('newsletterOptIn')"
     />
     <checkbox-field
       id="ship-to-different-address"
       v-model="shipToDifferentAddress"
-      title="Verzenden naar een ander adres?"
+      :title="$t('shipToDifferentAddress')"
     />
     <slide-in-animation>
       <address-fields

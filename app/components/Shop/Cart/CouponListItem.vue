@@ -36,7 +36,7 @@ const removeCoupon = async () => {
     {{ coupon.code }}
     -{{ $n(coupon.price, "currency") }}
     <button @click="removeCoupon">
-      remove
+      {{ $t("remove") }}
     </button>
   </li>
 </template>

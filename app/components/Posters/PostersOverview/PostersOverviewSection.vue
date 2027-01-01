@@ -109,6 +109,6 @@ const loadMore = async () => {
   </section>
 
   <center-wrapper v-if="!data?.items.length && status === 'success'">
-    <p>Geen posters gevonden</p>
+    <p>{{ $t("noPostersFound") }}</p>
   </center-wrapper>
 </template>

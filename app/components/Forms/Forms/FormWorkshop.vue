@@ -104,20 +104,15 @@ const errorMessage = computed(() => {
 
 <template>
   <center-wrapper size="lg">
-    <section aria-label="Meld je aan voor de workshop">
-      <h1>Meld je aan voor de workshop</h1>
+    <section :aria-label="$t('registerWorkshop')">
+      <h1>{{ $t("registerWorkshop") }}</h1>
       <div
         v-if="submitted"
         class="success"
       >
-        <p>Hoi {{ formData.name }}</p>
+        <p>{{ $t("greeting", { name: formData.name }) }}</p>
         <p>
-          Wat tof dat je mijn teksten zo mooi vindt, dat je graag wilt leren hoe
-          ik ze maak! Ik heb je aanvraag in goede orde ontvangen en ik ga er
-          eens goed naar kijken, waarschijnlijk met mijn vriendenclub. Je krijgt
-          dan zo snel mogelijk een mailtje van me terug, met de vraag om meer
-          informatie mocht dat nodig zijn, en anders met daarin of ik inderdaad
-          op je gewenste datum kan of niet. Houd dus je mailbox in de gaten!
+          {{ $t("workshopConfirmation") }}
         </p>
       </div>
       <app-form
@@ -127,7 +122,7 @@ const errorMessage = computed(() => {
         netlify-honeypot="bot-field"
         :loading="pending"
         :error="errorMessage"
-        button-title="Aanmelden"
+        :button-title="$t('signUp')"
         class="form"
         @submit="submit"
       >
@@ -137,7 +132,7 @@ const errorMessage = computed(() => {
         >
 
         <form-fieldset
-          title="Bedrijfsgegevens"
+          :title="$t('companyDetails')"
           class="fields"
         >
           <input-text-field
@@ -145,7 +140,7 @@ const errorMessage = computed(() => {
             v-model="formData.name"
             name="name"
             :errors="v$.name.$errors"
-            title="Naam"
+            :title="$t('name')"
             autocomplete="name"
           />
           <input-text-field
@@ -153,14 +148,14 @@ const errorMessage = computed(() => {
             v-model="formData.companyName"
             name="companyName"
             :errors="v$.companyName.$errors"
-            title="Bedrijfsnaam of naam organisatie"
+            :title="$t('organizationName')"
           />
           <input-text-field
             id="email"
             v-model="formData.email"
             name="email"
             :errors="v$.email.$errors"
-            title="E-mailadres"
+            :title="$t('emailAddress')"
             type="email"
             autocomplete="email"
           />
@@ -169,7 +164,7 @@ const errorMessage = computed(() => {
             v-model="formData.phoneNumber"
             name="phoneNumber"
             :errors="v$.phoneNumber.$errors"
-            title="Telefoonnummer"
+            :title="$t('phoneNumber')"
             type="tel"
             autocomplete="tel"
           />
@@ -178,39 +173,37 @@ const errorMessage = computed(() => {
             id="address"
             v-model="formData.address"
             name="address"
-            description="Waar jij of je bedrijf gevestigd is, dit kan afwijken van waar de workshop gegeven moet worden"
+            :description="$t('companyAddressHint')"
             :errors="v$.address.$errors"
-            title="Straat en huisnummer"
+            :title="$t('streetAndNumber')"
           />
           <input-text-field
             id="zipcode"
             v-model="formData.zipcode"
             name="zipcode"
             :errors="v$.zipcode.$errors"
-            title="Postcode"
+            :title="$t('postalCode')"
           />
           <input-text-field
             id="city"
             v-model="formData.city"
             name="city"
             :errors="v$.city.$errors"
-            title="Woonplaats"
+            :title="$t('placeOfResidence')"
           />
         </form-fieldset>
         <form-fieldset
-          title="De workshop"
+          :title="$t('workshop')"
           class="fields"
         >
           <div class="intro">
-            Let op: wil je meerdere workshops op een dag, dan kun je ze allemaal
-            in een keer aanvragen. Wil je meerdere workshops op meerdere dagen,
-            vul dan dit formulier voor elke dag apart in.
+            {{ $t("workshopScheduleHint") }}
           </div>
           <input-text-field
             id="date"
             v-model="formData.date"
             name="date"
-            title="Wanneer wil je de workshop volgen?"
+            :title="$t('workshopDate')"
             :errors="v$.date.$errors"
             :min="minDate"
             type="date"
@@ -221,7 +214,7 @@ const errorMessage = computed(() => {
             name="time"
             type="time"
             :errors="v$.time.$errors"
-            title="Hoe laat wil je beginnen?"
+            :title="$t('workshopStartTime')"
           />
 
           <input-text-field
@@ -230,7 +223,7 @@ const errorMessage = computed(() => {
             name="totalAttendees"
             min="1"
             :errors="v$.totalAttendees.$errors"
-            title="Hoeveel deelnemers verwacht je?"
+            :title="$t('participantCount')"
             inputmode="numeric"
           />
 
@@ -239,8 +232,8 @@ const errorMessage = computed(() => {
             v-model="formData.location"
             name="location"
             :errors="v$.location.$errors"
-            title="Waar wil je de workshop volgen?"
-            description="Volledig adres van de workshoplocatie"
+            :title="$t('workshopLocation')"
+            :description="$t('workshopAddressHint')"
           />
           <input-text-field
             id="totalWorkshops"
@@ -248,7 +241,7 @@ const errorMessage = computed(() => {
             name="totalWorkshops"
             min="1"
             :errors="v$.totalWorkshops.$errors"
-            title="Hoeveel workshops wil je aanvragen?"
+            :title="$t('workshopCount')"
             inputmode="numeric"
           />
 
@@ -257,7 +250,7 @@ const errorMessage = computed(() => {
             v-model="formData.theme"
             name="theme"
             :errors="v$.theme.$errors"
-            title="Wil je over een bepaald thema schrijven?"
+            :title="$t('workshopTheme')"
           />
           <div class="motivation">
             <textarea-field
@@ -265,9 +258,9 @@ const errorMessage = computed(() => {
               v-model="formData.motivation"
               name="motivation"
               rows="5"
-              description="Motiveer je aanvraag: Waarom wil je graag een Loesje-workshop aanvragen? (Optioneel)"
+              :description="$t('motivationHint')"
               :errors="v$.motivation.$errors"
-              title="Motiveer je aanvraag"
+              :title="$t('motivation')"
             />
           </div>
         </form-fieldset>

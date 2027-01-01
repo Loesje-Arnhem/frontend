@@ -16,7 +16,7 @@ defineEmits(['next', 'previous'])
     >
       <app-icon
         icon="chevron-left"
-        title="Vorige slide"
+        :title="$t('previousSlide')"
       />
     </button>
     <button
@@ -26,7 +26,7 @@ defineEmits(['next', 'previous'])
     >
       <app-icon
         icon="chevron-right"
-        title="Volgende slide"
+        :title="$t('nextSlide')"
       />
     </button>
   </div>

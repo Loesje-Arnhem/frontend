@@ -79,7 +79,7 @@ const removeItemFromCard = async () => {
       >
         <app-icon
           icon="close"
-          title="Verwijderen"
+          :title="$t('remove')"
         />
       </button>
     </td>
@@ -111,7 +111,7 @@ const removeItemFromCard = async () => {
         class="select"
         :name="`quantity-${item.id}`"
         :options="options"
-        title="Aantal"
+        :title="$t('quantity')"
         @change="updateQuantity"
       />
     </td>

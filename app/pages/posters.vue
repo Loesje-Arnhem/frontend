@@ -8,8 +8,10 @@ definePageMeta({
   key: route => route.fullPath,
 })
 
+const { t } = useI18n()
+
 useMeta({
-  title: 'Posters',
+  title: t('posters'),
 })
 </script>
 

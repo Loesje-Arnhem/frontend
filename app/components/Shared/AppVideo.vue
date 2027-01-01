@@ -35,7 +35,7 @@ const videoUrl = computed(() => {
     >
       <app-image
         src="/images/btn-video.png"
-        alt="Video afspelen"
+        :alt="$t('playVideo')"
         class="icon-play"
         :width="53"
         :height="55"

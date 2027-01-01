@@ -2,9 +2,9 @@
   <div class="header">
     <div class="promotion">
       <nuxt-link to="/winkeltje/loesje-docentenagenda-2024-2025-voorverkoop/">
-        De nieuwe docentenagenda
+        {{ $t("teacherPlanner") }}
       </nuxt-link>
-      is weer te bestellen
+      {{ $t("availableAgain") }}
     </div>
     <shop-header-menu />
   </div>

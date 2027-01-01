@@ -88,7 +88,7 @@ const streetFieldsAreReadonly = computed(() => {
 
 <template>
   <form-fieldset
-    title="Adresgegevens"
+    :title="$t('addressDetails')"
     class="fields"
   >
     <div class="country">
@@ -97,7 +97,7 @@ const streetFieldsAreReadonly = computed(() => {
         :id="`${id}-country`"
         :model-value="country"
         :options="data"
-        title="Land"
+        :title="$t('country')"
         class="country"
         name="country"
         autocomplete="country"
@@ -109,7 +109,7 @@ const streetFieldsAreReadonly = computed(() => {
         <input-text-field
           :id="`${id}-postcode`"
           :model-value="postcode"
-          title="Postcode"
+          :title="$t('postalCode')"
           class="postcode"
           name="postcode"
           :errors="v$.postcode.$errors"
@@ -121,7 +121,7 @@ const streetFieldsAreReadonly = computed(() => {
       <input-text-field
         :id="`${id}-house-number`"
         :model-value="houseNumber"
-        title="Huisnummer"
+        :title="$t('houseNumber')"
         name="house-number"
         :errors="v$.houseNumber.$errors"
         inputmode="numeric"
@@ -131,7 +131,7 @@ const streetFieldsAreReadonly = computed(() => {
       <input-text-field
         :id="`${id}-house-number-suffix`"
         :model-value="houseNumberSuffix"
-        title="Toevoeging"
+        :title="$t('houseNumberSuffix')"
         class="house-number-suffix"
         name="house-number-suffix"
         @input="$emit('update:house-number-suffix', $event.target.value)"
@@ -143,7 +143,7 @@ const streetFieldsAreReadonly = computed(() => {
         <input-text-field
           :id="`${id}-postcode`"
           :model-value="postcode"
-          title="Postcode"
+          :title="$t('postalCode')"
           class="postcode"
           name="postcode"
           :errors="v$.postcode.$errors"
@@ -155,7 +155,7 @@ const streetFieldsAreReadonly = computed(() => {
         <input-text-field
           :id="`${id}-address1`"
           :model-value="address1"
-          title="Straat en huisnummer"
+          :title="$t('streetAndNumber')"
           class="address1"
           name="address1"
           autocomplete="address1"
@@ -167,7 +167,7 @@ const streetFieldsAreReadonly = computed(() => {
         <input-text-field
           :id="`${id}-address2`"
           :model-value="address2"
-          title="address2"
+          :title="$t('addressLineTwo')"
           class="address2"
           name="address2"
           autocomplete="address2"
@@ -181,7 +181,7 @@ const streetFieldsAreReadonly = computed(() => {
       <input-text-field
         :id="`${id}-city`"
         :model-value="city"
-        title="Plaats"
+        :title="$t('city')"
         class="city"
         name="city"
         :errors="v$.city.$errors"
@@ -194,7 +194,7 @@ const streetFieldsAreReadonly = computed(() => {
       <input-text-field
         :id="`${id}-street`"
         :model-value="street"
-        title="Straat"
+        :title="$t('street')"
         class="street"
         name="street"
         autocomplete="street"

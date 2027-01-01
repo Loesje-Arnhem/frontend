@@ -80,20 +80,17 @@ const errorMessage = computed(() => {
 
 <template>
   <center-wrapper size="md">
-    <section aria-label-by="form-title">
+    <section aria-labelledby="form-title">
       <h1 id="form-title">
-        Vraag de onderwijsmodule aan
+        {{ $t("requestSchoolModule") }}
       </h1>
       <div
         v-if="submitted"
         class="success"
       >
-        <p>Hoi {{ formData.name }}</p>
+        <p>{{ $t("greeting", { name: formData.name }) }}</p>
         <p>
-          Wat tof dat je interesse hebt in mijn onderwijsmodule. Ik heb je
-          aanvraag in goede orde ontvangen en ik ga er eens goed naar kijken. Je
-          krijgt dan zo snel mogelijk een mailtje van me terug met alle
-          informatie en mogelijke extra vragen. Houd dus je mailbox in de gaten!
+          {{ $t("schoolConfirmation") }}
         </p>
       </div>
       <app-form
@@ -103,7 +100,7 @@ const errorMessage = computed(() => {
         netlify-honeypot="bot-field"
         :loading="pending"
         :error="errorMessage"
-        button-title="Aanmelden"
+        :button-title="$t('signUp')"
         @submit="submit"
       >
         <input
@@ -112,7 +109,7 @@ const errorMessage = computed(() => {
         >
 
         <form-fieldset
-          title="Aanvrager"
+          :title="$t('applicant')"
           class="fieldset-user"
         >
           <input-text-field
@@ -120,21 +117,21 @@ const errorMessage = computed(() => {
             v-model="formData.name"
             name="name"
             :errors="v$.name.$errors"
-            title="Naam"
+            :title="$t('name')"
           />
           <input-text-field
             id="course"
             v-model="formData.course"
             name="course"
             :errors="v$.course.$errors"
-            title="Welk vak geef je?"
+            :title="$t('teachingSubject')"
           />
           <input-text-field
             id="email"
             v-model="formData.email"
             name="email"
             :errors="v$.email.$errors"
-            title="E-mailadres"
+            :title="$t('emailAddress')"
             type="email"
             autocomplete="email"
           />
@@ -143,14 +140,14 @@ const errorMessage = computed(() => {
             v-model="formData.phoneNumber"
             name="phoneNumber"
             :errors="v$.phoneNumber.$errors"
-            title="Telefoonnummer"
+            :title="$t('phoneNumber')"
             type="tel"
             autocomplete="tel"
           />
         </form-fieldset>
 
         <form-fieldset
-          title="School"
+          :title="$t('school')"
           class="fieldset-address"
         >
           <div class="school-name">
@@ -159,14 +156,14 @@ const errorMessage = computed(() => {
               v-model="formData.schoolName"
               name="schoolName"
               :errors="v$.schoolName.$errors"
-              title="Naam school"
+              :title="$t('schoolName')"
             />
           </div>
           <div class="city">
             <input-text-field
               id="city"
               v-model="formData.city"
-              title="Plaats"
+              :title="$t('city')"
               class="city"
               name="city"
               :errors="v$.city.$errors"
@@ -176,7 +173,7 @@ const errorMessage = computed(() => {
             <input-text-field
               id="postcode"
               v-model="formData.postcode"
-              title="Postcode"
+              :title="$t('postalCode')"
               class="postcode"
               name="postcode"
               :errors="v$.postcode.$errors"
@@ -186,7 +183,7 @@ const errorMessage = computed(() => {
             <input-text-field
               id="street"
               v-model="formData.street"
-              title="Straat"
+              :title="$t('street')"
               class="street"
               name="street"
               :errors="v$.street.$errors"
@@ -195,7 +192,7 @@ const errorMessage = computed(() => {
           <input-text-field
             id="houseNumber"
             v-model="formData.houseNumber"
-            title="Huisnummer"
+            :title="$t('houseNumber')"
             name="houseNumber"
             :errors="v$.houseNumber.$errors"
             inputmode="numeric"
@@ -203,14 +200,14 @@ const errorMessage = computed(() => {
           <input-text-field
             id="houseNumberSuffix"
             v-model="formData.houseNumberSuffix"
-            title="Toevoeging"
+            :title="$t('houseNumberSuffix')"
             class="houseNumberSuffix"
             name="houseNumberSuffix"
           />
         </form-fieldset>
 
         <form-fieldset
-          title="Klas"
+          :title="$t('classGroup')"
           class="fieldset-class"
         >
           <input-text-field
@@ -218,14 +215,14 @@ const errorMessage = computed(() => {
             v-model="formData.year"
             name="year"
             :errors="v$.year.$errors"
-            title="In welk leerjaar wil je de module geven?"
+            :title="$t('schoolYear')"
           />
           <input-text-field
             id="level"
             v-model="formData.level"
             name="level"
             :errors="v$.level.$errors"
-            title="Voor welk niveau wil je de module inzetten?"
+            :title="$t('educationLevel')"
           />
         </form-fieldset>
       </app-form>
