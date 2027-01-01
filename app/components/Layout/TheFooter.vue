@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const { socialMedia } = useAppConfig()
 const {
-  facebook,
+  facebookUrl,
   twitterUrl,
   pinterestUrl,
   instagramUrl,
@@ -21,7 +21,7 @@ const {
         <div :class="$style['follow-us']">
           <social-media-links
             :title="$t('followMeOn')"
-            :facebook="facebook"
+            :facebook="facebookUrl"
             :twitter="twitterUrl"
             :pinterest="pinterestUrl"
             :instagram="instagramUrl"

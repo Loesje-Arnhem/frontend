@@ -2,7 +2,7 @@
 const { title, socialMedia } = useAppConfig()
 const {
   twitterUrl,
-  facebook,
+  facebookUrl,
   instagramUrl,
   pinterestUrl,
   linkedinUrl,
@@ -31,7 +31,7 @@ useSchemaOrg([
     },
     sameAs: [
       twitterUrl,
-      facebook,
+      facebookUrl,
       instagramUrl,
       pinterestUrl,
       linkedinUrl,

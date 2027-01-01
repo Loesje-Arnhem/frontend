@@ -9,10 +9,10 @@ const appConfig = {
   themeColor: '#000000',
   backgroundColor: '#ffffff',
   title: 'Loesje',
-  twitter: '@LoesjeNL',
   socialMedia: {
+    twitterUsername: '@LoesjeNL',
     twitterUrl: 'https://twitter.com/LoesjeNL',
-    facebook: 'https://www.facebook.com/loesjevdposters/',
+    facebookUrl: 'https://www.facebook.com/loesjevdposters/',
     instagramUrl: 'https://instagram.com/loesjevdposters',
     pinterestUrl: 'https://www.pinterest.com/loesjenl/',
     linkedinUrl: 'https://www.linkedin.com/company/loesje/',
@@ -87,7 +87,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'og:publisher',
-          content: appConfig.socialMedia.facebook,
+          content: appConfig.socialMedia.facebookUrl,
         },
         {
           name: 'viewport',
@@ -104,8 +104,8 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: appConfig.themeColor },
         { property: 'og:site_name', content: appConfig.title },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:site', content: appConfig.twitter },
-        { name: 'twitter:creator', content: appConfig.twitter },
+        { name: 'twitter:site', content: appConfig.socialMedia.twitterUsername },
+        { name: 'twitter:creator', content: appConfig.socialMedia.twitterUsername },
       ],
       link: [
         {
