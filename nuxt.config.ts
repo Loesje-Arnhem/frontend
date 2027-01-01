@@ -12,7 +12,7 @@ const appConfig = {
   twitter: '@LoesjeNL',
   socialMedia: {
     twitterUrl: 'https://twitter.com/LoesjeNL',
-    facebookUrl: 'https://www.facebook.com/loesjevdposters/',
+    facebook: 'https://www.facebook.com/loesjevdposters/',
     instagramUrl: 'https://instagram.com/loesjevdposters',
     pinterestUrl: 'https://www.pinterest.com/loesjenl/',
     linkedinUrl: 'https://www.linkedin.com/company/loesje/',
@@ -87,7 +87,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'og:publisher',
-          content: appConfig.socialMedia.facebookUrl,
+          content: appConfig.socialMedia.facebook,
         },
         {
           name: 'viewport',
@@ -147,14 +147,7 @@ export default defineNuxtConfig({
     },
   },
 
-  appConfig: {
-    ...appConfig,
-    facebook: appConfig.socialMedia.facebookUrl,
-    rssHead: {
-      site_url: appConfig.baseUrl,
-      image_url: `${appConfig.baseUrl}/icons/logo.svg`,
-    },
-  },
+  appConfig,
 
   runtimeConfig: {
     postcode: {
