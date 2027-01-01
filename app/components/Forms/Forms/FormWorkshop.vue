@@ -72,7 +72,7 @@ const submit = async () => {
     })
     submitted.value = true
   }
-  catch (err) {
+  catch {
     error.value = t('formError')
   }
   finally {
