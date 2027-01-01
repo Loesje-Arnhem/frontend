@@ -3,20 +3,15 @@ const favorites = useFavoriteIds()
 const route = useRoute()
 
 const localePath = useLocalePath()
-const localeRoute = useLocaleRoute()
+const routeBaseName = useRouteBaseName()
+const baseRouteName = computed(() => routeBaseName(route))
 
 const showFavorites = computed(() => {
-  if (!import.meta.client) {
-    return false
-  }
-
-  const path = localeRoute({ name: 'posters-favorites' })
-  return favorites.value.length && route.name !== path?.name
+  return baseRouteName.value !== 'posters-favorites' && favorites.value.length
 })
 
 const showOverview = computed(() => {
-  const path = localeRoute({ name: 'posters' })
-  return route.name !== path?.name
+  return baseRouteName.value !== 'posters'
 })
 </script>
 
