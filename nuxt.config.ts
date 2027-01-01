@@ -3,13 +3,23 @@ import { ofetch } from 'ofetch'
 
 const { resolve } = createResolver(import.meta.url)
 
-const siteUrl = 'https://www.loesje.nl'
-const categories = ['politics']
-const facebook = 'https://www.facebook.com/loesjevdposters/'
-const themeColor = '#000000'
-const backgroundColor = '#ffffff'
-const title = 'Loesje'
-const twitter = '@LoesjeNL'
+const appConfig = {
+  baseUrl: 'https://www.loesje.nl',
+  categories: ['politics'],
+  themeColor: '#000000',
+  backgroundColor: '#ffffff',
+  title: 'Loesje',
+  twitter: '@LoesjeNL',
+  socialMedia: {
+    twitterUrl: 'https://twitter.com/LoesjeNL',
+    facebookUrl: 'https://www.facebook.com/loesjevdposters/',
+    instagramUrl: 'https://instagram.com/loesjevdposters',
+    pinterestUrl: 'https://www.pinterest.com/loesjenl/',
+    linkedinUrl: 'https://www.linkedin.com/company/loesje/',
+    youtubeUrl: 'https://www.youtube.com/user/LoesjeNederland',
+    blueskyUrl: 'https://bsky.app/profile/loesjevdposters.bsky.social',
+  },
+}
 
 export default defineNuxtConfig({
   modules: [
@@ -77,7 +87,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'og:publisher',
-          content: facebook,
+          content: appConfig.socialMedia.facebookUrl,
         },
         {
           name: 'viewport',
@@ -90,12 +100,12 @@ export default defineNuxtConfig({
           name: 'apple-mobile-web-app-status-bar-style',
           content: 'black',
         },
-        { name: 'apple-mobile-web-app-title', content: title },
-        { name: 'theme-color', content: themeColor },
-        { property: 'og:site_name', content: title },
+        { name: 'apple-mobile-web-app-title', content: appConfig.title },
+        { name: 'theme-color', content: appConfig.themeColor },
+        { property: 'og:site_name', content: appConfig.title },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:site', content: twitter },
-        { name: 'twitter:creator', content: twitter },
+        { name: 'twitter:site', content: appConfig.twitter },
+        { name: 'twitter:creator', content: appConfig.twitter },
       ],
       link: [
         {
@@ -111,19 +121,19 @@ export default defineNuxtConfig({
           type: 'application/atom+xml',
           rel: 'alternate',
           href: '/rss/posts',
-          title: `${title} - Nieuws`,
+          title: `${appConfig.title} - Nieuws`,
         },
         {
           type: 'application/atom+xml',
           rel: 'alternate',
           href: '/rss/posters',
-          title: `${title} - Posters`,
+          title: `${appConfig.title} - Posters`,
         },
         {
           type: 'application/opensearchdescription+xml',
           rel: 'search',
           href: '/opensearch.xml',
-          title,
+          title: appConfig.title,
         },
       ],
     },
@@ -138,17 +148,11 @@ export default defineNuxtConfig({
   },
 
   appConfig: {
-    baseUrl: siteUrl,
-    categories,
-    facebook,
-    themeColor,
-    backgroundColor,
-    title,
-    twitter,
-    socialMedia: { facebookUrl: facebook },
+    ...appConfig,
+    facebook: appConfig.socialMedia.facebookUrl,
     rssHead: {
-      site_url: siteUrl,
-      image_url: `${siteUrl}/icons/logo.svg`,
+      site_url: appConfig.baseUrl,
+      image_url: `${appConfig.baseUrl}/icons/logo.svg`,
     },
   },
 
@@ -380,7 +384,7 @@ export default defineNuxtConfig({
   i18n: {
     customRoutes: 'meta',
     defaultLocale: 'nl',
-    baseUrl: `${siteUrl}/`,
+    baseUrl: `${appConfig.baseUrl}/`,
     locales: [
       {
         language: 'nl-NL',
@@ -485,15 +489,15 @@ export default defineNuxtConfig({
     },
     manifest: {
       id: 'loesje',
-      background_color: backgroundColor,
-      theme_color: themeColor,
-      categories,
+      background_color: appConfig.backgroundColor,
+      theme_color: appConfig.themeColor,
+      categories: appConfig.categories,
       lang: 'nl',
-      name: title,
+      name: appConfig.title,
       orientation: 'portrait-primary',
       description:
         'Loesje\'s posters vind je overal. Met haar positief-kritische teksten wil ze de wereld beter en mooier maken. Dat moet je niet overlaten aan bazen, politici of ouders. Door haar posters op straat en online te verspreiden, geeft Loesje de wereld een zetje in de goede richting.',
-      short_name: title,
+      short_name: appConfig.title,
       edge_side_panel: {},
       dir: 'ltr',
       // display_override: ['window-controls-overlay'],

@@ -15,14 +15,6 @@ export default defineAppConfig({
     kvk: '41048886',
     vat: 'NL007986257B02',
   },
-  socialMedia: {
-    twitterUrl: 'https://twitter.com/LoesjeNL',
-    instagramUrl: 'https://instagram.com/loesjevdposters',
-    pinterestUrl: 'https://www.pinterest.com/loesjenl/',
-    linkedinUrl: 'https://www.linkedin.com/company/loesje/',
-    youtubeUrl: 'https://www.youtube.com/user/LoesjeNederland',
-    blueskyUrl: 'https://bsky.app/profile/loesjevdposters.bsky.social',
-  },
   pageIds: {
     home: 6434,
     join: 430,
