@@ -1,15 +1,15 @@
 import { createResolver } from 'nuxt/kit'
-import {
-  categories,
-  themeColor,
-  facebook,
-  backgroundColor,
-  title,
-  twitter,
-} from './app/data/siteDetails'
 import { ofetch } from 'ofetch'
 
 const { resolve } = createResolver(import.meta.url)
+
+const siteUrl = 'https://www.loesje.nl'
+const categories = ['politics']
+const facebook = 'https://www.facebook.com/loesjevdposters/'
+const themeColor = '#000000'
+const backgroundColor = '#ffffff'
+const title = 'Loesje'
+const twitter = '@LoesjeNL'
 
 export default defineNuxtConfig({
   modules: [
@@ -111,19 +111,19 @@ export default defineNuxtConfig({
           type: 'application/atom+xml',
           rel: 'alternate',
           href: '/rss/posts',
-          title: 'Loesje - Nieuws',
+          title: `${title} - Nieuws`,
         },
         {
           type: 'application/atom+xml',
           rel: 'alternate',
           href: '/rss/posters',
-          title: 'Loesje - Posters',
+          title: `${title} - Posters`,
         },
         {
           type: 'application/opensearchdescription+xml',
           rel: 'search',
           href: '/opensearch.xml',
-          title: 'Loesje',
+          title,
         },
       ],
     },
@@ -134,6 +134,21 @@ export default defineNuxtConfig({
     compilerOptions: {
       isCustomElement: (tag: string) =>
         ['search', 'clubcollect-widget'].includes(tag),
+    },
+  },
+
+  appConfig: {
+    baseUrl: siteUrl,
+    categories,
+    facebook,
+    themeColor,
+    backgroundColor,
+    title,
+    twitter,
+    socialMedia: { facebookUrl: facebook },
+    rssHead: {
+      site_url: siteUrl,
+      image_url: `${siteUrl}/icons/logo.svg`,
     },
   },
 
@@ -365,7 +380,7 @@ export default defineNuxtConfig({
   i18n: {
     customRoutes: 'meta',
     defaultLocale: 'nl',
-    baseUrl: 'https://www.loesje.nl/',
+    baseUrl: `${siteUrl}/`,
     locales: [
       {
         language: 'nl-NL',
