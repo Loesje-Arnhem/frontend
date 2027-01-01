@@ -1,6 +1,9 @@
 <template>
   <div>
-    <button @click="openVideo">
+    <button
+      type="button"
+      @click="openVideo"
+    >
       {{ $t("openVideo") }}
     </button>
     <video
@@ -12,29 +15,17 @@
   </div>
 </template>
 
-<script lang="ts">
-export default defineComponent({
-  setup() {
-    const video: Ref<HTMLVideoElement | null> = ref(null)
-    const openVideo = async () => {
-      if (!video.value) {
-        return
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: true,
-        })
-        video.value.srcObject = stream
-        video.value.play()
-      }
-      catch (error) {
-        //
-      }
-    }
-    return {
-      video,
-      openVideo,
-    }
-  },
-})
+<script lang="ts" setup>
+const video = useTemplateRef('video')
+
+const openVideo = async () => {
+  if (!video.value) {
+    return
+  }
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: true,
+  })
+  video.value.srcObject = stream
+  video.value.play()
+}
 </script>
