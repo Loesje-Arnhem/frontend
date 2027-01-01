@@ -9,6 +9,8 @@ const appConfig = {
   themeColor: '#000000',
   backgroundColor: '#ffffff',
   title: 'Loesje',
+  description:
+    'Loesje\'s posters vind je overal. Met haar positief-kritische teksten wil ze de wereld beter en mooier maken. Dat moet je niet overlaten aan bazen, politici of ouders. Door haar posters op straat en online te verspreiden, geeft Loesje de wereld een zetje in de goede richting.',
   socialMedia: {
     twitterUsername: '@LoesjeNL',
     twitterUrl: 'https://twitter.com/LoesjeNL',
@@ -488,8 +490,7 @@ export default defineNuxtConfig({
       lang: 'nl',
       name: appConfig.title,
       orientation: 'portrait-primary',
-      description:
-        'Loesje\'s posters vind je overal. Met haar positief-kritische teksten wil ze de wereld beter en mooier maken. Dat moet je niet overlaten aan bazen, politici of ouders. Door haar posters op straat en online te verspreiden, geeft Loesje de wereld een zetje in de goede richting.',
+      description: appConfig.description,
       short_name: appConfig.title,
       edge_side_panel: {},
       dir: 'ltr',

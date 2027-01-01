@@ -1,19 +1,15 @@
 import RSS from 'rss'
 
 export default defineEventHandler(async () => {
-  const { baseUrl, rssHead } = useAppConfig()
+  const { baseUrl, description, rssHead, title } = useAppConfig()
 
   const feed = new RSS({
     ...rssHead,
     site_url: baseUrl,
     image_url: `${baseUrl}/icons/logo.svg`,
-    title: 'Loesje - Nieuws',
+    title: `${title} - Nieuws`,
     feed_url: `${baseUrl}/rss/posts`,
-    description: `
-      Loesje's posters vind je overal. Met haar positief-kritische teksten
-      wil ze de wereld beter en mooier maken. Dat moet je niet overlaten aan
-      bazen, politici of ouders. Door haar posters op straat en online te
-      verspreiden, geeft Loesje de wereld een zetje in de goede richting.`,
+    description,
   })
 
   const { items } = await $fetch('/api/posts/posts', {
