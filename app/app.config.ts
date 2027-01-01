@@ -27,8 +27,6 @@ export default defineAppConfig({
     newsletter: 27758,
     school: 114505,
   },
-  mediaQueryStandAlone:
-    '(display-mode: standalone), (display-mode: window-controls-overlay)',
   rssHead: {
     language: 'nl-NL',
     generator: 'Loesje rss generator 3000',
