@@ -65,8 +65,6 @@ const localePath = useLocalePath()
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .category-list {
   @mixin list-reset;
 

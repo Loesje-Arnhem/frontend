@@ -39,8 +39,6 @@ const url = props.product.url
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .product-tile {
   display: grid;
   grid-template-rows: 16em auto 1.5em;

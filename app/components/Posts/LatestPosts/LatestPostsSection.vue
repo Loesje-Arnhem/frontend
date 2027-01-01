@@ -33,8 +33,6 @@ const localePath = useLocalePath()
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .latest-posts {
   padding-block-end: 2em;
 }

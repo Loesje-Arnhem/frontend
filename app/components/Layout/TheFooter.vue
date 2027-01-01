@@ -44,8 +44,6 @@ const {
 </template>
 
 <style module>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .footer {
   @mixin block;
   @mixin color-negative;

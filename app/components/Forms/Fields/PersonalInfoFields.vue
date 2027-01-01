@@ -76,8 +76,6 @@ const v$ = useVuelidate(rules, props)
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .fields {
   & :deep(.fields) {
     @media (--viewport-sm) {

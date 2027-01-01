@@ -17,8 +17,6 @@
 </template>
 
 <style module>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .wrapper {
   display: grid;
   gap: 1rem;

@@ -29,6 +29,7 @@
     "eslint-plugin-vue": "^10.14.0",
     "nuxt": "^4.7.1",
     "nuxt-schema-org": "^6.4.3",
+    "postcss-custom-media-generator": "^1.1.0",
     "postcss-html": "^2.0.1",
     "postcss-mixins": "^12.1.2",
     "postcss-preset-env": "^11.6.3",

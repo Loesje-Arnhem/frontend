@@ -211,8 +211,6 @@ const streetFieldsAreReadonly = computed(() => {
 </template>
 
 <style lang="css" scoped>
-@import "~/assets/css/media-queries/media-queries.css";
-
 .fields {
   & :deep(.fields) {
     grid-template-columns: repeat(2, 1fr);
