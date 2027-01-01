@@ -9,7 +9,7 @@ const props = defineProps<{
   posterIds: number[]
 }>()
 
-const { data } = useFetch('/api/posters/posters', {
+const { data } = useFetch('/api/posters/overview', {
   query: {
     include: props.posterIds.join(','),
     search: props.search,

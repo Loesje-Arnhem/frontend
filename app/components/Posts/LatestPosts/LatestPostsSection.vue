@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const { data } = useFetch('/api/posts/posts', {
+const { data } = useFetch('/api/posts/overview', {
   query: {
     pageSize: 3,
   },

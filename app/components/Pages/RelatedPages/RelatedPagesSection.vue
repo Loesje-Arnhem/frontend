@@ -4,7 +4,7 @@ const props = defineProps<{
   exclude: number
 }>()
 
-const { data } = useFetch('/api/pages/related-pages', {
+const { data } = useFetch('/api/pages/overview', {
   query: {
     parentId: props.parentId,
     exclude: props.exclude,

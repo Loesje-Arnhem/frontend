@@ -9,7 +9,7 @@ definePageMeta({
 
 const { pageIds } = useAppConfig()
 
-const { data } = await useFetch('/api/pages/page', {
+const { data } = await useFetch('/api/pages/details', {
   query: { id: pageIds.posts },
 })
 

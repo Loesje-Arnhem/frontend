@@ -15,7 +15,7 @@ export const PostsSchema = z.object({
 
 const feedItem = listItem.extend({
   ...mediaFields,
-  content: rendered,
+  content: rendered.optional(),
 }).transform(({ 'wp:featuredmedia': media, _embedded, ...item }) => {
   const images = media ?? _embedded?.['wp:featuredmedia']
   return {

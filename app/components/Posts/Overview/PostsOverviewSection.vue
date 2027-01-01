@@ -10,7 +10,7 @@ const props = withDefaults(
 
 const page = ref(1)
 
-const { status, data } = useFetch('/api/posts/posts', {
+const { status, data } = useFetch('/api/posts/overview', {
   query: {
     exclude: props.exclude.toString(),
     page,
