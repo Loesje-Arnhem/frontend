@@ -16,12 +16,12 @@ const props = defineProps<{
   id: string
 }>()
 
-const { required, email } = useValidators()
+const { required, email: emailRules } = useValidators()
 
 const rules = {
   firstName: { required },
   lastName: { required },
-  email: { required, email },
+  email: { required, emailRules },
 }
 const v$ = useVuelidate(rules, props)
 </script>

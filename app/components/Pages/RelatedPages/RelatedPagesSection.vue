@@ -1,14 +1,8 @@
 <script lang="ts" setup>
-const props = withDefaults(
-  defineProps<{
-    parentId: number
-    exclude: number
-  }>(),
-  {
-    parentId: 0,
-    exclude: 0,
-  },
-)
+const props = defineProps<{
+  parentId: number
+  exclude: number
+}>()
 
 const { data } = useFetch('/api/pages/related-pages', {
   query: {
