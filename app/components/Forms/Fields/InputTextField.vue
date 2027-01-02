@@ -20,9 +20,15 @@ withDefaults(
     errors: () => [],
   },
 )
-defineEmits(['keyup-down', 'keyup-up', 'change', 'blur'])
+const emit = defineEmits(['keyup-down', 'keyup-up', 'change', 'blur'])
 
 const model = defineModel<string | number>({ required: true })
+
+const onChange = (event: Event) => {
+  if (event.currentTarget instanceof HTMLInputElement) {
+    emit('change', event.currentTarget.value)
+  }
+}
 </script>
 
 <template>
@@ -41,7 +47,7 @@ const model = defineModel<string | number>({ required: true })
       class="input"
       @keyup.down="$emit('keyup-down')"
       @keyup.up="$emit('keyup-up')"
-      @change="$emit('change', $event.target.value)"
+      @change="onChange"
       @blur="$emit('blur')"
     >
   </form-field>

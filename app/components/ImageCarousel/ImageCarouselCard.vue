@@ -17,9 +17,8 @@ onMounted(() => {
     return
   }
   observer = new IntersectionObserver(
-    (entry) => {
-      const isActive = entry[0].intersectionRatio > threshold
-      if (isActive) {
+    ([entry]) => {
+      if (entry && entry.intersectionRatio >= threshold) {
         $emits('is-active')
       }
     },
