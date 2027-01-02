@@ -182,6 +182,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    '/_nuxt/builds/latest.json': { headers: { 'cache-control': 'no-cache' } },
     '/sw.js': { headers: { 'Cache-Control': 'no-cache' } },
     '/offline': { noScripts: true },
     '/offline/': { noScripts: true },
@@ -298,6 +299,17 @@ export default defineNuxtConfig({
 
   telemetry: false,
   hooks: {
+    'nitro:init'(nitro) {
+      // Netlify applies the broad immutable rules to latest.json too.
+      // Scope bundle caching to JS and CSS in netlify.toml instead.
+      if (nitro.options.dev || nitro.options.preset !== 'netlify') return
+      for (const path of ['/_nuxt/**', '/_nuxt/builds/**']) {
+        const rule = nitro.options.routeRules[path]
+        if (!rule?.headers) continue
+        delete rule.headers['cache-control']
+        if (!Object.keys(rule.headers).length) delete rule.headers
+      }
+    },
     'pwa:beforeBuildServiceWorker'({ generateSW }) {
       generateSW.manifestTransforms?.push((manifest) => {
         for (const entry of manifest) {

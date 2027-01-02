@@ -86,11 +86,9 @@ export const worker: ModuleOptions['generateSW'] = {
       options: cacheOptions('payloads'),
     },
     {
-      urlPattern: ({ url, request }) => {
-        if (request.destination !== 'image' || request.headers.has('authorization')) return false
-        const src = url.pathname === '/.netlify/images' ? url.searchParams.get('url') : url.pathname.replace(/^\/_ipx\/[^/]+\//, '/')
-        return !src || !/^\/?screenshots\//.test(src)
-      },
+      urlPattern: ({ url, request }) => request.destination === 'image'
+        && !request.headers.has('authorization')
+        && !url.pathname.startsWith('/screenshots/'),
       handler: 'CacheFirst',
       options: cacheOptions('images'),
     },
