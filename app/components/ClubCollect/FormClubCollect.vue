@@ -5,9 +5,7 @@ defineProps<{
 
 const { clubCollect } = useAppConfig()
 
-const { onLoaded } = useScript<{
-  setupWidgets: () => void
-}>(
+const { onLoaded } = useScript<ClubCollectApi>(
   {
     src: clubCollect.widgets,
     async: true,
@@ -15,20 +13,13 @@ const { onLoaded } = useScript<{
     crossorigin: false,
   },
   {
-    use() {
-      return window.ClubCollect
-    },
-    stub() {
-      return {
-        setupWidgets: () => {},
-      }
-    },
+    use: () => window.ClubCollect,
   },
 )
 
 onMounted(() => {
-  onLoaded(({ setupWidgets }) => {
-    setupWidgets()
+  onLoaded((api) => {
+    api.setupWidgets()
   })
 })
 </script>
