@@ -8,10 +8,18 @@ const precacheFallback = { fallbackURL: '/offline/' }
 // generateSW serializes these callbacks into the worker. Keep them self-contained.
 const cacheOptions = (name: string) => ({
   cacheName: generation + name,
-  fetchOptions: { cache: 'no-store' as const },
+  fetchOptions: {
+    cache: 'no-store' as const,
+    // Opaque editorial images must be fetched without cross-origin credentials.
+    ...(name === 'images' && { credentials: 'same-origin' as const }),
+  },
   expiration: { maxEntries: 100, purgeOnQuotaError: true },
   plugins: [{
     cacheWillUpdate: async ({ response, request }: { response: Response, request: Request }) => {
+      if (response.type === 'opaque' && request.destination === 'image'
+        && new URL(request.url).origin !== self.location.origin) {
+        return response
+      }
       if (request.mode === 'navigate' && !response.headers.get('content-type')?.startsWith('text/html')) {
         return null
       }
@@ -78,11 +86,10 @@ export const worker: ModuleOptions['generateSW'] = {
       options: cacheOptions('payloads'),
     },
     {
-      urlPattern: ({ sameOrigin, url, request }) => {
-        if (request.destination !== 'image') return false
-        if (!sameOrigin) return url.origin === 'https://shop.loesje.nl'
-        const src = url.pathname === '/.netlify/images' ? url.searchParams.get('url') : url.pathname.replace(/^\/_ipx\/[^/]+\//, '')
-        return !!src && /^(?:\/?images|https:\/\/shop\.loesje\.nl)\//.test(src)
+      urlPattern: ({ url, request }) => {
+        if (request.destination !== 'image' || request.headers.has('authorization')) return false
+        const src = url.pathname === '/.netlify/images' ? url.searchParams.get('url') : url.pathname.replace(/^\/_ipx\/[^/]+\//, '/')
+        return !src || !/^\/?screenshots\//.test(src)
       },
       handler: 'CacheFirst',
       options: cacheOptions('images'),
