@@ -8,34 +8,18 @@ withDefaults(
   },
 )
 
-const addTrailingZeroToValue = (value: number) => {
-  if (value < 10) {
-    return `0${value}`
-  }
-  else {
-    return value.toString()
-  }
-}
-
-const getDate = () => {
-  const date = new Date()
-  const month = addTrailingZeroToValue(date.getMonth() + 1)
-  const day = addTrailingZeroToValue(date.getDate())
-  return `${date.getFullYear()}${month}${day}`
-}
-
 const poster = ref<Image | undefined>(undefined)
 
 const { execute } = useFetch('/api/posters/daily-poster', {
   params: {
-    date: getDate(),
+    date: getDailyPosterDate(),
   },
   onResponse({ response }) {
     localStorage.setItem(
       'daily-poster',
       JSON.stringify({
         ...response._data,
-        date: getDate(),
+        date: getDailyPosterDate(),
       }),
     )
     poster.value = response._data
@@ -47,7 +31,7 @@ onMounted(async () => {
   const posterFromStorage = await localStorage.getItem('daily-poster')
   if (posterFromStorage) {
     const parsedData = JSON.parse(posterFromStorage)
-    if (parsedData.date === getDate()) {
+    if (parsedData.date === getDailyPosterDate()) {
       poster.value = parsedData
     }
     else {
