@@ -21,6 +21,8 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000).
 
+Use `<script lang="ts" setup>` in Vue files and kebab-case in templates. See [AGENTS.md](AGENTS.md) for project conventions and checks.
+
 ## API configuration
 
 [Nitro](server/utils/getUrl.ts) combines `NUXT_PUBLIC_API_URL` with these relative paths from [app.config.ts](app/app.config.ts).
@@ -33,6 +35,20 @@ Open [localhost:3000](http://localhost:3000).
 | `woocommerceRestApiUrl` | `/wp-json/wc/v3/` | Countries, shipping zones and payment gateways |
 
 For WooCommerce settings, set `NUXT_WOOCOMMERCE_CONSUMER_KEY` and `NUXT_WOOCOMMERCE_CONSUMER_SECRET` on the server for the selected site. Keep credentials out of public configuration and Git.
+
+## WebMCP
+
+In supported browsers, [useAgents](app/composables/useAgents.ts) exposes five read-only tools for public Loesje content. [app.vue](app/app.vue) registers them once so they stay available across page changes. Browsing works without WebMCP.
+
+| Tool | Inputs | Result |
+| --- | --- | --- |
+| `get_posters` | Optional `search` and `page` | Posters matching the search, or the archive when no search is supplied |
+| `get_poster` | `slug` from `get_posters` | Poster details and a PDF link when available |
+| `get_daily_poster` | None | Today’s poster in the visitor’s local time, with `featuredImage: null` if unavailable |
+| `get_posts` | Optional `page` | News summaries |
+| `get_post` | `slug` from `get_posts` | Full news article |
+
+Both lists start on page 1. When `hasNextPage` is true, increment `page` and keep any search text unchanged. Each item includes a public link to its Loesje page.
 
 ## Build and deploy
 

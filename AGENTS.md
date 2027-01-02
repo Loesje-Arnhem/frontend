@@ -20,8 +20,9 @@ Read the relevant guides before editing. Follow more than one when a change cros
 
 - Keep frontend changes in this repository. Coordinate changes to the WordPress REST API, ACF fields or WooCommerce with the backend maintainers.
 - Put routes in `app/pages/`, UI in `app/components/` and reusable client logic in `app/composables/`. Keep WordPress field mapping in Nitro under `server/`.
-- Follow nearby Vue `<script setup lang="ts">` and kebab-case template conventions. Reuse existing wrappers, CSS custom properties and media queries.
+- Use `<script lang="ts" setup>` in Vue files and kebab-case in templates. Reuse existing wrappers, CSS custom properties and media queries.
 - Use `useFetch` for API requests in Vue pages and components. Avoid wrapping a single `$fetch` call in `useAsyncData`. Follow the [data fetching guide](agents/app.md#data-fetching).
+- Register [WebMCP tools](README.md#webmcp) once through [useAgents](app/composables/useAgents.ts) in [app.vue](app/app.vue). Keep tools read-only and limited to public content. Validate inputs with strict Zod schemas and forward the execution signal to `$fetch` when calling Nitro.
 - Define shared public site settings once in the `appConfig` object in [nuxt.config.ts](nuxt.config.ts). Reference it directly in head metadata and the PWA manifest. Use `useAppConfig()` in Vue and Nitro, including the shared title, description and public `baseUrl` in both RSS feeds.
 - Build WordPress, Loesje and WooCommerce requests in Nitro with [getUrl](server/utils/getUrl.ts). Keep the WordPress site URL in `NUXT_PUBLIC_API_URL` and the relative API paths in [app.config.ts](app/app.config.ts). See [API routing](agents/api.md#api-routing).
 - Use Nuxt auto-imports where available. For explicit project imports, prefer `~/` for the app and `~~/` for the repository root.
