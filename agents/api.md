@@ -18,7 +18,7 @@
 
 ## New and migrated WordPress endpoints
 
-Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](../server/api/posts/posts.get.ts) handlers. Migrate one resource at a time. Check callers before changing routes, query defaults, response fields or missing-record behavior.
+Follow the [post detail](../server/api/posts/details.get.ts) and [posts overview](../server/api/posts/overview.get.ts) handlers. Migrate one resource at a time. Check callers before changing routes, query defaults, response fields or missing-record behavior.
 
 1. Define a local Zod `querySchema` and call `await getValidatedQuery(event, querySchema.parse)` before fetching. Validate query strings before coercing numbers. Preserve valid caller values such as `exclude=0` and comma-separated IDs.
 2. Pass validated values to [getUrl](../server/utils/getUrl.ts). Request the fields the schema needs and enable embedding when the endpoint uses media.
@@ -29,8 +29,8 @@ Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](.
 ## Detail results and internal consumers
 
 - For new detail endpoints, return `undefined` from the schema when WordPress returns an empty array. Check the result in the handler and throw a 404 before returning the shared type. Let malformed responses fail validation. Preserve older endpoint contracts until their callers are migrated.
-- Reuse the internal Nitro API in server consumers such as [the news feed](../server/routes/rss/posts.ts). Keep WordPress fetching, schema validation and media mapping in the API. Use a validated query option for extra fields when only one consumer needs them.
-- The news feed requests `/api/posts/posts?view=feed&pageSize=20` through the same handler as the overview. Keep full content and enclosure metadata out of the default summary response.
+- Reuse the internal Nitro API in server consumers such as [the news feed](../server/routes/rss/posts.ts). Keep WordPress fetching, schema validation and media mapping in the API. Keep feed-specific fields in dedicated RSS endpoints.
+- The news feed requests `/api/posts/rss` for 20 items. Keep full content and enclosure metadata out of the default summary response.
 
 ## WordPress field mapping
 
@@ -41,8 +41,8 @@ Follow the [post detail](../server/api/posts/post.get.ts) and [posts overview](.
 
 ## Pages
 
-- [Page detail](../server/api/pages/page.get.ts) accepts exactly one of `id` or `slug`. WordPress returns an object for an ID and an array for a slug. Use [PageSchema](../server/schemas/PageSchema.ts) for both and return 404 on an empty slug result.
-- Keep the page ID as the parent fallback for [related pages](../server/api/pages/related-pages.get.ts). Return local links and preserve optional ClubCollect data.
+- [Page detail](../server/api/pages/details.get.ts) accepts exactly one of `id` or `slug`. WordPress returns an object for an ID and an array for a slug. Use [PageSchema](../server/schemas/PageSchema.ts) for both and return 404 on an empty slug result.
+- Keep the page ID as the parent fallback for [related pages](../server/api/pages/overview.get.ts). Return local links and preserve optional ClubCollect data.
 
 ## Posters
 
@@ -50,14 +50,14 @@ The [shared types](../shared/types/Poster.ts) describe the public archive, detai
 
 ### Archive
 
-1. [GET /api/posters/posters](../server/api/posters/posters.get.ts) validates the query locally. Defaults are page 1 and 20 items per page. Preserve comma-separated ID lists for subjects, sources and favorites.
+1. [GET /api/posters/overview](../server/api/posters/overview.get.ts) validates the query locally. Defaults are page 1 and 20 items per page. Preserve comma-separated ID lists for subjects, sources and favorites.
 2. [getUrl](../server/utils/getUrl.ts) maps `subjectIds` and `sourceIds` to `subjects` and `sources`. The handler converts date filters with [getDate](../server/utils/getDate.ts) before building `date_before` and `date_after`.
 3. Keep access to the raw response headers. The handler compares the page with `X-WP-TotalPages` to produce `hasNextPage`. It validates the header and body through [parseData](../server/utils/parseData.ts) and maps each item to `id`, `slug`, `title` and optional `featuredImage`.
 4. Check the [overview](app.md) against the response `{ items, hasNextPage }`. Test a populated page, the final page, no matches and invalid query input.
 
 ### Detail and other consumers
 
-- [GET /api/posters/poster](../server/api/posters/poster.get.ts) accepts `slug`. [PosterSchema](../server/schemas/PosterSchema.ts) validates a WordPress array. The schema maps the first record to `Poster` or returns `undefined` for an empty array. The handler returns 404 for a missing poster. Keep malformed payloads distinguishable from missing records.
+- [GET /api/posters/details](../server/api/posters/details.get.ts) accepts `slug`. [PosterSchema](../server/schemas/PosterSchema.ts) validates a WordPress array. The schema maps the first record to `Poster` or returns `undefined` for an empty array. The handler returns 404 for a missing poster. Keep malformed payloads distinguishable from missing records.
 - Update the requested fields, Zod schema and mapped type together. Preserve optional featured media, split embedded terms into subjects and sources, and expose a PDF only when the ACF value is a string.
-- The poster date comes from `acf.date` in `YYYYMMDD` format. Check the [poster RSS feed](../server/routes/rss/posters.ts) separately when changing dates or taxonomy mapping. It requests `/api/posters/posters?view=feed&pageSize=20` for dates, subjects and enclosures.
+- The poster date comes from `acf.date` in `YYYYMMDD` format. Check the [poster RSS feed](../server/routes/rss/posters.ts) separately when changing dates or taxonomy mapping. It requests `/api/posters/rss` for dates, subjects and enclosures.
 - Check [autocomplete](../server/api/posters/search.get.ts) and the [daily poster](../server/api/posters/daily-poster.get.ts) before changing shared schemas. Keep their smaller payloads intact.

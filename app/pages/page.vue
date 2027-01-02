@@ -19,7 +19,7 @@ const uri = computed(() => {
   }
 })
 
-const { data, error } = await useFetch('/api/pages/page', {
+const { data, error } = await useFetch('/api/pages/details', {
   params: {
     slug: uri.value,
   },

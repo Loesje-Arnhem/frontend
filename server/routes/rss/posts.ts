@@ -12,9 +12,7 @@ export default defineEventHandler(async () => {
     description,
   })
 
-  const { items } = await $fetch('/api/posts/posts', {
-    query: { view: 'feed', pageSize: 20 },
-  })
+  const { items } = await $fetch('/api/posts/rss')
 
   items.forEach((item) => {
     if (!item.featuredImage) {
@@ -24,7 +22,7 @@ export default defineEventHandler(async () => {
     const link = `${baseUrl}/over-loesje/nieuws/${item.slug}`
     feed.item({
       title: item.title,
-      description: item.content ?? item.excerpt,
+      description: item.content || item.excerpt,
       date: item.date,
       url: link,
       guid: link,

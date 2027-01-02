@@ -30,7 +30,7 @@ const sourceIdsProp = computed(() => props.sourceIds.join(','))
 
 const page = ref(1)
 
-const { status, data, refresh, clear } = useFetch('/api/posters/posters', {
+const { status, data, refresh, clear } = useFetch('/api/posters/overview', {
   query: {
     subjectIds: subjectIdsProp,
     sourceIds: sourceIdsProp,

@@ -12,9 +12,7 @@ export default defineEventHandler(async () => {
     description,
   })
 
-  const { items } = await $fetch('/api/posters/posters', {
-    query: { view: 'feed', pageSize: 20 },
-  })
+  const { items } = await $fetch('/api/posters/rss')
 
   items.forEach((item) => {
     if (!item.featuredImage || !item.date) {

@@ -10,7 +10,7 @@ definePageMeta({
 const route = useRoute()
 
 const slug = route.params.slug.toString()
-const { data, error } = await useFetch('/api/posters/poster', {
+const { data, error } = await useFetch('/api/posters/details', {
   query: { slug },
 })
 

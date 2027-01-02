@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const { data } = await useFetch('/api/menu')
+const { data } = await useFetch('/api/layout/menu')
 </script>
 
 <template>
