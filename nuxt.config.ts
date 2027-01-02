@@ -1,5 +1,6 @@
 import { createResolver } from 'nuxt/kit'
 import { ofetch } from 'ofetch'
+import { addCacheCleanup, worker } from './pwa'
 
 const { resolve } = createResolver(import.meta.url)
 
@@ -34,6 +35,11 @@ export default defineNuxtConfig({
     '@nuxtjs/sitemap',
     '@nuxtjs/stylelint-module',
     '@vite-pwa/nuxt',
+    (_, nuxt) => {
+      if (nuxt.options.dev) return
+      nuxt.hook('nitro:build:public-assets', nitro =>
+        addCacheCleanup(resolve(nitro.options.output.publicDir, 'sw.js')))
+    },
     'nuxt-schema-org',
   ],
   components: {
@@ -176,6 +182,9 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    '/sw.js': { headers: { 'Cache-Control': 'no-cache' } },
+    '/offline': { noScripts: true },
+    '/offline/': { noScripts: true },
     '/rss/posts': {
       headers: {
         'content-type': 'text/xml',
@@ -209,7 +218,7 @@ export default defineNuxtConfig({
     prerender: {
       interval: 3000,
       concurrency: 5,
-      routes: ['/rss/posts', '/rss/posters', '/posters', '/'],
+      routes: ['/offline/', '/rss/posts', '/rss/posters', '/posters', '/'],
     },
     devStorage: {
       cache: {
@@ -288,7 +297,15 @@ export default defineNuxtConfig({
   telemetry: false,
   hooks: {
     'pwa:beforeBuildServiceWorker'({ generateSW }) {
-      // Nuxt PWA adds this glob for prerendered pages. Cache payloads only at runtime.
+      generateSW.manifestTransforms?.push((manifest) => {
+        for (const entry of manifest) {
+          if (entry.url === 'offline') entry.url = '/offline/'
+        }
+        const bytes = manifest.reduce((total, entry) => total + entry.size, 0)
+        console.info(`PWA precache: ${bytes} bytes`)
+        return { manifest, warnings: [] }
+      })
+      // Nuxt PWA adds all prerendered payloads. Keep only the explicit root payload.
       if (generateSW.globPatterns) {
         generateSW.globPatterns = generateSW.globPatterns.filter(pattern => pattern !== '**/_payload.json')
       }
@@ -388,6 +405,7 @@ export default defineNuxtConfig({
     ],
     experimental: {
       strictSeo: true,
+      prerenderMessages: true,
     },
   },
   icon: {
@@ -413,74 +431,9 @@ export default defineNuxtConfig({
     client: {},
     strategies: 'generateSW',
     registerWebManifestInRouteRules: true,
-    registerType: 'autoUpdate',
-    generateSW: {
-      cleanupOutdatedCaches: true,
-      navigateFallback: null,
-      globPatterns: ['**/*.{js,css,woff2}', 'index.html'],
-      runtimeCaching: [
-        {
-          urlPattern: ({ request }) => request.destination === 'image',
-          handler: 'CacheFirst',
-          options: {
-            cacheName: 'images',
-            expiration: {
-              maxEntries: 50,
-              purgeOnQuotaError: true,
-              maxAgeSeconds: 60 * 60 * 24 * 7,
-            },
-          },
-        },
-        {
-          urlPattern: ({ request }) => request.destination === 'document',
-          handler: 'StaleWhileRevalidate',
-          options: {
-            cacheName: 'document',
-            expiration: {
-              maxEntries: 50,
-              purgeOnQuotaError: true,
-              maxAgeSeconds: 60 * 60 * 24,
-            },
-          },
-        },
-        {
-          urlPattern: ({ url }) => url.href.includes('loesje.nl/api/'),
-          handler: 'NetworkFirst',
-          options: {
-            cacheName: 'api',
-            expiration: {
-              maxEntries: 50,
-              purgeOnQuotaError: true,
-              maxAgeSeconds: 60 * 60 * 24 * 7,
-            },
-          },
-        },
-        {
-          urlPattern: ({ url }) => url.href.includes('_payload.json'),
-          handler: 'CacheFirst',
-          options: {
-            cacheName: 'json',
-            expiration: {
-              maxEntries: 50,
-              purgeOnQuotaError: true,
-              maxAgeSeconds: 60 * 60 * 24 * 7,
-            },
-          },
-        },
-        {
-          urlPattern: ({ url }) => url.href.endsWith('messages.json'),
-          handler: 'CacheFirst',
-          options: {
-            cacheName: 'i18n',
-            expiration: {
-              maxEntries: 50,
-              purgeOnQuotaError: true,
-              maxAgeSeconds: 60 * 60 * 24 * 7,
-            },
-          },
-        },
-      ],
-    },
+    // Wait for existing windows to close so lazy chunks remain available.
+    registerType: 'prompt',
+    generateSW: worker,
     manifest: {
       id: 'loesje',
       background_color: appConfig.backgroundColor,
