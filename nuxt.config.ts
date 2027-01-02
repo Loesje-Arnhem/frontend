@@ -208,6 +208,8 @@ export default defineNuxtConfig({
     typedPages: true,
     sharedPrerenderData: true,
     appManifest: true,
+    // The service worker pins build metadata until the next worker activates.
+    checkOutdatedBuildInterval: false,
     viewTransition: true,
 
   },

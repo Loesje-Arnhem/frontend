@@ -27,6 +27,7 @@ const cacheOptions = (name: string) => ({
 
 export const worker: ModuleOptions['generateSW'] = {
   cleanupOutdatedCaches: true,
+  parallel: { enabled: true, concurrency: 5 },
   navigateFallback: null,
   globPatterns: [
     '**/*.{js,css,svg,png,woff2}', 'index.html', '_payload.json',
