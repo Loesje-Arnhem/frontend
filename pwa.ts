@@ -79,22 +79,13 @@ export const worker: ModuleOptions['generateSW'] = {
     },
     {
       urlPattern: ({ sameOrigin, url, request }) => {
-        if (!sameOrigin || request.destination !== 'image') return false
-        const src = url.pathname === '/.netlify/images' ? url.searchParams.get('url') : url.pathname.replace(/^\/_ipx\/[^/]+\//, '/')
-        return !!src && /^\/?images\//.test(src)
-      },
-      handler: 'CacheFirst',
-      options: cacheOptions('local-images'),
-    },
-    {
-      urlPattern: ({ sameOrigin, url, request }) => {
         if (request.destination !== 'image') return false
         if (!sameOrigin) return url.origin === 'https://shop.loesje.nl'
         const src = url.pathname === '/.netlify/images' ? url.searchParams.get('url') : url.pathname.replace(/^\/_ipx\/[^/]+\//, '')
-        return !!src && /^https:\/\/shop\.loesje\.nl\//.test(src)
+        return !!src && /^(?:\/?images|https:\/\/shop\.loesje\.nl)\//.test(src)
       },
       handler: 'CacheFirst',
-      options: cacheOptions('shop-images'),
+      options: cacheOptions('images'),
     },
   ],
 }
