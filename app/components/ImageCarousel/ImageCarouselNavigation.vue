@@ -4,7 +4,10 @@ defineProps<{
   nextSlideEnabled: boolean
 }>()
 
-defineEmits(['next', 'previous'])
+defineEmits<{
+  next: []
+  previous: []
+}>()
 </script>
 
 <template>

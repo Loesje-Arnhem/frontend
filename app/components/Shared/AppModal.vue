@@ -3,7 +3,9 @@ defineProps<{
   title: string
 }>()
 
-const emit = defineEmits(['close'])
+const emit = defineEmits<{
+  close: []
+}>()
 
 const isHidden = ref(false)
 const dialog = useTemplateRef('dialog')

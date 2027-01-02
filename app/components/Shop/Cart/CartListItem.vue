@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 const { t } = useI18n()
 
-const emit = defineEmits(['is-loading'])
+const emit = defineEmits<{
+  'is-loading': [loading: boolean]
+}>()
 
 const props = defineProps<{
   item: CartItem

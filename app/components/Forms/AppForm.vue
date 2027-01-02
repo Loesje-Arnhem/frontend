@@ -12,7 +12,9 @@ withDefaults(
   },
 )
 
-defineEmits(['submit'])
+defineEmits<{
+  submit: []
+}>()
 </script>
 
 <template>

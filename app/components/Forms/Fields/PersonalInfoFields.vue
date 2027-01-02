@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 import { useVuelidate } from '@vuelidate/core'
 
-defineEmits([
-  'update:firstName',
-  'update:lastName',
-  'update:email',
-  'update:company',
-])
+defineEmits<{
+  'update:firstName': [value: string]
+  'update:lastName': [value: string]
+  'update:email': [value: string]
+  'update:company': [value: string]
+}>()
 
 const props = defineProps<{
   firstName: string
@@ -40,7 +40,7 @@ const v$ = useVuelidate(rules, props)
       :errors="v$.firstName.$errors"
       autocomplete="given-name"
       @input="$emit('update:firstName', $event.target.value)"
-      @change="$emit('update:firstName', $event.target.value)"
+      @change="$emit('update:firstName', $event)"
     />
     <input-text-field
       :id="`${id}-lastName`"
@@ -51,7 +51,7 @@ const v$ = useVuelidate(rules, props)
       :errors="v$.lastName.$errors"
       autocomplete="family-name"
       @input="$emit('update:lastName', $event.target.value)"
-      @change="$emit('update:lastName', $event.target.value)"
+      @change="$emit('update:lastName', $event)"
     />
     <input-text-field
       :id="`${id}-email`"

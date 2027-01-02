@@ -7,7 +7,9 @@ withDefaults(
     isActive: false,
   },
 )
-defineEmits(['toggle'])
+defineEmits<{
+  toggle: []
+}>()
 </script>
 
 <template>

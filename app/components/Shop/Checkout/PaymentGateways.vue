@@ -10,7 +10,9 @@ withDefaults(
     errors: () => [],
   },
 )
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits<{
+  'update:modelValue': [value: string]
+}>()
 
 const { data } = await useFetch('/api/store/payment-gateways')
 

@@ -19,7 +19,12 @@ withDefaults(
   },
 )
 
-const emit = defineEmits(['keyup-down', 'keyup-up', 'change', 'blur'])
+const emit = defineEmits<{
+  'keyup-down': []
+  'keyup-up': []
+  'change': [value: string]
+  'blur': []
+}>()
 
 const model = defineModel<string>({ required: true })
 

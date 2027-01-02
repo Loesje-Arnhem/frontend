@@ -1,16 +1,16 @@
 <script lang="ts" setup>
 import { useVuelidate } from '@vuelidate/core'
 
-const emits = defineEmits([
-  'update:country',
-  'update:postcode',
-  'update:street',
-  'update:house-number',
-  'update:city',
-  'update:house-number-suffix',
-  'update:address1',
-  'update:address2',
-])
+const emit = defineEmits<{
+  'update:country': [value: string]
+  'update:postcode': [value: string]
+  'update:street': [value: string]
+  'update:house-number': [value: string]
+  'update:city': [value: string]
+  'update:house-number-suffix': [value: string]
+  'update:address1': [value: string]
+  'update:address2': [value: string]
+}>()
 
 const props = defineProps<{
   id: string
@@ -31,8 +31,8 @@ const errorMessage = ref<string | null>(null)
 const { t } = useI18n()
 
 const fetchAdress = async () => {
-  emits('update:city', '')
-  emits('update:street', '')
+  emit('update:city', '')
+  emit('update:street', '')
 
   if (v$.value.postcode.$invalid || v$.value.houseNumber.$invalid) {
     return
@@ -50,8 +50,8 @@ const fetchAdress = async () => {
       },
     })
 
-    emits('update:city', response.city)
-    emits('update:street', response.street)
+    emit('update:city', response.city)
+    emit('update:street', response.street)
   }
   catch (error) {
     errorMessage.value = t(getApiErrorMessage(error) ?? 'formError')

@@ -10,7 +10,9 @@ withDefaults(
 
 const menuIsOpen = useMenuState()
 
-defineEmits(['toggle-menu'])
+defineEmits<{
+  'toggle-menu': []
+}>()
 </script>
 
 <template>

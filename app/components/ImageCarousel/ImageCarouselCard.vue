@@ -3,7 +3,9 @@ defineProps<{
   image: Image
 }>()
 
-const $emits = defineEmits(['is-active'])
+const emit = defineEmits<{
+  'is-active': []
+}>()
 
 const item: Ref<HTMLLIElement | null> = ref(null)
 const threshold = 1
@@ -19,7 +21,7 @@ onMounted(() => {
   observer = new IntersectionObserver(
     ([entry]) => {
       if (entry && entry.intersectionRatio >= threshold) {
-        $emits('is-active')
+        emit('is-active')
       }
     },
     {

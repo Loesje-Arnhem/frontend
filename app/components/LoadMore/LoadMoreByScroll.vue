@@ -8,7 +8,9 @@ const props = withDefaults(
   },
 )
 
-const emit = defineEmits(['load-more'])
+const emit = defineEmits<{
+  'load-more': []
+}>()
 
 const wrapper = useTemplateRef('wrapper')
 let observer: IntersectionObserver | null

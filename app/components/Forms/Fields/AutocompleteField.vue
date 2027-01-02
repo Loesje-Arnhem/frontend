@@ -1,97 +1,87 @@
-<script>
-export default defineComponent({
-  inheritAttrs: false,
+<script lang="ts" setup>
+defineOptions({ inheritAttrs: false })
 
-  props: {
-    results: {
-      type: Array,
-      default: () => [],
-    },
-    modelValue: {
-      type: String,
-      default: '',
-    },
-    title: {
-      type: String,
-      default: '',
-    },
-  },
-  emits: ['update:modelValue', 'submit', 'update:modelValue', 'submit'],
-  data() {
-    return {
-      arrowCounter: -1,
-      showList: false,
-    }
-  },
-
-  computed: {
-    resultsWithHighlightText() {
-      return this.results.map((item) => {
-        return {
-          ...item,
-          // make current searchterm bold with a regex
-          title: item.title.replace(
-            new RegExp(`(^|)(${this.modelValue})(|$)`, 'ig'),
-            '$1<strong>$2</strong>$3',
-          ),
-        }
-      })
-    },
-  },
-
-  mounted() {
-    document.addEventListener('click', this.handleClickOutside)
-  },
-  unmounted() {
-    document.removeEventListener('click', this.handleClickOutside)
-  },
-  methods: {
-    input() {
-      this.showList = true
-      this.$emit('update:modelValue', event.target.value)
-    },
-    selectItem(result) {
-      this.$router.push(result.uri)
-    },
-    onArrowDown() {
-      if (this.arrowCounter < this.resultsWithHighlightText.length - 1) {
-        this.arrowCounter = this.arrowCounter + 1
-      }
-    },
-    onArrowUp() {
-      if (this.arrowCounter > 0) {
-        this.arrowCounter = this.arrowCounter - 1
-      }
-    },
-    submit() {
-      if (this.arrowCounter > -1) {
-        this.selectItem(this.resultsWithHighlightText[this.arrowCounter])
-      }
-      else {
-        this.close()
-        this.$emit('submit', this.modelValue)
-      }
-    },
-    handleClickOutside(event) {
-      if (!this.$el.contains(event.target)) {
-        this.close()
-      }
-    },
-    reset() {
-      this.$emit('update:modelValue', '')
-      this.$emit('submit', '')
-      this.close()
-    },
-    close() {
-      this.arrowCounter = -1
-      this.showList = false
-    },
-  },
+const props = withDefaults(defineProps<{
+  results?: { id: number, title: string, uri: string }[]
+  modelValue?: string
+  title?: string
+}>(), {
+  results: () => [],
+  modelValue: '',
+  title: '',
 })
+
+const emit = defineEmits<{
+  'update:modelValue': [value: string]
+  'submit': [value: string]
+}>()
+
+const root = ref<HTMLElement | null>(null)
+const arrowCounter = ref(-1)
+const showList = ref(false)
+
+const resultsWithHighlightText = computed(() => props.results.map(item => ({
+  ...item,
+  title: item.title.replace(
+    new RegExp(`(^|)(${props.modelValue})(|$)`, 'ig'),
+    '$1<strong>$2</strong>$3',
+  ),
+})))
+
+const close = () => {
+  arrowCounter.value = -1
+  showList.value = false
+}
+
+const input = (event: Event) => {
+  if (event.target instanceof HTMLInputElement) {
+    showList.value = true
+    emit('update:modelValue', event.target.value)
+  }
+}
+
+const onArrowDown = () => {
+  if (arrowCounter.value < resultsWithHighlightText.value.length - 1) {
+    arrowCounter.value++
+  }
+}
+
+const onArrowUp = () => {
+  if (arrowCounter.value > 0) {
+    arrowCounter.value--
+  }
+}
+
+const submit = () => {
+  const result = resultsWithHighlightText.value[arrowCounter.value]
+  if (result) {
+    return navigateTo(result.uri)
+  }
+  close()
+  emit('submit', props.modelValue)
+}
+
+const reset = () => {
+  emit('update:modelValue', '')
+  emit('submit', '')
+  close()
+}
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (event.target instanceof Node && !root.value?.contains(event.target)) {
+    close()
+  }
+}
+
+onMounted(() => document.addEventListener('click', handleClickOutside))
+onUnmounted(() => document.removeEventListener('click', handleClickOutside))
 </script>
 
 <template>
-  <search role="search">
+  <search
+    ref="root"
+    role="search"
+  >
     <form
       method="get"
       class="form"

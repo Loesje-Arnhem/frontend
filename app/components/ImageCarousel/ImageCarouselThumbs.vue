@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-defineEmits(['update-active-card-index'])
+defineEmits<{
+  'update-active-card-index': [index: number]
+}>()
 
 defineProps<{
   images: Image[]

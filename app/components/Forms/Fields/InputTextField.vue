@@ -11,7 +11,7 @@ withDefaults(
     description?: string | null
     name: string
     id: string
-    type?: 'text' | 'date' | 'email' | 'time' | 'password' | 'tel'
+    type?: 'text' | 'date' | 'email' | 'time' | 'password' | 'tel' | 'search'
     errors?: ErrorObject[]
   }>(),
   {
@@ -20,7 +20,12 @@ withDefaults(
     errors: () => [],
   },
 )
-const emit = defineEmits(['keyup-down', 'keyup-up', 'change', 'blur'])
+const emit = defineEmits<{
+  'keyup-down': []
+  'keyup-up': []
+  'change': [value: string]
+  'blur': []
+}>()
 
 const model = defineModel<string | number>({ required: true })
 

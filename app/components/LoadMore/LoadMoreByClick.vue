@@ -9,7 +9,9 @@ withDefaults(
     loading: false,
   },
 )
-defineEmits(['load-more'])
+defineEmits<{
+  'load-more': []
+}>()
 </script>
 
 <template>
