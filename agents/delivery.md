@@ -15,8 +15,22 @@ Check [the news feed](../server/routes/rss/posts.ts) against the [internal posts
 ## Cache and hosting
 
 - Inspect Nitro storage in the Nuxt config and the [startup plugin](../server/plugins/cache.ts), which clears the cache store. Check behavior before and after a restart.
-- Review Workbox runtime rules for documents, images, API calls and JSON. The API rule matches `loesje.nl/api/` and uses `NetworkFirst`. Check the deployed hostname with and without a controlling service worker. Keep private cart and checkout data out of shared caches.
 - [Netlify](../netlify.toml) runs `pnpm run build` and publishes `dist`. Check headers alongside Nuxt route rules. For blocked assets, reproduce the request and verify the relevant Content Security Policy directive before allowing a new origin. On a deploy preview, open a poster directly, reload it and navigate from the archive.
+
+### PWA cache policy
+
+- Check the generated `dist/sw.js` against [pwa.ts](../pwa.ts) and the [Nuxt build hooks](../nuxt.config.ts). Record the production precache byte count. Precache local JS, CSS, SVG, PNG, WOFF2, icons, `/`, `/_payload.json`, `/offline/`, hashed Dutch `messages.json`, and Nuxt builds/latest and builds/meta JSON. Exclude the worker, screenshots, local artwork under `/images/`, transformed images and non-root page payloads. Avoid broad JSON globs.
+- Four independent CacheFirst caches hold public HTML, non-root payloads, images and public API results. All eligible image requests share the same 100 slots, including external editorial images and transformed thumbnails. Each allows 100 entries with least recently used eviction, quota cleanup and no age limit. An image can be evicted while its page remains cached. Match browser image requests regardless of provider. Keep installation screenshots at direct /screenshots/ URLs so the exclusion applies. Fetch external images without credentials. Only images may cache opaque cross-origin responses. Their HTTP status and cache headers are hidden, so an error may persist until eviction or a deploy.
+- Allow only same-origin public GETs under `/api/posters/`, `/api/posts/`, `/api/pages/`, `/api/menu/` and `/api/layout/`. Keep query strings distinct. Other API requests go to the network. Keep private data, cart, checkout, transactions, errors and installation screenshots out of Cache Storage.
+- Netlify's `DEPLOY_ID` versions runtime caches and changes the generated worker on each build. Local builds without it use unversioned names. With `prompt` registration the update waits silently until all old controlled windows close. Activation clears stale Loesje caches including legacy names. Preserve favorites, preferences and unrelated storage.
+- Check the deployed `/sw.js` and `/_nuxt/builds/latest.json` responses for `Cache-Control: no-cache` and an ETag. Keep year-long immutable caching limited to fingerprinted assets. Check both generated `dist/_headers` and Netlify rules.
+
+### Production verification
+
+1. In a clean browser profile, open a poster directly. After installation, go offline and open `/` without a prior homepage visit. Check Dutch translations, then visit a public page online under worker control and reload offline.
+2. Open an uncached document offline. Check keyboard focus and **Opnieuw proberen** before and after reconnecting, preserving the original query. Verify a real online 404. The fallback covers document requests only.
+3. Inspect cache hits, distinct API queries, excluded responses and image variants. Mix local and shop URLs when testing image eviction. For each cache fill 100 entries, access the first again and add a 101st. After cleanup only the second should be evicted. Ensure the repeat request reaches the worker.
+4. Keep two controlled windows open across a deploy on the same origin. Check lazy chunks and confirm activation waits until both close. Reopen and verify fresh HTML, payloads, API data, translations and build metadata. Check legacy cleanup and preserved storage. Repeat with unchanged source and a new deploy ID. A failed install must leave the previous version usable offline.
 
 ## RSS regression check
 
